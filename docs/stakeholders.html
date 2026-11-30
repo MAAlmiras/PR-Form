@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stakeholders · Procurement module</title>
+<style>
+@font-face{font-family:"HT Rakik";font-weight:400;src:url(../prototype/pdf/brand/fonts/HTRakik-Regular.woff2) format("woff2")}
+@font-face{font-family:"HT Rakik";font-weight:600;src:url(../prototype/pdf/brand/fonts/HTRakik-SemiBold.woff2) format("woff2")}
+@font-face{font-family:"Bricolage Grotesque";font-weight:700;src:url(../prototype/pdf/brand/fonts/BricolageGrotesque-Bold.ttf) format("truetype")}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b2a3c);--panel:light-dark(#ffeee8,#081c26);--ink:light-dark(#0b2a3c,#ffeee8);--muted:light-dark(#5e7580,#a7b4b9);--line:light-dark(#d7dfe2,#23485c);--accent:#df5323}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "HT Rakik",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque","HT Rakik",system-ui,sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.15}
+h1{font-size:clamp(30px,5vw,44px);margin:0 0 10px}
+h2{font-size:26px;margin:56px 0 8px}
+.wrap{max-width:1240px;margin:0 auto;padding:36px max(5vw,16px) 80px}
+.top{background:#0b2a3c;color:#ffeee8}
+.top .wrap{padding-block:34px}
+.top p{color:#a7b4b9;max-width:75ch;margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:16px;font-size:14px;color:#a7b4b9}
+.meta b{color:#ffeee8;font-weight:600}.meta a{color:#ffeee8}
+p.lead{max-width:80ch;color:var(--muted);margin:0 0 14px}
+.map{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:#fff}
+.map svg{display:block;width:100%;min-width:900px;height:auto}
+.key{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;color:var(--muted);margin-top:10px}
+.key span{display:inline-flex;align-items:center;gap:8px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:14px}
+th{text-align:left;font-weight:600;background:var(--panel);padding:9px 12px;border-bottom:1px solid var(--ink)}
+td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+td.c,th.c{text-align:center}
+td.refs{font-size:13px;color:var(--muted);white-space:nowrap}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:1px 8px;border-radius:999px;background:var(--panel);white-space:nowrap}
+.tag.later{background:none;border:1px dashed var(--muted);color:var(--muted)}
+.raci b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;font-size:13px}
+.raci .R{background:var(--ink);color:var(--bg)}
+.raci .A{background:var(--accent);color:#fff}
+.raci .C{border:1.5px solid var(--ink)}
+.raci .I{color:var(--muted);border:1px dashed var(--muted)}
+footer{color:var(--muted);font-size:14px;margin-top:48px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <h1>Stakeholders</h1>
+  <p>Who takes part in the procurement module, how they relate to each other and to the system, and who is responsible for each step. Version 0.1, built from the decisions on the concept board.</p>
+  <div class="meta"><span>Status <b>Draft v0.1</b></span><span>Updated <b>30 Nov 2026</b></span><span>Related <a href="concept.html">Concept board</a> · <a href="process-procurement.html">Procurement process</a></span></div>
+</div></header>
+
+<main class="wrap">
+<h2>Relationship map</h2>
+<p class="lead">People inside each company hand the request on in a fixed order. The super admin runs the whole platform. Microsoft 365 provides sign-in and email; accounting receives the year-end output.</p>
+<div class="map">
+<svg viewBox="0 0 1120 660" role="img" aria-labelledby="mapt">
+<title id="mapt">Stakeholder relationship map for the procurement module</title>
+<defs>
+  <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0b2a3c"/></marker>
+  <marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#df5323"/></marker>
+  <style>
+    text{font-family:"HT Rakik",system-ui,sans-serif;fill:#0b2a3c}
+    .t{font-weight:600;font-size:16px}.s{font-size:13px;fill:#5e7580}.e{font-size:13px}
+    .box{fill:#fff;stroke:#0b2a3c;stroke-width:1.5}.sand{fill:#ffeee8;stroke:#0b2a3c;stroke-width:1.5}
+    .dash{fill:#fff;stroke:#5e7580;stroke-width:1.5;stroke-dasharray:6 5}
+    .ln{stroke:#0b2a3c;stroke-width:1.5;fill:none}.lnd{stroke:#5e7580;stroke-width:1.5;fill:none;stroke-dasharray:6 5}
+    .hand{stroke:#df5323;stroke-width:2.5;fill:none}
+    .lbl{paint-order:stroke;stroke:#fff;stroke-width:5px}
+  </style>
+</defs>
+
+<!-- company boundary -->
+<rect x="24" y="150" width="330" height="480" rx="18" fill="none" stroke="#0b2a3c" stroke-width="1.2" stroke-dasharray="3 5"/>
+<text x="44" y="178" class="s">Inside each company (for example Lizam Construction)</text>
+
+<!-- people -->
+<rect class="sand" x="60" y="200" width="260" height="96" rx="14"/>
+<text x="80" y="232" class="t">Requesters</text>
+<text x="80" y="256" class="s">Project and section managers,</text>
+<text x="80" y="275" class="s">HR, accounts and other departments</text>
+
+<rect class="sand" x="60" y="352" width="260" height="96" rx="14"/>
+<text x="80" y="384" class="t">Store manager</text>
+<text x="80" y="408" class="s">Checks stock before anything</text>
+<text x="80" y="427" class="s">is bought</text>
+
+<rect class="sand" x="60" y="504" width="260" height="96" rx="14"/>
+<text x="80" y="536" class="t">Procurement team</text>
+<text x="80" y="560" class="s">Approves requests, then runs</text>
+<text x="80" y="579" class="s">the procurement cycle</text>
+
+<!-- hand-over chain -->
+<path class="hand" d="M110 296V352" marker-end="url(#ar2)"/>
+<text x="120" y="330" class="e lbl" style="fill:#9b3317">1 signs and sends</text>
+<path class="hand" d="M110 448V504" marker-end="url(#ar2)"/>
+<text x="120" y="482" class="e lbl" style="fill:#9b3317">2 signs stock check</text>
+<path class="hand" d="M300 504C340 470 340 330 300 296" marker-end="url(#ar2)"/>
+<text x="214" y="470" class="e lbl" style="fill:#9b3317">either returns</text>
+
+<!-- the system -->
+<rect x="440" y="290" width="250" height="120" rx="16" fill="#0b2a3c"/>
+<text x="465" y="336" class="t" style="fill:#ffeee8;font-size:19px">Procurement system</text>
+<text x="465" y="362" class="s" style="fill:#a7b4b9">Requests, signing, sealed PDFs,</text>
+<text x="465" y="381" class="s" style="fill:#a7b4b9">audit trail, later the full cycle</text>
+
+<!-- super admin -->
+<rect class="box" x="440" y="40" width="250" height="88" rx="14"/>
+<text x="460" y="72" class="t">Super admin</text>
+<text x="460" y="96" class="s">Technical admin, sees and</text>
+<text x="460" y="114" class="s">controls everything (D-12)</text>
+<path class="ln" d="M565 128V290" marker-end="url(#ar)"/>
+<text x="575" y="196" class="e lbl">creates companies,</text>
+<text x="575" y="214" class="e lbl">users, roles, settings</text>
+
+<!-- people to system -->
+<path class="ln" d="M320 248C380 248 400 320 440 322" marker-end="url(#ar)"/>
+<text x="330" y="236" class="e lbl">raises, signs, revises</text>
+<path class="ln" d="M320 400H440" marker-end="url(#ar)"/>
+<text x="360" y="390" class="e lbl">stock check</text>
+<path class="ln" d="M320 552C390 552 410 420 470 410" marker-end="url(#ar)"/>
+<text x="362" y="520" class="e lbl">approves, signs,</text><text x="362" y="538" class="e lbl">raises PO</text>
+
+<!-- management, read only -->
+<rect class="dash" x="440" y="520" width="250" height="88" rx="14"/>
+<text x="460" y="552" class="t">Management, audit</text>
+<text x="460" y="576" class="s">Read-only view, if needed (Q-07)</text>
+<path class="lnd" d="M565 520V410" marker-end="url(#ar)"/>
+<text x="575" y="470" class="e lbl" style="fill:#5e7580">views</text>
+
+<!-- Microsoft 365 -->
+<rect class="box" x="820" y="40" width="270" height="96" rx="14"/>
+<text x="840" y="72" class="t">Microsoft 365</text>
+<text x="840" y="96" class="s">Sign-in for every user; shared</text>
+<text x="840" y="115" class="s">mailbox sends codes and emails</text>
+<path class="ln" d="M820 100C760 110 720 220 670 290" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text x="720" y="200" class="e lbl">sign-in, email</text>
+
+<!-- accounting -->
+<rect class="box" x="820" y="260" width="270" height="96" rx="14"/>
+<text x="840" y="292" class="t">Accounting</text>
+<text x="840" y="316" class="s">Uses the procurement output</text>
+<text x="840" y="335" class="s">at year end (D-23)</text>
+<path class="ln" d="M690 330H820" marker-end="url(#ar)"/>
+<text x="700" y="322" class="e lbl">year-end output</text>
+
+<!-- suppliers, later -->
+<rect class="dash" x="820" y="420" width="270" height="88" rx="14"/>
+<text x="840" y="452" class="t">Suppliers</text>
+<text x="840" y="476" class="s">Quotations, POs, invoices (cycle</text>
+<text x="840" y="494" class="s">still to be described)</text>
+<path class="lnd" d="M690 390C740 400 770 450 820 460" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text x="752" y="404" class="e lbl" style="fill:#5e7580">RFQs, POs</text>
+
+<!-- Odoo, later -->
+<rect class="dash" x="820" y="550" width="270" height="80" rx="14"/>
+<text x="840" y="582" class="t">Odoo (later phase)</text>
+<text x="840" y="606" class="s">Accounting backend (D-24)</text>
+<path class="lnd" d="M690 400C760 430 760 560 820 585" marker-end="url(#ar)"/>
+<text x="742" y="540" class="e lbl" style="fill:#5e7580">sync</text>
+</svg>
+</div>
+<div class="key">
+  <span><svg width="34" height="10"><path d="M0 5h34" stroke="#df5323" stroke-width="2.5"/></svg>Hand-over of a request</span>
+  <span><svg width="34" height="10"><path d="M0 5h34" stroke="#0b2a3c" stroke-width="1.5"/></svg>In scope now</span>
+  <span><svg width="34" height="10"><path d="M0 5h34" stroke="#5e7580" stroke-width="1.5" stroke-dasharray="6 5"/></svg>Later, or still open</span>
+</div>
+
+<h2>Who they are and what they need</h2>
+<div class="scroll"><table>
+<thead><tr><th>Stakeholder</th><th>Who</th><th>What they do in the system</th><th>What matters to them</th><th>Scope</th><th>Board refs</th></tr></thead>
+<tbody>
+<tr><td><b>Requester</b></td><td>Project and section managers; also HR, accounts and other departments</td><td>Creates requests, signs them, revises returned requests, follows progress</td><td>Fast entry on a phone from site, few steps, knowing where the request is</td><td><span class="tag">Now</span></td><td class="refs">D-13, D-14, Q-04, Q-05</td></tr>
+<tr><td><b>Store manager</b></td><td>One or more per company</td><td>Enters quantity available in store per line, signs or returns</td><td>Quick stock check, no retyping, clear list of what is waiting</td><td><span class="tag">Now</span></td><td class="refs">D-07, Q-08, Q-09, A-04</td></tr>
+<tr><td><b>Procurement team</b></td><td>Per company</td><td>Reviews, approves and signs; then runs the procurement cycle</td><td>Complete, approved requests; what remains to buy; audit trail</td><td><span class="tag">Now</span></td><td class="refs">D-07, D-21, Q-15</td></tr>
+<tr><td><b>Super admin</b></td><td>The technical admin</td><td>Creates companies, users and roles; sets company settings (logo, CR, colours); sees everything</td><td>Control, easy setup, nothing hidden</td><td><span class="tag">Now</span></td><td class="refs">D-11, D-12, Q-03</td></tr>
+<tr><td><b>Accounting</b></td><td>Group or company accountants</td><td>Receives the procurement output at year end</td><td>Complete, consistent data they can rely on</td><td><span class="tag">Now</span></td><td class="refs">D-23</td></tr>
+<tr><td><b>Management, audit</b></td><td>To be confirmed</td><td>Read-only view of requests and reports</td><td>Oversight, cycle times, spend</td><td><span class="tag later">Open</span></td><td class="refs">Q-07</td></tr>
+<tr><td><b>Suppliers</b></td><td>External companies</td><td>Receive requests for quotation and POs; send quotations and invoices</td><td>Clear orders, timely payment</td><td><span class="tag later">Later</span></td><td class="refs">D-21</td></tr>
+<tr><td><b>Microsoft 365</b></td><td>System</td><td>Sign-in; shared mailbox sends email codes and notifications</td><td>Least-privilege access, limited to the shared mailbox</td><td><span class="tag">Now</span></td><td class="refs">D-05, D-09, A-01</td></tr>
+<tr><td><b>Odoo</b></td><td>System</td><td>Accounting backend; receives procurement documents</td><td>Clean, Odoo-ready data</td><td><span class="tag later">Later</span></td><td class="refs">D-24, D-26</td></tr>
+</tbody></table></div>
+
+<h2>Responsibility by step</h2>
+<p class="lead"><b>R</b> does the work, <b>A</b> approves and is accountable, <b>C</b> is consulted, <b>I</b> is informed. Covers the internal purchase request; the procurement cycle is added once described.</p>
+<div class="scroll"><table class="raci">
+<thead><tr><th>Step</th><th class="c">Requester</th><th class="c">Store manager</th><th class="c">Procurement</th><th class="c">PR system</th><th class="c">Super admin</th><th class="c">Accounting</th></tr></thead>
+<tbody>
+<tr><td>Set up company, users, roles, settings</td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"><b class="R">R</b></td><td class="c"></td></tr>
+<tr><td>Create and sign request</td><td class="c"><b class="R">R</b></td><td class="c"><b class="I">I</b></td><td class="c"></td><td class="c"><b class="C">C</b></td><td class="c"></td><td class="c"></td></tr>
+<tr><td>Check stock and sign</td><td class="c"><b class="I">I</b></td><td class="c"><b class="R">R</b></td><td class="c"><b class="I">I</b></td><td class="c"></td><td class="c"></td><td class="c"></td></tr>
+<tr><td>Return a request</td><td class="c"><b class="I">I</b></td><td class="c"><b class="R">R</b></td><td class="c"><b class="R">R</b></td><td class="c"></td><td class="c"></td><td class="c"></td></tr>
+<tr><td>Revise and re-sign</td><td class="c"><b class="R">R</b></td><td class="c"><b class="I">I</b></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td></tr>
+<tr><td>Approve and sign</td><td class="c"><b class="I">I</b></td><td class="c"><b class="I">I</b></td><td class="c"><b class="A">A</b></td><td class="c"></td><td class="c"></td><td class="c"></td></tr>
+<tr><td>Seal PDF and send to signers</td><td class="c"><b class="I">I</b></td><td class="c"><b class="I">I</b></td><td class="c"><b class="I">I</b></td><td class="c"><b class="R">R</b></td><td class="c"></td><td class="c"></td></tr>
+<tr><td>Procurement cycle (to be described)</td><td class="c"><b class="I">I</b></td><td class="c"></td><td class="c"><b class="R">R</b></td><td class="c"></td><td class="c"></td><td class="c"><b class="C">C</b></td></tr>
+<tr><td>Year-end output</td><td class="c"></td><td class="c"></td><td class="c"><b class="R">R</b></td><td class="c"><b class="C">C</b></td><td class="c"></td><td class="c"><b class="A">A</b></td></tr>
+</tbody></table></div>
+
+<footer>Project documents are written in HTML (D-20).</footer>
+</main>
+</body>
+</html>
