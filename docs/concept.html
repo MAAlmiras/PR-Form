@@ -52,7 +52,7 @@ footer{color:var(--muted);font-size:14px;margin-top:48px}
 <body>
 <header class="top"><div class="wrap">
   <h1>Concept board</h1>
-  <p>Internal Purchase Request system. What we have decided, what is assumed and still needs a yes or no, and what is open. This is the input for the PRD, not the PRD itself. IDs stay stable so we can refer to them in chat, for example "Q-14: yes".</p>
+  <p>Procurement cycle, starting with the internal purchase request. What we have decided, what is assumed and still needs a yes or no, and what is open. This is the input for the PRD, not the PRD itself. IDs stay stable so we can refer to them in chat, for example "Q-14: yes".</p>
   <div class="counts" id="counts"></div>
   <nav class="toc"><a href="#process">How we work</a><a href="#team">Team</a><a href="#vision">Vision</a><a href="#decided">Decided</a><a href="#assumptions">Assumptions</a><a href="#questions">Open questions</a><a href="#parking">Parking lot</a></nav>
 </div></header>
@@ -86,10 +86,18 @@ footer{color:var(--muted);font-size:14px;margin-top:48px}
 <h2 id="vision">Vision and roadmap</h2>
 <p class="lead">The purchase request system is the first module of a larger internal operations platform for the group.</p>
 <ol class="road">
-  <li class="cur"><b>Internal purchase requests</b>This project: request, stock check, procurement approval, signed PDF.</li>
+  <li class="cur"><b>Procurement cycle (now)</b>Internal purchase request, stock check and signing, then suppliers, quotations, purchase orders, receipts and supplier invoices, checked against internal standards. Ends with a valid output for accounting at year end.</li>
   <li><b>Store and inventory</b>Stock per store, receipts, issues to projects. Fills "available in store" automatically.</li>
-  <li><b>Procurement</b>Suppliers, quotations, purchase orders and invoices, checked against internal standards.</li>
+  <li><b>Odoo as backend (later)</b>Accounting and other modules run in Odoo; our own front end on top. Procurement connects to it.</li>
 </ol>
+<div class="callout" style="margin-bottom:16px"><b>Design for the Odoo phase (D-26)</b>
+<ul>
+  <li><b>Same concepts as Odoo.</b> Suppliers, items, units of measure, purchase orders and lines, receipts, supplier bills, projects as cost-tracking accounts. Each of our records maps one to one to an Odoo record later.</li>
+  <li><b>Stable IDs.</b> Every record has a permanent ID plus an empty slot for its future Odoo ID.</li>
+  <li><b>API first.</b> Our front end only talks to our own API. Later the same screens can be pointed at Odoo through an adapter, without a redesign.</li>
+  <li><b>Accounting-grade data from day one.</b> Supplier VAT and CR numbers, VAT rates, currencies, document dates and numbers, accounting periods. Approved documents are never edited, only reversed or revised.</li>
+  <li><b>Business event log.</b> Every approval, order, receipt and invoice is recorded as an event, so it can be replayed into Odoo when we connect.</li>
+</ul></div>
 <div class="callout"><b>What this means for the design now</b>
 <ul>
   <li>A shared core that later modules reuse: companies, users and roles, projects and cost centres, items and units, approvals and signing, PDF and sealing, notifications, audit trail.</li>
@@ -121,7 +129,7 @@ footer{color:var(--muted);font-size:14px;margin-top:48px}
   <li><b>Group dashboards</b> across companies.</li>
 </ul></div>
 
-<footer>Project documents are written in HTML (D-20). Last updated 25 Nov 2026.</footer>
+<footer>Project documents are written in HTML (D-20). Last updated 30 Nov 2026.</footer>
 </main>
 
 <script>
@@ -146,7 +154,13 @@ const DECIDED = [
  ["D-17","UI built with shadcn/ui components. Theme (\"skin\") still to be confirmed (Q-02).","Chat"],
  ["D-18","Process maps in BPMN 2.0, viewable in HTML.","Chat"],
  ["D-19","Private repository; brand fonts are kept in it.","Chat"],
- ["D-20","Project documents are written in HTML, not Markdown. Exceptions: CLAUDE.md and installed skills, which the tools require as Markdown.","Chat"]
+ ["D-20","Project documents are written in HTML, not Markdown. Exceptions: CLAUDE.md and installed skills, which the tools require as Markdown.","Chat"],
+ ["D-21","Scope now is the full procurement cycle, starting with the internal purchase request, not the purchase request alone.","Chat, 30 Nov"],
+ ["D-22","Procurement is built from scratch, our own backend and our own front end. We study Odoo for best practice, edge cases and data flow, but use none of its code.","Chat, 30 Nov"],
+ ["D-23","The procurement cycle must produce a valid, complete output that accounting can use at year end.","Chat, 30 Nov"],
+ ["D-24","Later phase: Odoo becomes the backend for accounting and other modules, with our own front end on top (headless, level 3). Not built now, but the design must be ready for it.","Chat, 30 Nov"],
+ ["D-25","HR is out of scope. HR has its own system.","Chat, 30 Nov"],
+ ["D-26","Odoo-ready design rules apply from day one (see Vision: design for the Odoo phase).","Chat, 30 Nov"]
 ];
 const ASSUMPTIONS = [
  ["A-01","All companies are in one Microsoft 365 tenant (one group tenant).","We need multi-tenant sign-in and per-company mailboxes."],
