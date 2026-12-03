@@ -144,8 +144,8 @@ DECIDED = [
     ("D-39", "The counterpart (driver, technician or courier) has no account. The person preparing the note types their name and hands over the phone, and the counterpart signs with a finger. This belongs to the preparer's role, whoever holds it. On incoming notes the preparer is also the receiver.",
      "الطرف الآخر (السائق أو الفني أو المندوب) لا يملك حسابًا، فيكتب مُعِدّ الإيصال اسمه ويسلّمه الجوال ليوقّع بإصبعه. وهذه صلاحية مرتبطة بدور المُعِد أيًّا كان شاغله، وفي الاستلام يكون المُعِد هو المستلم.", "Chat, 3 Dec", "المحادثة، 3 ديسمبر"),
     ("D-40", "Inventory reports by period, by item and by location are designed in from the start and built later.",
-     "تقارير المخزون حسب الفترة والصنف والموقع تُراعى في التصميم من البداية، وتُبنى لاحقًا.", "Chat, 3 Dec", "المحادثة، 3 ديسمبر"),    ("D-41", "The purchase request PDF carries only the requesting company's identity: its logo, legal names, CR number, colours and font, all set by the super admin in company settings. No Almiras branding on portfolio company documents.",
-     "يحمل ملف PDF لطلب الشراء هوية الشركة الطالبة وحدها: شعارها واسمها الرسمي ورقم سجلها التجاري وألوانها وخطها، ويضبطها المشرف العام في إعدادات الشركة. ولا تظهر هوية المراس على مستندات الشركات التابعة.", "Chat, 3 Dec", "المحادثة، 3 ديسمبر"),
+     "تقارير المخزون حسب الفترة والصنف والموقع تُراعى في التصميم من البداية، وتُبنى لاحقًا.", "Chat, 3 Dec", "المحادثة، 3 ديسمبر"),    ("D-41", "The purchase request PDF carries only the requesting company's identity: its logo, legal names, CR number, address, colours and font, all set by the super admin in company settings. No Almiras branding on portfolio company documents.",
+     "يحمل ملف PDF لطلب الشراء هوية الشركة الطالبة وحدها: شعارها واسمها الرسمي ورقم سجلها التجاري وعنوانها وألوانها وخطها، ويضبطها المشرف العام في إعدادات الشركة. ولا تظهر هوية المراس على مستندات الشركات التابعة.", "Chat, 3 Dec", "المحادثة، 3 ديسمبر"),
     ("D-42", "The QR code opens the request's verification page in the platform through an unguessable link. It confirms the request is authentic and who signed it when, and lets signed-in users with access open the request itself.",
      "يفتح رمز QR صفحة التحقق من الطلب في المنصة عبر رابط يتعذر تخمينه، فتؤكد الصفحة أن الطلب أصلي ومن وقّعه ومتى، ويستطيع المستخدم المسجّل ذو الصلاحية فتح الطلب نفسه منها.", "Chat, 3 Dec", "المحادثة، 3 ديسمبر"),
     ("D-43", "The signature certificate (signers, times, verification, device, IP, signature IDs, activity history) stays in the system and is left out of the PDF. The super admin sees it now; an auditor role comes later.",
@@ -159,8 +159,8 @@ DECIDED = [
      "تُسمّى إيصالات المستودع «إيصال استلام مواد» للوارد و«إيصال صرف مواد» للصادر، وبالإنجليزية Goods received note وMaterial issue note. (جواب Q-43.)", "Chat, 3 Dec", "المحادثة، 3 ديسمبر"),
     ("D-48", "Store management is a complete system of its own, with its own database, integrated with the procurement system. Procurement never writes to the store's data directly; it asks the store system through its interface.",
      "إدارة المستودع نظام متكامل قائم بذاته، له قاعدة بياناته الخاصة، ويتكامل مع نظام المشتريات. ولا يكتب نظام المشتريات في بيانات المستودع مباشرة؛ يطلب ذلك من نظام المستودع عبر واجهته البرمجية.", "Chat, 3 Dec", "المحادثة، 3 ديسمبر"),
-    ("D-49", "Request PDF header: bilingual letterhead. English legal name and CR number on the left, logo in the centre, Arabic legal name and CR number on the right. No address. (Answers Q-47.)",
-     "ترويسة ملف الطلب ثنائية اللغة: الاسم الرسمي ورقم السجل التجاري بالإنجليزية يسارًا، والشعار في المنتصف، والاسم الرسمي ورقم السجل بالعربية يمينًا، دون العنوان. (جواب Q-47.)", "Chat, 3 Dec", "المحادثة، 3 ديسمبر"),
+    ("D-49", "Request PDF header: bilingual letterhead. English legal name, CR number and address on the left, logo in the centre, Arabic legal name, CR number and address on the right. (Answers Q-47.)",
+     "ترويسة ملف الطلب ثنائية اللغة: الاسم الرسمي ورقم السجل التجاري والعنوان بالإنجليزية يسارًا، والشعار في المنتصف، والاسم الرسمي ورقم السجل والعنوان بالعربية يمينًا. (جواب Q-47.)", "Chat, 3 Dec", "المحادثة، 3 ديسمبر"),
 ]
 
 # (id, en, ar, if_wrong_en, if_wrong_ar)
@@ -270,7 +270,7 @@ QUESTIONS = [
         ("Q-52", "Who works in the store system besides the store manager: store keepers, a store supervisor, site store staff?", "من يعمل في نظام المستودع غير أمين المستودع: أمناء مساعدون، أو مشرف مستودعات، أو موظفو مستودعات المواقع؟", "prd"),
     ]),
     (("Request document", "مستند الطلب"), [
-        ("Q-47", "Answered by D-49: bilingual letterhead, without the address.", "أُجيب في D-49: الترويسة ثنائية اللغة دون العنوان.", "done"),
+        ("Q-47", "Answered by D-49: bilingual letterhead, with the address.", "أُجيب في D-49: الترويسة ثنائية اللغة مع العنوان.", "done"),
         ("Q-48", "Fonts: HT Rakik is licensed to Almiras. Does the licence cover portfolio companies, or should each company pick its own font? The samples use IBM Plex Sans Arabic, which is free.", "الخطوط: خط HT Rakik مرخّص للمراس. هل يشمل الترخيص الشركات التابعة، أم تختار كل شركة خطها؟ استخدمت النماذج خط IBM Plex Sans Arabic المجاني.", "prd"),
         ("Q-49", "Lizam's official details: legal name in English and Arabic as on the CR, and brand colours (the samples use black and the blue from your paper form).", "بيانات لزام الرسمية: الاسم الرسمي بالعربية والإنجليزية كما في السجل التجاري، وألوان الهوية (استخدمت النماذج الأسود والأزرق الموجود في النموذج الورقي).", "prd"),
     ]),

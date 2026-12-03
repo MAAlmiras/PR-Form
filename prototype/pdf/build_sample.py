@@ -27,6 +27,7 @@ from pathlib import Path
 import qrcode
 import qrcode.image.svg
 from jinja2 import Environment, FileSystemLoader
+from markupsafe import Markup, escape
 from playwright.sync_api import sync_playwright
 
 HERE = Path(__file__).resolve().parent
@@ -127,6 +128,12 @@ def font_css(company: dict) -> str:
     return re.sub(r"url\(([^)]+\.woff2)\)", lambda m: f"url({data_uri(folder / m.group(1), 'font/woff2')})", css)
 
 
+def isolate_latin(text: str) -> Markup:
+    """Wrap Latin codes (e.g. a short national address like JESA7547) in <bdi> so they keep
+    their logical position inside right-to-left Arabic text."""
+    return Markup(re.sub(r"([A-Za-z][A-Za-z0-9-]*)", r"<bdi>\1</bdi>", str(escape(text))))
+
+
 def verify_token(chash: str) -> str:
     """Unguessable token for the verification link. Production: random, stored with the request."""
     raw = base64.b32encode(hashlib.sha256(("verify|" + chash).encode()).digest()).decode()[:16]
@@ -138,6 +145,7 @@ def render_html(data: dict) -> str:
     chash = content_hash(pr)
     signers = [{**s, "svg": signature_svg(s["seed"]), "sig_id": signature_id(chash, s)} for s in data["signers"]]
     company = {**data["company"], "logo_src": data_uri(BRAND / data["company"]["logo"], "image/png")}
+    company["address_ar_html"] = isolate_latin(company.get("address_ar", ""))
     verify_url = data["platform"]["verify_base_url"] + verify_token(chash)
     env = Environment(loader=FileSystemLoader(HERE), autoescape=True)
     filler = max(0, (15 if company["header_style"] == "side" else 16) - len(pr["items"]))
