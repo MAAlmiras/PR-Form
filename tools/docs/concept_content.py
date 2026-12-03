@@ -1,7 +1,7 @@
 """Concept board content, English and Arabic. Edit here, then run build_docs.py."""
 from __future__ import annotations
 
-UPDATED = ("30 Nov 2026", "30 نوفمبر 2026")
+UPDATED = ("3 Dec 2026", "3 ديسمبر 2026")
 
 STAGES = [
     (("1. Concept (now)", "١. المفهوم (المرحلة الحالية)"),
@@ -45,15 +45,15 @@ TEAM = [
 ]
 
 ROADMAP = [
-    (("Procurement cycle (now)", "دورة المشتريات (الآن)"),
-     ("Internal purchase request, stock check and signing, then suppliers, quotations, purchase orders, receipts and supplier invoices, checked against internal standards. Ends with a valid output for accounting at year end.",
-      "طلب الشراء الداخلي، وفحص المخزون والتوقيع، ثم الموردون وعروض الأسعار وأوامر الشراء واستلام البضاعة وفواتير الموردين، وكلها تُطابَق مع المعايير الداخلية. تنتهي الدورة بمخرجات صحيحة يعتمد عليها المحاسبون في نهاية السنة."), True),
-    (("Store and inventory", "المستودعات والمخزون"),
-     ("Stock per store, receipts, issues to projects. Fills \"available in store\" automatically.",
-      "رصيد كل مستودع، والاستلام، والصرف للمشاريع. ويملأ خانة «المتوفر بالمخزن» تلقائيًا."), False),
-    (("Odoo as backend (later)", "Odoo نظامًا خلفيًا (لاحقًا)"),
-     ("Accounting and other modules run in Odoo; our own front end on top. Procurement connects to it.",
-      "تعمل المحاسبة والوحدات الأخرى على Odoo، وتبقى الواجهة من تصميمنا، وترتبط بها وحدة المشتريات."), False),
+    (("Phase 1: purchase request and store", "المرحلة الأولى: طلب الشراء والمستودع"),
+     ("Internal purchase request, signing, and the store management it needs: inventory, Excel import, matching requests to stock, receiving and issuing materials with signed notes.",
+      "طلب الشراء الداخلي والتوقيع، وما يحتاجه من إدارة المستودع: المخزون، والاستيراد من Excel، ومطابقة الطلبات بالمخزون، واستلام المواد وصرفها بمستندات موقّعة."), True),
+    (("Phase 2: complete procurement cycle", "المرحلة الثانية: اكتمال دورة المشتريات"),
+     ("Suppliers, quotations, purchase orders, receipts against POs, supplier invoices, checked against internal standards. Ends with a valid output for accounting at year end.",
+      "الموردون وعروض الأسعار وأوامر الشراء والاستلام مقابلها وفواتير الموردين، وكلها تُطابَق مع المعايير الداخلية، وتنتهي بمخرجات صحيحة للمحاسبة في نهاية السنة."), False),
+    (("Phase 3: the wider business", "المرحلة الثالثة: بقية أعمال المجموعة"),
+     ("Accounting with Odoo as backend and our own front end, then project management and construction operations.",
+      "المحاسبة على Odoo نظامًا خلفيًا بواجهة من تصميمنا، ثم إدارة المشاريع وأعمال المقاولات."), False),
 ]
 
 ODOO_READY = [
@@ -83,8 +83,8 @@ DECIDED = [
      "الدخول بحسابات Microsoft 365، ولكل موقّع حساب.", "Chat", "المحادثة"),
     ("D-06", "Each user draws or uploads a signature image once, in their settings. It appears on every PDF they sign.",
      "يرسم كل مستخدم توقيعه أو يرفع صورته مرة واحدة من إعداداته، فيظهر على كل ملف PDF يوقّعه.", "Chat", "المحادثة"),
-    ("D-07", "Signing order: requester, then store manager, then procurement. The PR reaches procurement for a PO only after all three have signed.",
-     "ترتيب التوقيع: مقدّم الطلب، ثم أمين المستودع، ثم المشتريات. ولا يصل الطلب إلى إصدار أمر الشراء قبل اكتمال التواقيع الثلاثة.", "Chat", "المحادثة"),
+    ("D-07", "Signing order: requester, then store manager. Lines still to buy then reach the procurement manager with both signatures (revised 3 Dec, see D-34 and Q-36).",
+     "ترتيب التوقيع: مقدّم الطلب ثم أمين المستودع، ثم تصل بنود الشراء إلى مدير المشتريات موقّعة من الاثنين (عُدّل في 3 ديسمبر، انظر D-34 وQ-36).", "Chat, revised 3 Dec", "المحادثة، عُدّل في 3 ديسمبر"),
     ("D-08", "Rejection at any step sends the PR back to the requester. After editing, the whole cycle starts again and earlier signatures are voided.",
      "الرفض في أي خطوة يعيد الطلب إلى مقدّمه. وبعد التعديل تبدأ الدورة من أولها وتُلغى التواقيع السابقة.", "Chat", "المحادثة"),
     ("D-09", "Emails go out from a shared mailbox for the app.",
@@ -120,6 +120,31 @@ DECIDED = [
     ("D-26", "Odoo-ready design rules apply from day one (see Vision).", "قواعد الجاهزية لـ Odoo تُطبَّق من اليوم الأول (انظر قسم الرؤية).", "Chat, 30 Nov", "المحادثة، 30 نوفمبر"),
     ("D-27", "Every project document follows the Almiras design system and is bilingual, English and Arabic. BPMN diagrams are drawn in HTML too.",
      "تلتزم كل وثائق المشروع بنظام تصميم المراس وتصدر بالعربية والإنجليزية، وتُرسم مخططات BPMN داخل صفحات HTML أيضًا.", "Chat, 30 Nov", "المحادثة، 30 نوفمبر"),
+    ("D-28", "The work runs in three phases. Phase 1: purchase request plus the store management it needs. Phase 2: the complete procurement cycle. Phase 3: other parts of the business, such as accounting, project management and construction.",
+     "يسير العمل في ثلاث مراحل. الأولى: طلب الشراء وما يحتاجه من إدارة المستودع. الثانية: دورة المشتريات كاملة. الثالثة: بقية أعمال المجموعة، كالمحاسبة وإدارة المشاريع والمقاولات.", "Chat, 3 Dec", "المحادثة، 3 ديسمبر"),
+    ("D-29", "Phase 1 includes an inventory (the store ledger) and receiving and issuing materials, as far as the purchase request needs them.",
+     "تشمل المرحلة الأولى سجل المخزون واستلام المواد وصرفها، بالقدر الذي يحتاجه طلب الشراء.", "Chat, 3 Dec", "المحادثة، 3 ديسمبر"),
+    ("D-30", "The store check works line by line. A line fully available in store is issued from the store and left out of the purchase request. If every line is available, the request never reaches procurement. (Answers Q-08.)",
+     "يُفحص المخزون بندًا بندًا. البند المتوفر كاملًا يُصرف من المستودع ولا يدخل في طلب الشراء، وإذا توفرت البنود كلها لا يصل الطلب إلى المشتريات أصلًا. (جواب Q-08.)", "Chat, 3 Dec", "المحادثة، 3 ديسمبر"),
+    ("D-31", "Available materials go through the store process: the store issues them with a signed note. (Answers Q-09.)",
+     "تمر المواد المتوفرة بإجراءات المستودع، فيصرفها أمين المستودع بمستند موقّع. (جواب Q-09.)", "Chat, 3 Dec", "المحادثة، 3 ديسمبر"),
+    ("D-32", "The system matches each requested line to the inventory automatically. When nothing matches, the store manager searches by name or item code and links the line by hand, seeing the quantity on hand.",
+     "يطابق النظام كل بند مطلوب مع المخزون تلقائيًا، وإن لم يجد مطابقة يبحث أمين المستودع بالاسم أو برقم الصنف ويربط البند يدويًا، مع ظهور الكمية المتوفرة أمامه.", "Chat, 3 Dec", "المحادثة، 3 ديسمبر"),
+    ("D-33", "The store manager is notified by email of every new request.", "يُنبَّه أمين المستودع بالبريد عند وصول كل طلب جديد.", "Chat, 3 Dec", "المحادثة، 3 ديسمبر"),
+    ("D-34", "Once the store manager signs, lines still to buy go automatically to the procurement manager, who sees both signatures and starts the purchase.",
+     "بعد توقيع أمين المستودع تنتقل بنود الشراء تلقائيًا إلى مدير المشتريات، فيرى التوقيعين ويبدأ الشراء.", "Chat, 3 Dec", "المحادثة، 3 ديسمبر"),
+    ("D-35", "The admin loads the current Excel inventory into the system by uploading the file and mapping its columns.",
+     "يحمّل المشرف سجل المخزون الحالي من Excel برفع الملف وربط أعمدته بحقول النظام.", "Chat, 3 Dec", "المحادثة، 3 ديسمبر"),
+    ("D-36", "Each inventory item holds: item number, name, description, quantity, unit, location, condition, notes and monetary value. A unique identifier comes later; the system keeps its own internal ID from day one.",
+     "يحمل كل صنف في المخزون: رقم الصنف واسمه ووصفه وكميته ووحدته وموقعه وحالته وملاحظاته وقيمته المالية. ويأتي المعرّف الفريد لاحقًا، مع أن النظام يحفظ معرّفه الداخلي من اليوم الأول.", "Chat, 3 Dec", "المحادثة، 3 ديسمبر"),
+    ("D-37", "Every store movement has a note with a sequential number, date, from, to, an item table (item number, description, quantity, unit, area or zone, remarks and inspection) and three signature boxes: prepared by, checked by, received by.",
+     "لكل حركة مخزنية مستند برقم متسلسل وتاريخ وطرف مرسل وطرف مستلم، وجدول أصناف (رقم الصنف والوصف والكمية والوحدة والمنطقة والملاحظات والفحص)، وثلاث خانات توقيع: أعدّه، وفحصه، واستلمه.", "Chat, 3 Dec", "المحادثة، 3 ديسمبر"),
+    ("D-38", "From and to are general parties, nothing hard-coded: a store, a supplier, a subsidiary, a project or a buyer, on either side.",
+     "الطرفان المرسل والمستلم عامّان دون تقييد مسبق: مستودع أو مورد أو شركة تابعة أو مشروع أو مشترٍ، في أي من الجانبين.", "Chat, 3 Dec", "المحادثة، 3 ديسمبر"),
+    ("D-39", "The counterpart (driver, technician or courier) has no account. The person preparing the note types their name and hands over the phone, and the counterpart signs with a finger. This belongs to the preparer's role, whoever holds it. On incoming notes the preparer is also the receiver.",
+     "الطرف الآخر (السائق أو الفني أو المندوب) لا يملك حسابًا، فيكتب مُعِدّ المستند اسمه ويسلّمه الجوال ليوقّع بإصبعه. وهذه صلاحية مرتبطة بدور المُعِد أيًّا كان شاغله، وفي الاستلام يكون المُعِد هو المستلم.", "Chat, 3 Dec", "المحادثة، 3 ديسمبر"),
+    ("D-40", "Inventory reports by period, by item and by location are designed in from the start and built later.",
+     "تقارير المخزون حسب الفترة والصنف والموقع تُراعى في التصميم من البداية، وتُبنى لاحقًا.", "Chat, 3 Dec", "المحادثة، 3 ديسمبر"),
 ]
 
 # (id, en, ar, if_wrong_en, if_wrong_ar)
@@ -146,6 +171,18 @@ ASSUMPTIONS = [
      "Shorter retention.", "مدة حفظ أقصر."),
     ("A-11", "BPMN diagrams are drawn as real BPMN 2.0 XML and shown in HTML, so they also open in standard BPMN tools.", "تُرسم مخططات BPMN بملفات BPMN 2.0 حقيقية وتُعرض في HTML، فتفتح أيضًا في أدوات BPMN المعروفة.",
      "Hand-drawn HTML diagrams.", "مخططات مرسومة يدويًا في HTML."),
+    ("A-12", "A partly available line is split: the available quantity is issued from the store and the shortfall goes to purchase.", "البند المتوفر جزئيًا يُقسم: يُصرف المتوفر من المستودع ويُشترى النقص.",
+     "The whole line goes to purchase.", "يذهب البند كاملًا إلى الشراء."),
+    ("A-13", "When the store manager confirms availability, that quantity is reserved for the request until it is issued, so two requests cannot be promised the same stock.", "عند تأكيد التوفر تُحجز الكمية للطلب حتى صرفها، فلا تُوعد طلبات مختلفة بالمخزون نفسه.",
+     "Stock is only checked, not held.", "يُكتفى بفحص المخزون دون حجزه."),
+    ("A-14", "After the first import, quantities change only through signed movement notes and approved adjustments. Every movement is kept as a ledger line, which makes period reports and audits possible.", "بعد الاستيراد الأول لا تتغير الكميات إلا بمستندات حركة موقّعة أو تسويات معتمدة، وتُحفظ كل حركة سطرًا في الدفتر، فتصبح تقارير الفترات والتدقيق ممكنة.",
+     "Excel stays the master and is re-imported.", "يبقى Excel هو المرجع ويُعاد استيراده."),
+    ("A-15", "The \"value\" column is a unit value in Saudi riyals.", "عمود «القيمة» يمثل قيمة الوحدة بالريال السعودي.",
+     "It is a total value, or another currency.", "يمثل القيمة الإجمالية، أو بعملة أخرى."),
+    ("A-16", "The note keeps three signature boxes. Incoming: prepared and received by the store manager, checked by the deliverer. Outgoing: prepared by the store manager, checked and received by the collector.", "يبقى في المستند ثلاث خانات توقيع. في الاستلام: يعدّه أمين المستودع ويستلمه، ويفحصه المُسلِّم. وفي الصرف: يعدّه أمين المستودع، ويفحصه المستلم ويوقّع بالاستلام.",
+     "Two boxes only.", "خانتان فقط."),
+    ("A-17", "A movement note can be created on its own (a supplier delivery, a return from a project) or from an approved request.", "يمكن إنشاء مستند الحركة مستقلًا، كتوريد من مورد أو مرتجع من مشروع، أو من طلب معتمد.",
+     "Only from requests.", "من الطلبات فقط."),
 ]
 
 # group (en, ar) -> list of (id, en, ar, priority)  priority: now | prd | later
@@ -160,8 +197,8 @@ QUESTIONS = [
         ("Q-07", "Do we need a read-only role (for example finance, management, internal audit)?", "هل نحتاج دورًا للاطلاع فقط، مثل المالية أو الإدارة العليا أو المراجعة الداخلية؟", "prd"),
     ]),
     (("The PR process", "إجراءات طلب الشراء"), [
-        ("Q-08", "If the store has everything in stock, does the PR stop at the store (fulfilled from stock), or still go to procurement?", "إذا توفرت كل الأصناف في المستودع، هل يتوقف الطلب عند المستودع ويُصرف من المخزون، أم يستمر إلى المشتريات؟", "now"),
-        ("Q-09", "Does the store manager issue stock to the project at this point, or only report what is available?", "هل يصرف أمين المستودع المواد للمشروع في هذه المرحلة، أم يكتفي بتسجيل المتوفر؟", "now"),
+        ("Q-08", "Answered by D-30: lines fully in stock are issued from the store; if all are, the request never reaches procurement.", "أُجيب في D-30: البنود المتوفرة كاملة تُصرف من المستودع، وإذا توفرت كلها لا يصل الطلب إلى المشتريات.", "done"),
+        ("Q-09", "Answered by D-31: the store issues available materials with a signed note.", "أُجيب في D-31: يصرف المستودع المواد المتوفرة بمستند موقّع.", "done"),
         ("Q-10", "Can the store manager or procurement edit lines (for example cut a quantity), or only approve or return?", "هل يعدّل أمين المستودع أو المشتريات البنود (كتخفيض كمية)، أم تقتصر صلاحيتهم على الاعتماد أو الإرجاع؟", "now"),
         ("Q-11", "Can a reviewer return or reject single lines, or always the whole PR?", "هل يمكن إرجاع بند واحد أو رفضه، أم يُرجَع الطلب كاملًا دائمًا؟", "now"),
         ("Q-12", "Is there a difference between return for correction (goes back to the requester) and reject or cancel (PR is closed for good)?", "هل نفرّق بين الإرجاع للتصحيح (يعود الطلب إلى مقدّمه) والرفض أو الإلغاء (يُغلق الطلب نهائيًا)؟", "now"),
@@ -190,6 +227,20 @@ QUESTIONS = [
         ("Q-29", "Email only, or Microsoft Teams messages too?", "التنبيه بالبريد فقط، أم برسائل Microsoft Teams أيضًا؟", "prd"),
         ("Q-30", "Which reports and lists matter on day one (my requests, waiting for me, all PRs per project, overdue PRs, export to Excel)?", "ما التقارير والقوائم المطلوبة من اليوم الأول؟ طلباتي، وما ينتظر إجرائي، وطلبات كل مشروع، والمتأخر منها، والتصدير إلى Excel؟", "prd"),
     ]),
+    (("Store management (phase 1)", "إدارة المستودع (المرحلة الأولى)"), [
+        ("Q-35", "Store manager signature: you said one click with the saved signature. Should the email code (D-03) still be asked, or is one click enough for the store manager?", "توقيع أمين المستودع: ذكرت أنه بنقرة واحدة بالتوقيع المحفوظ. هل يبقى رمز البريد (D-03) مطلوبًا، أم تكفي النقرة؟", "now"),
+        ("Q-36", "Does the procurement manager still sign the request (a third signature) and can they return it, or do they simply start the purchase?", "هل يوقّع مدير المشتريات على الطلب توقيعًا ثالثًا ويستطيع إرجاعه، أم يبدأ الشراء مباشرة؟", "now"),
+        ("Q-37", "\"They can see how many days they have\": did you mean how many units they have, or something else such as days of stock or delivery time?", "«يرى كم يومًا لديه»: هل المقصود الكمية المتوفرة، أم شيء آخر مثل مدة كفاية المخزون أو مدة التوريد؟", "now"),
+        ("Q-38", "One store or several (per company, per project site)? Does \"location\" mean the store, or a place inside it such as a zone or shelf?", "مستودع واحد أم عدة مستودعات (لكل شركة أو لكل موقع مشروع)؟ وهل «الموقع» هو المستودع نفسه أم مكان داخله كالمنطقة أو الرف؟", "now"),
+        ("Q-39", "Materials a subsidiary stores in our store: whose stock are they? Do we need an owner on each stock line?", "المواد التي تخزّنها شركة تابعة في مستودعنا: لمن ملكيتها؟ وهل نحتاج حقل المالك في كل رصيد؟", "now"),
+        ("Q-40", "Value: unit price or total? Which currency? On a new receipt, which value is used: the purchase price, or an average?", "القيمة: سعر الوحدة أم الإجمالي؟ وبأي عملة؟ وعند استلام جديد، أي قيمة تُعتمد: سعر الشراء أم المتوسط؟", "prd"),
+        ("Q-41", "Excel import: a one-time load, or repeated? If repeated, does Excel overwrite quantities (like a stock count) or only add new items?", "الاستيراد من Excel: مرة واحدة أم يتكرر؟ وإن تكرر، هل يستبدل الكميات كأنه جرد، أم يضيف الأصناف الجديدة فقط؟", "prd"),
+        ("Q-42", "On-the-spot signature: name only, or also mobile or ID number, and a photo of the goods or of the supplier's delivery note?", "التوقيع في الموقع: الاسم فقط، أم معه رقم الجوال أو الهوية، وصورة للمواد أو لإشعار تسليم المورد؟", "prd"),
+        ("Q-43", "Document names: \"Goods received note\" for incoming and \"Material issue note\" for outgoing (إذن استلام مواد، إذن صرف مواد), or one \"Delivery note\" for both?", "تسمية المستندات: «إذن استلام مواد» للوارد و«إذن صرف مواد» للصادر، أم «مذكرة تسليم» واحدة للحالتين؟", "now"),
+        ("Q-44", "For in-stock lines: does the requester send someone to collect, or does the store deliver to site? Who triggers the issue?", "في البنود المتوفرة: هل يرسل مقدّم الطلب من يستلمها، أم يوصلها المستودع إلى الموقع؟ ومن يبدأ إجراء الصرف؟", "prd"),
+        ("Q-45", "Selling materials to a buyer: does it need approval and a price, and is it part of phase 1?", "بيع المواد لمشترٍ: هل يحتاج اعتمادًا وسعرًا، وهل هو ضمن المرحلة الأولى؟", "later"),
+        ("Q-46", "Condition values: new, used, damaged, scrap? Anything else?", "قيم الحالة: جديد، مستعمل، تالف، خردة؟ أم غير ذلك؟", "prd"),
+    ]),
     (("Platform and integrations", "المنصة والتكامل"), [
         ("Q-31", "Does the group use an accounting or ERP system today (for example Odoo, SAP Business One, Zoho, Qoyod) that later modules must connect to?", "هل تستخدم المجموعة اليوم نظامًا محاسبيًا أو نظام تخطيط موارد (مثل Odoo أو SAP Business One أو Zoho أو قيود) يجب أن ترتبط به الوحدات القادمة؟", "prd"),
         ("Q-32", "Expected scale: number of companies, users, PRs per month?", "الحجم المتوقع: كم شركة، وكم مستخدمًا، وكم طلبًا في الشهر؟", "prd"),
@@ -204,4 +255,23 @@ PARKING = [
     ("<b>Procurement:</b> supplier register, requests for quotation and quotation comparison, PO creation and approval, invoices, three-way match (PO, receipt, invoice), internal standards checks.",
      "<b>المشتريات:</b> سجل الموردين، وطلبات عروض الأسعار والمقارنة بينها، وإنشاء أوامر الشراء واعتمادها، والفواتير، والمطابقة الثلاثية بين أمر الشراء والاستلام والفاتورة، والتحقق من المعايير الداخلية."),
     ("<b>Group dashboards</b> across companies.", "<b>لوحات متابعة</b> على مستوى المجموعة تجمع الشركات كلها."),
+]
+
+# (en, ar, recommended phase: 1 | later)
+SUGGESTIONS = [
+    ("<b>Movement ledger.</b> Record every receipt and issue as a ledger line, and compute quantities from it. This is what makes period, item and location reports possible, and it is how Odoo works too.",
+     "<b>دفتر الحركات.</b> تُسجَّل كل عملية استلام أو صرف سطرًا في دفتر، وتُحسب الكميات منه. بهذا تصبح تقارير الفترة والصنف والموقع ممكنة، وهي الطريقة التي يعمل بها Odoo أيضًا.", "1"),
+    ("<b>Item catalogue separate from stock.</b> What an item is (number, name, unit) lives once; how much of it sits where lives in stock balances. One item can then sit in several locations.",
+     "<b>فصل دليل الأصناف عن الأرصدة.</b> تعريف الصنف (رقمه واسمه ووحدته) يُحفظ مرة واحدة، والكميات وأماكنها تُحفظ في الأرصدة، فيمكن أن يوجد الصنف الواحد في أكثر من موقع.", "1"),
+    ("<b>Reservations.</b> Hold confirmed quantities for a request until they are issued (A-13).", "<b>الحجز.</b> تُحجز الكميات المؤكدة للطلب حتى صرفها (A-13).", "1"),
+    ("<b>Item card.</b> One screen per item with every movement, balance and value over time.", "<b>بطاقة الصنف.</b> شاشة لكل صنف تعرض حركاته ورصيده وقيمته عبر الزمن.", "1"),
+    ("<b>Stock count and adjustments.</b> Count the store, compare with the system, and post approved differences. Needed once Excel stops being the master.",
+     "<b>الجرد والتسويات.</b> جرد المستودع ومقارنته بالنظام وترحيل الفروقات المعتمدة، وهو ضروري بعد أن يتوقف Excel عن كونه المرجع.", "1"),
+    ("<b>Photos and attachments on notes.</b> A photo of the goods and of the supplier's paper delivery note, kept with the signed note.",
+     "<b>صور ومرفقات على المستندات.</b> صورة للمواد ولإشعار التسليم الورقي من المورد، تُحفظ مع المستند الموقّع.", "1"),
+    ("<b>Returns and transfers.</b> Returns from projects and transfers between stores come free with general from and to (D-38).",
+     "<b>المرتجعات والتحويلات.</b> المرتجع من المشاريع والتحويل بين المستودعات متاحان تلقائيًا ما دام المرسل والمستلم عامّين (D-38).", "1"),
+    ("<b>Minimum levels and reorder alerts.</b> Warn when an item drops below a set level.", "<b>الحد الأدنى وتنبيه إعادة الطلب.</b> تنبيه عند انخفاض الصنف عن حد معين.", "later"),
+    ("<b>QR labels.</b> Print labels for items and shelves; scan them with the phone to pick items fast.", "<b>ملصقات QR.</b> طباعة ملصقات للأصناف والرفوف، ومسحها بالجوال لاختيار الأصناف بسرعة.", "later"),
+    ("<b>Unit conversions.</b> For example, buy cement by the ton and issue it by the bag.", "<b>تحويل الوحدات.</b> مثل شراء الأسمنت بالطن وصرفه بالكيس.", "later"),
 ]

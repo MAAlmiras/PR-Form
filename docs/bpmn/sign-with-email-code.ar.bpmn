@@ -10,7 +10,7 @@
         <bpmn:flowNodeRef>A1</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>A3</bpmn:flowNodeRef>
       </bpmn:lane>
-      <bpmn:lane id="Lane_Sys2" name="نظام الطلبات">
+      <bpmn:lane id="Lane_Sys2" name="النظام">
         <bpmn:flowNodeRef>A2</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>G3</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>A4</bpmn:flowNodeRef>

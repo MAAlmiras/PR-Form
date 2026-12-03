@@ -21,8 +21,8 @@ from shared import B, L, ROOT, esc, page, table
 
 DOCS = ROOT / "docs"
 UPD = L(*C.UPDATED)
-STATUS = L("Draft v0.2", "مسودة 0.2")
-PRI = {"now": ("now", "Now", "الآن"), "prd": ("prd", "Before PRD", "قبل PRD"), "later": ("later", "Later", "لاحقًا")}
+STATUS = L("Draft v0.3", "مسودة 0.3")
+PRI = {"now": ("now", "Now", "الآن"), "prd": ("prd", "Before PRD", "قبل PRD"), "later": ("later", "Later", "لاحقًا"), "done": ("done", "Answered", "أُجيب")}
 
 
 def tag(key: str) -> str:
@@ -48,9 +48,9 @@ def build_concept() -> str:
     b.append(B("p", "The agents will be set up as Claude Code subagents in .claude/agents/. Each reads this board, the PRD and the process maps first, so they share full context.",
                "سنُعدّ الوكلاء داخل Claude Code في المجلد ‎.claude/agents/‎، ويقرأ كل منهم هذه اللوحة ووثيقة المتطلبات ومخططات الإجراءات قبل أي مهمة، ليعملوا جميعًا على السياق نفسه.", "lead"))
 
-    b.append(f'<h2 id="vision">{L("Vision and roadmap", "الرؤية وخريطة الطريق")}</h2>')
-    b.append(B("p", "The procurement module is the first part of a larger internal operations platform for the group.",
-               "وحدة المشتريات هي الجزء الأول من منصة تشغيل داخلية أكبر للمجموعة.", "lead"))
+    b.append(f'<h2 id="vision">{L("Vision and phases", "الرؤية والمراحل")}</h2>')
+    b.append(B("p", "Procurement is the first part of a larger internal operations platform for the group, built in three phases (D-28).",
+               "المشتريات هي الجزء الأول من منصة تشغيل داخلية أكبر للمجموعة، تُبنى على ثلاث مراحل (D-28).", "lead"))
     road = "".join(f'<li class="{"cur" if cur else ""}"><b>{L(*t)}</b>{L(*d)}</li>' for t, d, cur in C.ROADMAP)
     b.append(f'<ol class="road">{road}</ol>')
     items = "".join(f"<li>{rich(e, a)}</li>" for e, a in C.ODOO_READY)
@@ -65,13 +65,18 @@ def build_concept() -> str:
                    [[i, L(e, a), L(we, wa)] for i, e, a, we, wa in C.ASSUMPTIONS], col_cls=["id", "", ""]))
 
     b.append(f'<h2 id="questions">{L("Open questions", "أسئلة مفتوحة")}</h2>')
-    b.append(B("p", 'Now: shapes the process maps. Before PRD: must be answered before the PRD is written. Later: can wait for UI or build.',
-               "«الآن»: يؤثر في مخططات الإجراءات. «قبل PRD»: يلزم حسمه قبل كتابة الوثيقة. «لاحقًا»: يمكن أن ينتظر مرحلة التصميم أو البناء.", "lead"))
+    b.append(B("p", 'Now: shapes the process maps. Before PRD: must be answered before the PRD is written. Later: can wait for UI or build. Answered: kept for the record.',
+               "«الآن»: يؤثر في مخططات الإجراءات. «قبل PRD»: يلزم حسمه قبل كتابة الوثيقة. «لاحقًا»: يمكن أن ينتظر مرحلة التصميم أو البناء. «أُجيب»: يبقى للتوثيق.", "lead"))
     for (ge, ga), qs in C.QUESTIONS:
         b.append(f"<h3>{L(ge, ga)}</h3>")
         b.append(table([("ID", "الرقم"), ("Question", "السؤال"), ("Priority", "الأولوية")],
                        [[q, L(e, a), tag(p)] for q, e, a, p in qs], col_cls=["id", "", ""]))
 
+    b.append(f'<h2 id="suggestions">{L("Suggestions for store management", "مقترحات لإدارة المستودع")}</h2>')
+    b.append(B("p", "Features you did not mention that most store systems need. Recommended phase shown on the right; tell me which to keep.",
+               "خصائص لم تُذكر ويحتاجها أغلب أنظمة المستودعات، مع المرحلة المقترحة لكل منها. أخبرني بما تريد الإبقاء عليه.", "lead"))
+    b.append(table([("Suggestion", "المقترح"), ("Phase", "المرحلة")],
+                   [[rich(e, a), f'<span class="tag {"now" if ph == "1" else "later"}">{L("Phase 1", "المرحلة الأولى") if ph == "1" else L("Later", "لاحقًا")}</span>'] for e, a, ph in C.SUGGESTIONS]))
     b.append(f'<h2 id="parking">{L("Parking lot: future modules", "مؤجَّل: وحدات المستقبل")}</h2>')
     b.append('<div class="panel"><ul>' + "".join(f"<li>{rich(e, a)}</li>" for e, a in C.PARKING) + "</ul></div>")
 
@@ -79,7 +84,7 @@ def build_concept() -> str:
     counts = '<div class="counts">' + "".join(
         f"<div><b>{n}</b><span>{L(e, a)}</span></div>" for n, e, a in [
             (len(C.DECIDED), "decided", "قرارًا"), (len(C.ASSUMPTIONS), "assumptions", "افتراضًا"),
-            (len(allq), "open questions", "سؤالًا مفتوحًا"), (sum(q[3] == "now" for q in allq), "needed now", "مطلوبًا الآن")]) + "</div>"
+            (sum(q[3] != "done" for q in allq), "open questions", "سؤالًا مفتوحًا"), (sum(q[3] == "now" for q in allq), "needed now", "مطلوبًا الآن")]) + "</div>"
     extra = """<style>
 ol.road{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;padding:0;margin:0 0 16px;list-style:none;counter-reset:r}
 ol.road li{background:var(--surface-sand);border-radius:14px;padding:16px;counter-increment:r}
@@ -103,6 +108,7 @@ LEGEND = [
     ('<rect x="4" y="4" width="44" height="28" rx="6" fill="#fff" stroke="#0b2a3c" stroke-width="4"/>', ("Call activity", "استدعاء إجراء"), ("Runs another process (here: signing).", "يشغّل إجراءً آخر، وهو هنا التوقيع.")),
     ('<rect x="4" y="4" width="44" height="28" rx="6" fill="#ffd0be" stroke="#0b2a3c" stroke-width="1.5"/><rect x="21" y="22" width="10" height="9" fill="#fff" stroke="#0b2a3c"/><path d="M26 24v5M23.5 26.5h5" stroke="#0b2a3c"/>', ("Collapsed sub-process", "إجراء فرعي مطوي"), ("A whole process in one box, detailed later.", "إجراء كامل في مربع واحد، يُفصَّل لاحقًا.")),
     ('<path d="M26 3l15 15-15 15-15-15z" fill="#fff" stroke="#0b2a3c" stroke-width="1.5"/>', ("Exclusive gateway", "بوابة قرار"), ("A decision: exactly one path is taken.", "نقطة قرار يُسلك فيها مسار واحد فقط.")),
+    ('<path d="M26 3l15 15-15 15-15-15z" fill="#fff" stroke="#0b2a3c" stroke-width="1.5"/><circle cx="26" cy="18" r="6" fill="none" stroke="#0b2a3c" stroke-width="2"/>', ("Inclusive gateway", "بوابة شاملة"), ("One or more paths can be taken.", "قد يُسلك مسار واحد أو أكثر.")),
     ('<path d="M4 18h40" stroke="#0b2a3c" stroke-width="1.5"/><path d="M44 13l6 5-6 5z" fill="#0b2a3c"/>', ("Sequence flow", "تسلسل الخطوات"), ("The order of steps.", "ترتيب الخطوات.")),
     ('<rect x="4" y="4" width="44" height="28" rx="6" fill="#f9e4dd" stroke="#9b3317" stroke-width="1.5"/><path d="M4 33h44" stroke="#9b3317" stroke-width="1.5"/>', ("Return path", "مسار الإرجاع"), ("Returns, rejections and lockouts (red).", "الإرجاع والرفض والإيقاف (بالأحمر).")),
     ('<path d="M18 6h-8v24h8" fill="none" stroke="#5e7580" stroke-width="1.5"/><path d="M30 18h18" stroke="#5e7580" stroke-dasharray="2 2"/>', ("Annotation", "ملاحظة"), ("A note or an open question.", "ملاحظة أو سؤال مفتوح.")),
@@ -127,40 +133,46 @@ def figure(key: str, svgs: dict, title: tuple[str, str]) -> str:
 
 
 def build_process() -> str:
-    pr, sign = P.purchase_request(), P.sign_with_code()
-    xml = {
-        "pr-en": pr.to_xml(("Internal purchase request", "طلب الشراء الداخلي"), "en"),
-        "pr-ar": pr.to_xml(("Internal purchase request", "طلب الشراء الداخلي"), "ar", rtl=True),
-        "sign-en": sign.to_xml(("Sign with email code", "التوقيع برمز البريد"), "en"),
-        "sign-ar": sign.to_xml(("Sign with email code", "التوقيع برمز البريد"), "ar", rtl=True),
-    }
+    procs = {"pr": P.purchase_request(), "sign": P.sign_with_code(), "move": P.store_movement(), "import": P.inventory_import()}
+    xml = {}
+    for key, proc in procs.items():
+        xml[f"{key}-en"] = proc.to_xml(proc.pool_name, "en")
+        xml[f"{key}-ar"] = proc.to_xml(proc.pool_name, "ar", rtl=True)
     out = DOCS / "bpmn"
     out.mkdir(parents=True, exist_ok=True)
     for old in out.glob("*.bpmn"):
         old.unlink()
-    names = {"pr": "purchase-request", "sign": "sign-with-email-code"}
+    names = {"pr": "purchase-request", "sign": "sign-with-email-code", "move": "receive-or-issue-materials", "import": "inventory-import"}
     for k, v in xml.items():
-        base, lang = k.split("-")
+        base, lang = k.rsplit("-", 1)
         (out / f"{names[base]}.{lang}.bpmn").write_text(v)
     svgs = render([(k, v, k.endswith("-ar")) for k, v in xml.items()])
 
     files = " · ".join(f'<a href="bpmn/{n}.{lg}.bpmn"><code>{n}.{lg}.bpmn</code></a>' for n in names.values() for lg in ("en", "ar"))
     b = []
     b.append(f'<h2>{L("1. Internal purchase request", "١. طلب الشراء الداخلي")}</h2>')
-    b.append(B("p", "From \"materials needed\" to an approved, sealed request handed to the procurement cycle. Any return sends the request back to the requester and the whole cycle starts again.",
-               "من لحظة الحاجة إلى المواد حتى يصبح الطلب معتمدًا ومختومًا وينتقل إلى دورة المشتريات. وأي إرجاع يعيد الطلب إلى مقدّمه لتبدأ الدورة من أولها.", "lead"))
+    b.append(B("p", "From \"materials needed\" to each line being either issued from the store or passed to procurement for purchase. A line fully in stock never reaches procurement. Any return sends the request back to the requester and the cycle starts again.",
+               "من لحظة الحاجة إلى المواد حتى يُصرف كل بند من المستودع أو ينتقل إلى المشتريات لشرائه. والبند المتوفر كاملًا لا يصل إلى المشتريات أبدًا. وأي إرجاع يعيد الطلب إلى مقدّمه لتبدأ الدورة من أولها.", "lead"))
     b.append(figure("pr", svgs, ("Internal purchase request, BPMN 2.0", "طلب الشراء الداخلي، مخطط BPMN 2.0")))
     b.append(steps_table(P.PR_STEPS))
     b.append(f'<h2>{L("2. Sign with email code", "٢. التوقيع برمز البريد")}</h2>')
-    b.append(B("p", "Used three times in diagram 1 (steps 2, 6 and 9), where it appears as a call activity with a bold border.",
-               "يتكرر ثلاث مرات في المخطط ١ (الخطوات ٢ و٦ و٩)، ويظهر هناك مربعًا بإطار عريض.", "lead"))
+    b.append(B("p", "Used in diagram 1 for the requester (step 2) and, depending on Q-35, the store manager (step 6). It appears there as a call activity with a bold border.",
+               "يُستخدم في المخطط ١ لتوقيع مقدّم الطلب (الخطوة ٢)، ولتوقيع أمين المستودع (الخطوة ٦) حسب ما يُحسم في Q-35، ويظهر هناك مربعًا بإطار عريض.", "lead"))
     b.append(figure("sign", svgs, ("Sign with email code, BPMN 2.0", "التوقيع برمز البريد، مخطط BPMN 2.0")))
     b.append(steps_table(P.SIGN_STEPS))
-    b.append(f'<h2>{L("3. Still to model", "٣. ما بقي رسمه")}</h2>')
+    b.append(f'<h2>{L("3. Receive or issue materials", "٣. استلام المواد أو صرفها")}</h2>')
+    b.append(B("p", "One flow for every store movement, in or out, with any party on either side. The counterpart has no account and signs with a finger on the store manager's phone.",
+               "إجراء واحد لكل حركة مخزنية، استلامًا أو صرفًا، مع أي طرف في الجانبين. الطرف الآخر لا يملك حسابًا، فيوقّع بإصبعه على جوال أمين المستودع.", "lead"))
+    b.append(figure("move", svgs, ("Receive or issue materials, BPMN 2.0", "استلام المواد أو صرفها، مخطط BPMN 2.0")))
+    b.append(steps_table(P.MOVE_STEPS))
+    b.append(f'<h2>{L("4. Load inventory from Excel", "٤. تحميل المخزون من Excel")}</h2>')
+    b.append(B("p", "The admin loads today's Excel register into the inventory, maps its columns once, and checks a preview before anything changes.",
+               "يحمّل المشرف سجل Excel الحالي إلى المخزون، ويربط أعمدته مرة واحدة، ويراجع المعاينة قبل أي تغيير.", "lead"))
+    b.append(figure("import", svgs, ("Load inventory from Excel, BPMN 2.0", "تحميل المخزون من Excel، مخطط BPMN 2.0")))
+    b.append(steps_table(P.IMPORT_STEPS))
+    b.append(f'<h2>{L("5. Still to model", "٥. ما بقي رسمه")}</h2>')
     items = "".join(f"<li>{L(e, a)}</li>" for e, a in P.STILL_TO_MODEL)
-    b.append(f'<div class="panel"><b>{L("Step 11, the procurement cycle, is waiting for your description. Expected parts, to be confirmed:", "الخطوة ١١، دورة المشتريات، تنتظر وصفك. الأجزاء المتوقعة، وهي قابلة للتعديل:")}</b><ul>{items}</ul>'
-             + B("p", "Open questions that will change diagram 1: Q-08, Q-09, Q-10, Q-11, Q-12, Q-13, Q-14, Q-15.",
-                 "أسئلة مفتوحة ستغيّر المخطط ١: Q-08 وQ-09 وQ-10 وQ-11 وQ-12 وQ-13 وQ-14 وQ-15.") + "</div>")
+    b.append(f'<div class="panel"><ul>{items}</ul></div>')
     b.append(f'<h2>{L("How to read the diagrams", "كيف تُقرأ المخططات")}</h2>')
     b.append('<div class="legend">' + "".join(
         f'<div><svg viewBox="0 0 52 36" aria-hidden="true">{s}</svg><span><b>{L(*t)}</b>{L(*d)}</span></div>' for s, t, d in LEGEND) + "</div>")
@@ -182,8 +194,8 @@ def build_process() -> str:
 .legend b{display:block;font-weight:600}
 </style>"""
     return page("process-procurement.html", ("Procurement process", "إجراءات المشتريات"),
-                ("Business process maps in BPMN 2.0 for the procurement module. Version 0.2 covers the internal purchase request and signing as decided so far. The procurement cycle after approval is still to be described.",
-                 "مخططات إجراءات وحدة المشتريات بترميز BPMN 2.0. تغطي النسخة 0.2 طلب الشراء الداخلي والتوقيع كما تقررا حتى الآن، أما دورة المشتريات بعد الاعتماد فتنتظر الوصف."),
+                ("Business process maps in BPMN 2.0 for phase 1: the internal purchase request, signing, receiving and issuing materials, and loading the inventory. Purchasing itself is phase 2.",
+                 "مخططات إجراءات المرحلة الأولى بترميز BPMN 2.0: طلب الشراء الداخلي، والتوقيع، واستلام المواد وصرفها، وتحميل المخزون. أما الشراء نفسه فمكانه المرحلة الثانية."),
                 [("Status", "الحالة", STATUS), ("Updated", "آخر تحديث", UPD)],
                 "\n".join(b), extra_head=extra)
 
@@ -194,7 +206,7 @@ def build_stakeholders() -> str:
     b = []
     b.append(f'<h2>{L("Relationship map", "خريطة العلاقات")}</h2>')
     b.append(B("p", "People inside each company hand the request on in a fixed order. The super admin runs the whole platform. Microsoft 365 provides sign-in and email; accounting receives the year-end output.",
-               "ينتقل الطلب بين موظفي الشركة بترتيب ثابت، ويدير المشرف العام المنصة كلها. يوفّر Microsoft 365 الدخول والبريد، وتستلم المحاسبة مخرجات نهاية السنة.", "lead"))
+               "ينتقل الطلب بين موظفي الشركة بترتيب ثابت. السائقون والفنيون لا يملكون حسابات، ويوقّعون مستندات المستودع في الموقع. ويدير المشرف العام المنصة كلها، ويوفّر Microsoft 365 الدخول والبريد.", "lead"))
     b.append(f'<div class="map"><div class="en">{S.map_svg("en")}</div><div class="ar">{S.map_svg("ar")}</div></div>')
     b.append('<div class="key">' + "".join(f"<span>{svg}{L(*t)}</span>" for svg, t in S.KEY) + "</div>")
     b.append(f'<h2>{L("Who they are and what they need", "من هم وماذا يحتاجون")}</h2>')
@@ -207,9 +219,9 @@ def build_stakeholders() -> str:
                    col_cls=["", "", "", "", "", "refs"]))
     b.append(f'<h2>{L("Responsibility by step", "المسؤوليات في كل خطوة")}</h2>')
     keyline = " · ".join(f"<b>{k}</b> {L(*v)}" for k, v in S.RACI_KEY.items())
-    b.append(f'<p class="lead">{keyline}. {L("Covers the internal purchase request; the procurement cycle is added once described.", "يغطي الجدول طلب الشراء الداخلي، وتُضاف دورة المشتريات بعد وصفها.")}</p>')
+    b.append(f'<p class="lead">{keyline}. {L("Covers phase 1: the purchase request and the store.", "يغطي الجدول المرحلة الأولى: طلب الشراء والمستودع.")}</p>')
     rows = [[L(*step)] + [f'<b class="{v}">{v}</b>' if v else "" for v in vals] for step, vals in S.RACI]
-    b.append(table([("Step", "الخطوة")] + S.RACI_COLS, rows, cls="raci", col_cls=[""] + ["c"] * 6))
+    b.append(table([("Step", "الخطوة")] + S.RACI_COLS, rows, cls="raci", col_cls=[""] + ["c"] * len(S.RACI_COLS)))
     extra = """<style>
 .map{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:#fff}
 .map svg{display:block;width:100%;min-width:900px;height:auto}

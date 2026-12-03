@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:color="http://www.omg.org/spec/BPMN/non-normative/color/1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Defs_Process_Import" targetNamespace="https://almiras.sa/bpmn" exporter="Almiras bpmn_gen" exporterVersion="2.0" xml:lang="ar">
+  <bpmn:collaboration id="Collab_Process_Import">
+    <bpmn:participant id="Pool_Process_Import" name="تحميل المخزون من Excel" processRef="Process_Import" />
+  </bpmn:collaboration>
+  <bpmn:process id="Process_Import" name="تحميل المخزون من Excel" isExecutable="false">
+    <bpmn:laneSet id="LaneSet_Process_Import">
+      <bpmn:lane id="Lane_Admin" name="المشرف">
+        <bpmn:flowNodeRef>IS</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>I1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>I3</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>I5</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>I6</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Sys4" name="النظام">
+        <bpmn:flowNodeRef>I2</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>I4</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>G7</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>I7</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>IE</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="IS" name="سجل Excel الحالي">
+      <bpmn:outgoing>J1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:userTask id="I1" name="١. رفع ملف Excel">
+      <bpmn:incoming>J1</bpmn:incoming>
+      <bpmn:outgoing>J2</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="I2" name="٢. قراءة الأعمدة واقتراح الربط">
+      <bpmn:incoming>J2</bpmn:incoming>
+      <bpmn:outgoing>J3</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:userTask id="I3" name="٣. تأكيد ربط الأعمدة">
+      <bpmn:incoming>J3</bpmn:incoming>
+      <bpmn:outgoing>J4</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="I4" name="٤. فحص الصفوف: الوحدات والأرقام والتكرار">
+      <bpmn:incoming>J4</bpmn:incoming>
+      <bpmn:incoming>J7</bpmn:incoming>
+      <bpmn:outgoing>J5</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="G7" name="٥. هل توجد مشكلات؟">
+      <bpmn:incoming>J5</bpmn:incoming>
+      <bpmn:outgoing>J6</bpmn:outgoing>
+      <bpmn:outgoing>J8</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="I5" name="٦. تصحيح الربط أو استبعاد صفوف">
+      <bpmn:incoming>J6</bpmn:incoming>
+      <bpmn:outgoing>J7</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="I6" name="٧. مراجعة المعاينة: الأصناف الجديدة والمعدّلة">
+      <bpmn:incoming>J8</bpmn:incoming>
+      <bpmn:outgoing>J9</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="I7" name="٨. استيراد الأصناف والأرصدة الافتتاحية">
+      <bpmn:incoming>J9</bpmn:incoming>
+      <bpmn:outgoing>J10</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="IE" name="اكتمل تحميل المخزون">
+      <bpmn:incoming>J10</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="J1" name="" sourceRef="IS" targetRef="I1" />
+    <bpmn:sequenceFlow id="J2" name="" sourceRef="I1" targetRef="I2" />
+    <bpmn:sequenceFlow id="J3" name="" sourceRef="I2" targetRef="I3" />
+    <bpmn:sequenceFlow id="J4" name="" sourceRef="I3" targetRef="I4" />
+    <bpmn:sequenceFlow id="J5" name="" sourceRef="I4" targetRef="G7" />
+    <bpmn:sequenceFlow id="J6" name="نعم" sourceRef="G7" targetRef="I5" />
+    <bpmn:sequenceFlow id="J7" name="" sourceRef="I5" targetRef="I4" />
+    <bpmn:sequenceFlow id="J8" name="لا" sourceRef="G7" targetRef="I6" />
+    <bpmn:sequenceFlow id="J9" name="" sourceRef="I6" targetRef="I7" />
+    <bpmn:sequenceFlow id="J10" name="" sourceRef="I7" targetRef="IE" />
+    <bpmn:textAnnotation id="Q1"><bpmn:text>تحميل لمرة واحدة أم يتكرر؟ انظر Q-41</bpmn:text></bpmn:textAnnotation>
+    <bpmn:association id="Assoc_Q1" sourceRef="I1" targetRef="Q1" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_Process_Import">
+    <bpmndi:BPMNPlane id="Plane_Process_Import" bpmnElement="Collab_Process_Import">
+      <bpmndi:BPMNShape id="Pool_Process_Import_di" bpmnElement="Pool_Process_Import" isHorizontal="true" color:background-color="#ffffff" color:border-color="#0b2a3c"><dc:Bounds x="0" y="0" width="1625" height="260" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Admin_di" bpmnElement="Lane_Admin" isHorizontal="true" color:background-color="#ffffff" color:border-color="#0b2a3c"><dc:Bounds x="30" y="0" width="1595" height="130" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Sys4_di" bpmnElement="Lane_Sys4" isHorizontal="true" color:background-color="#ffffff" color:border-color="#0b2a3c"><dc:Bounds x="30" y="130" width="1595" height="130" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="IS_di" bpmnElement="IS" color:background-color="#ffffff" color:border-color="#0b2a3c"><dc:Bounds x="1467" y="47" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="1425" y="89" width="120" height="40" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="I1_di" bpmnElement="I1" color:background-color="#ffffff" color:border-color="#0b2a3c"><dc:Bounds x="1255" y="25" width="130" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="I2_di" bpmnElement="I2" color:background-color="#ffeee8" color:border-color="#0b2a3c"><dc:Bounds x="1090" y="155" width="130" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="I3_di" bpmnElement="I3" color:background-color="#ffffff" color:border-color="#0b2a3c"><dc:Bounds x="925" y="25" width="130" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="I4_di" bpmnElement="I4" color:background-color="#ffeee8" color:border-color="#0b2a3c"><dc:Bounds x="760" y="155" width="130" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G7_di" bpmnElement="G7" color:background-color="#ffffff" color:border-color="#0b2a3c"><dc:Bounds x="635" y="170" width="50" height="50" /><bpmndi:BPMNLabel><dc:Bounds x="687" y="122" width="110" height="40" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="I5_di" bpmnElement="I5" color:background-color="#f9e4dd" color:border-color="#9b3317"><dc:Bounds x="595" y="25" width="130" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="I6_di" bpmnElement="I6" color:background-color="#ffffff" color:border-color="#0b2a3c"><dc:Bounds x="430" y="25" width="130" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="I7_di" bpmnElement="I7" color:background-color="#ffeee8" color:border-color="#0b2a3c"><dc:Bounds x="265" y="155" width="130" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="IE_di" bpmnElement="IE" color:background-color="#ffffff" color:border-color="#0b2a3c"><dc:Bounds x="147" y="177" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="105" y="219" width="120" height="40" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="J1_di" bpmnElement="J1" color:border-color="#0b2a3c"><di:waypoint x="1467" y="65" /><di:waypoint x="1385" y="65" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="J2_di" bpmnElement="J2" color:border-color="#0b2a3c"><di:waypoint x="1320" y="105" /><di:waypoint x="1320" y="195" /><di:waypoint x="1220" y="195" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="J3_di" bpmnElement="J3" color:border-color="#0b2a3c"><di:waypoint x="1155" y="155" /><di:waypoint x="1155" y="65" /><di:waypoint x="1055" y="65" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="J4_di" bpmnElement="J4" color:border-color="#0b2a3c"><di:waypoint x="990" y="105" /><di:waypoint x="990" y="195" /><di:waypoint x="890" y="195" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="J5_di" bpmnElement="J5" color:border-color="#0b2a3c"><di:waypoint x="760" y="195" /><di:waypoint x="685" y="195" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="J6_di" bpmnElement="J6" color:border-color="#9b3317"><di:waypoint x="660" y="170" /><di:waypoint x="660" y="105" /><bpmndi:BPMNLabel><dc:Bounds x="564" y="124" width="90" height="28" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="J7_di" bpmnElement="J7" color:border-color="#9b3317"><di:waypoint x="725" y="65" /><di:waypoint x="825" y="65" /><di:waypoint x="825" y="155" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="J8_di" bpmnElement="J8" color:border-color="#0b2a3c"><di:waypoint x="635" y="195" /><di:waypoint x="495" y="195" /><di:waypoint x="495" y="105" /><bpmndi:BPMNLabel><dc:Bounds x="537" y="201" width="90" height="28" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="J9_di" bpmnElement="J9" color:border-color="#0b2a3c"><di:waypoint x="495" y="105" /><di:waypoint x="495" y="195" /><di:waypoint x="395" y="195" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="J10_di" bpmnElement="J10" color:border-color="#0b2a3c"><di:waypoint x="265" y="195" /><di:waypoint x="183" y="195" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Q1_di" bpmnElement="Q1" color:border-color="#5e7580"><dc:Bounds x="1210" y="120" width="170" height="44" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Assoc_Q1_di" bpmnElement="Assoc_Q1" color:border-color="#5e7580"><di:waypoint x="1320" y="105" /><di:waypoint x="1370" y="120" /></bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

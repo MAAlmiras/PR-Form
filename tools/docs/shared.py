@@ -101,6 +101,8 @@ td.refs{font-size:13px;color:var(--ink-muted);white-space:nowrap}
 .tag.now::before{background:var(--orange)}
 .tag.prd::before{background:var(--ink)}
 .tag.later{color:var(--ink-muted)}
+.tag.done{color:var(--ink-muted)}
+.tag.done::before{background:none;border:1.5px solid var(--ink-muted);box-sizing:border-box}
 .counts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 .counts div{background:rgba(255,238,232,.08);border-radius:12px;padding:10px 16px}
 .counts b{display:block;font:700 26px/1.2 "Bricolage Grotesque",sans-serif;color:var(--sand)}

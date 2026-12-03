@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:color="http://www.omg.org/spec/BPMN/non-normative/color/1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Defs_Process_Move" targetNamespace="https://almiras.sa/bpmn" exporter="Almiras bpmn_gen" exporterVersion="2.0" xml:lang="en">
+  <bpmn:collaboration id="Collab_Process_Move">
+    <bpmn:participant id="Pool_Process_Move" name="Receive or issue materials" processRef="Process_Move" />
+  </bpmn:collaboration>
+  <bpmn:process id="Process_Move" name="Receive or issue materials" isExecutable="false">
+    <bpmn:laneSet id="LaneSet_Process_Move">
+      <bpmn:lane id="Lane_Keeper" name="Store manager (preparer)">
+        <bpmn:flowNodeRef>MS</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>B1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>B2</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>B4</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>B6</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Cp" name="Driver, technician or courier (no account)">
+        <bpmn:flowNodeRef>B3</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>G6</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>B5</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Sys3" name="System">
+        <bpmn:flowNodeRef>B7</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ME</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="MS" name="Materials arrive or are collected">
+      <bpmn:outgoing>K1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:userTask id="B1" name="1. Create note: type, from, to">
+      <bpmn:incoming>K1</bpmn:incoming>
+      <bpmn:outgoing>K2</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="B2" name="2. Add items and quantities">
+      <bpmn:incoming>K2</bpmn:incoming>
+      <bpmn:incoming>K5</bpmn:incoming>
+      <bpmn:outgoing>K3</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="B3" name="3. Inspect materials together">
+      <bpmn:incoming>K3</bpmn:incoming>
+      <bpmn:outgoing>K4</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="G6" name="4. Matches the note?">
+      <bpmn:incoming>K4</bpmn:incoming>
+      <bpmn:outgoing>K5</bpmn:outgoing>
+      <bpmn:outgoing>K6</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="B4" name="5. Type their name, hand over phone">
+      <bpmn:incoming>K6</bpmn:incoming>
+      <bpmn:outgoing>K7</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="B5" name="6. Sign with finger">
+      <bpmn:incoming>K7</bpmn:incoming>
+      <bpmn:outgoing>K8</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="B6" name="7. Sign as preparer">
+      <bpmn:incoming>K8</bpmn:incoming>
+      <bpmn:outgoing>K9</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="B7" name="8. Post to inventory, issue PDF">
+      <bpmn:incoming>K9</bpmn:incoming>
+      <bpmn:outgoing>K10</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="ME" name="Inventory updated">
+      <bpmn:incoming>K10</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="K1" name="" sourceRef="MS" targetRef="B1" />
+    <bpmn:sequenceFlow id="K2" name="" sourceRef="B1" targetRef="B2" />
+    <bpmn:sequenceFlow id="K3" name="" sourceRef="B2" targetRef="B3" />
+    <bpmn:sequenceFlow id="K4" name="" sourceRef="B3" targetRef="G6" />
+    <bpmn:sequenceFlow id="K5" name="No: correct" sourceRef="G6" targetRef="B2" />
+    <bpmn:sequenceFlow id="K6" name="Yes" sourceRef="G6" targetRef="B4" />
+    <bpmn:sequenceFlow id="K7" name="" sourceRef="B4" targetRef="B5" />
+    <bpmn:sequenceFlow id="K8" name="" sourceRef="B5" targetRef="B6" />
+    <bpmn:sequenceFlow id="K9" name="" sourceRef="B6" targetRef="B7" />
+    <bpmn:sequenceFlow id="K10" name="" sourceRef="B7" targetRef="ME" />
+    <bpmn:textAnnotation id="O1"><bpmn:text>From and to can be any party: store, supplier, subsidiary, project, buyer (D-38)</bpmn:text></bpmn:textAnnotation>
+    <bpmn:association id="Assoc_O1" sourceRef="B1" targetRef="O1" />
+    <bpmn:textAnnotation id="O2"><bpmn:text>The counterpart has no account; the store's phone is used (D-39)</bpmn:text></bpmn:textAnnotation>
+    <bpmn:association id="Assoc_O2" sourceRef="B5" targetRef="O2" />
+    <bpmn:textAnnotation id="O3"><bpmn:text>Incoming: the preparer is also the receiver</bpmn:text></bpmn:textAnnotation>
+    <bpmn:association id="Assoc_O3" sourceRef="B6" targetRef="O3" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_Process_Move">
+    <bpmndi:BPMNPlane id="Plane_Process_Move" bpmnElement="Collab_Process_Move">
+      <bpmndi:BPMNShape id="Pool_Process_Move_di" bpmnElement="Pool_Process_Move" isHorizontal="true" color:background-color="#ffffff" color:border-color="#0b2a3c"><dc:Bounds x="0" y="0" width="1790" height="390" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Keeper_di" bpmnElement="Lane_Keeper" isHorizontal="true" color:background-color="#ffffff" color:border-color="#0b2a3c"><dc:Bounds x="30" y="0" width="1760" height="130" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Cp_di" bpmnElement="Lane_Cp" isHorizontal="true" color:background-color="#ffffff" color:border-color="#0b2a3c"><dc:Bounds x="30" y="130" width="1760" height="130" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Sys3_di" bpmnElement="Lane_Sys3" isHorizontal="true" color:background-color="#ffffff" color:border-color="#0b2a3c"><dc:Bounds x="30" y="260" width="1760" height="130" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="MS_di" bpmnElement="MS" color:background-color="#ffffff" color:border-color="#0b2a3c"><dc:Bounds x="147" y="47" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="105" y="89" width="120" height="40" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="B1_di" bpmnElement="B1" color:background-color="#ffffff" color:border-color="#0b2a3c"><dc:Bounds x="265" y="25" width="130" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="B2_di" bpmnElement="B2" color:background-color="#ffffff" color:border-color="#0b2a3c"><dc:Bounds x="430" y="25" width="130" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="B3_di" bpmnElement="B3" color:background-color="#ffffff" color:border-color="#0b2a3c"><dc:Bounds x="595" y="155" width="130" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G6_di" bpmnElement="G6" color:background-color="#ffffff" color:border-color="#0b2a3c"><dc:Bounds x="800" y="170" width="50" height="50" /><bpmndi:BPMNLabel><dc:Bounds x="688" y="122" width="110" height="40" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="B4_di" bpmnElement="B4" color:background-color="#ffffff" color:border-color="#0b2a3c"><dc:Bounds x="925" y="25" width="130" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="B5_di" bpmnElement="B5" color:background-color="#ffffff" color:border-color="#0b2a3c"><dc:Bounds x="1090" y="155" width="130" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="B6_di" bpmnElement="B6" color:background-color="#ffffff" color:border-color="#0b2a3c"><dc:Bounds x="1255" y="25" width="130" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="B7_di" bpmnElement="B7" color:background-color="#ffeee8" color:border-color="#0b2a3c"><dc:Bounds x="1420" y="285" width="130" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ME_di" bpmnElement="ME" color:background-color="#ffffff" color:border-color="#0b2a3c"><dc:Bounds x="1632" y="307" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="1590" y="349" width="120" height="40" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="K1_di" bpmnElement="K1" color:border-color="#0b2a3c"><di:waypoint x="183" y="65" /><di:waypoint x="265" y="65" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="K2_di" bpmnElement="K2" color:border-color="#0b2a3c"><di:waypoint x="395" y="65" /><di:waypoint x="430" y="65" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="K3_di" bpmnElement="K3" color:border-color="#0b2a3c"><di:waypoint x="495" y="105" /><di:waypoint x="495" y="195" /><di:waypoint x="595" y="195" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="K4_di" bpmnElement="K4" color:border-color="#0b2a3c"><di:waypoint x="725" y="195" /><di:waypoint x="800" y="195" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="K5_di" bpmnElement="K5" color:border-color="#9b3317"><di:waypoint x="825" y="170" /><di:waypoint x="825" y="65" /><di:waypoint x="560" y="65" /><bpmndi:BPMNLabel><dc:Bounds x="831" y="104" width="90" height="28" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="K6_di" bpmnElement="K6" color:border-color="#0b2a3c"><di:waypoint x="850" y="195" /><di:waypoint x="990" y="195" /><di:waypoint x="990" y="105" /><bpmndi:BPMNLabel><dc:Bounds x="858" y="169" width="90" height="28" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="K7_di" bpmnElement="K7" color:border-color="#0b2a3c"><di:waypoint x="1055" y="65" /><di:waypoint x="1155" y="65" /><di:waypoint x="1155" y="155" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="K8_di" bpmnElement="K8" color:border-color="#0b2a3c"><di:waypoint x="1220" y="195" /><di:waypoint x="1320" y="195" /><di:waypoint x="1320" y="105" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="K9_di" bpmnElement="K9" color:border-color="#0b2a3c"><di:waypoint x="1385" y="65" /><di:waypoint x="1485" y="65" /><di:waypoint x="1485" y="285" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="K10_di" bpmnElement="K10" color:border-color="#0b2a3c"><di:waypoint x="1550" y="325" /><di:waypoint x="1632" y="325" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="O1_di" bpmnElement="O1" color:border-color="#5e7580"><dc:Bounds x="270" y="120" width="210" height="58" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Assoc_O1_di" bpmnElement="Assoc_O1" color:border-color="#5e7580"><di:waypoint x="330" y="105" /><di:waypoint x="280" y="120" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="O2_di" bpmnElement="O2" color:border-color="#5e7580"><dc:Bounds x="1095" y="250" width="200" height="58" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Assoc_O2_di" bpmnElement="Assoc_O2" color:border-color="#5e7580"><di:waypoint x="1155" y="235" /><di:waypoint x="1105" y="250" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="O3_di" bpmnElement="O3" color:border-color="#5e7580"><dc:Bounds x="1330" y="120" width="150" height="44" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Assoc_O3_di" bpmnElement="Assoc_O3" color:border-color="#5e7580"><di:waypoint x="1320" y="105" /><di:waypoint x="1340" y="120" /></bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

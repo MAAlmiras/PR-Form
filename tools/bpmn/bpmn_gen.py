@@ -14,7 +14,7 @@ from xml.sax.saxutils import escape
 
 SIZES = {
     "startEvent": (36, 36), "endEvent": (36, 36), "intermediateThrowEvent": (36, 36),
-    "exclusiveGateway": (50, 50), "parallelGateway": (50, 50),
+    "exclusiveGateway": (50, 50), "parallelGateway": (50, 50), "inclusiveGateway": (50, 50),
     "task": (130, 80), "userTask": (130, 80), "serviceTask": (130, 80), "sendTask": (130, 80),
     "callActivity": (130, 80), "subProcess": (130, 80),
 }
@@ -26,7 +26,7 @@ STYLE = {
     "userTask": (WHITE, NAVY), "callActivity": (WHITE, NAVY),
     "serviceTask": (SAND, NAVY), "sendTask": (SAND, NAVY),
     "subProcess": (PEACH200, NAVY),
-    "exclusiveGateway": (WHITE, NAVY), "parallelGateway": (WHITE, NAVY),
+    "exclusiveGateway": (WHITE, NAVY), "parallelGateway": (WHITE, NAVY), "inclusiveGateway": (WHITE, NAVY),
     "startEvent": (WHITE, NAVY), "endEvent": (WHITE, NAVY),
 }
 RETURN_STYLE = (RED100, RED700)
