@@ -144,7 +144,17 @@ DECIDED = [
     ("D-39", "The counterpart (driver, technician or courier) has no account. The person preparing the note types their name and hands over the phone, and the counterpart signs with a finger. This belongs to the preparer's role, whoever holds it. On incoming notes the preparer is also the receiver.",
      "الطرف الآخر (السائق أو الفني أو المندوب) لا يملك حسابًا، فيكتب مُعِدّ المستند اسمه ويسلّمه الجوال ليوقّع بإصبعه. وهذه صلاحية مرتبطة بدور المُعِد أيًّا كان شاغله، وفي الاستلام يكون المُعِد هو المستلم.", "Chat, 3 Dec", "المحادثة، 3 ديسمبر"),
     ("D-40", "Inventory reports by period, by item and by location are designed in from the start and built later.",
-     "تقارير المخزون حسب الفترة والصنف والموقع تُراعى في التصميم من البداية، وتُبنى لاحقًا.", "Chat, 3 Dec", "المحادثة، 3 ديسمبر"),
+     "تقارير المخزون حسب الفترة والصنف والموقع تُراعى في التصميم من البداية، وتُبنى لاحقًا.", "Chat, 3 Dec", "المحادثة، 3 ديسمبر"),    ("D-41", "The purchase request PDF carries only the requesting company's identity: its logo, legal names, CR number, address, colours and font, all set by the super admin in company settings. No Almiras branding on portfolio company documents.",
+     "يحمل ملف PDF لطلب الشراء هوية الشركة الطالبة وحدها: شعارها واسمها الرسمي ورقم سجلها التجاري وعنوانها وألوانها وخطها، ويضبطها المشرف العام في إعدادات الشركة. ولا تظهر هوية المراس على مستندات الشركات التابعة.", "Chat, 3 Dec", "المحادثة، 3 ديسمبر"),
+    ("D-42", "The QR code opens the request's verification page in the platform through an unguessable link. It confirms the request is authentic and who signed it when, and lets signed-in users with access open the request itself.",
+     "يفتح رمز QR صفحة التحقق من الطلب في المنصة عبر رابط يتعذر تخمينه، فتؤكد الصفحة أن الطلب أصلي ومن وقّعه ومتى، ويستطيع المستخدم المسجّل ذو الصلاحية فتح الطلب نفسه منها.", "Chat, 3 Dec", "المحادثة، 3 ديسمبر"),
+    ("D-43", "The signature certificate (signers, times, verification, device, IP, signature IDs, activity history) stays in the system and is left out of the PDF. The super admin sees it now; an auditor role comes later.",
+     "تبقى شهادة التوقيع (الموقّعون وأوقات التوقيع وطريقة التحقق والجهاز وعنوان IP ومعرّفات التواقيع وسجل النشاط) داخل النظام ولا تُرفق بملف PDF. يطّلع عليها المشرف العام الآن، ويُضاف دور للمراجعة لاحقًا.", "Chat, 3 Dec", "المحادثة، 3 ديسمبر"),
+    ("D-44", "The request PDF has two signatures: the requester and the store manager. Procurement receives the signed request and does not sign it.",
+     "يحمل ملف الطلب توقيعين: مقدّم الطلب وأمين المستودع. أما المشتريات فتستلم الطلب موقّعًا دون أن توقّع عليه.", "Chat, 3 Dec", "المحادثة، 3 ديسمبر"),
+    ("D-45", "Every request names the requesting department; the project and project number are optional. Signature boxes show each signer's own job title, so HR, accounts or the store can request as easily as a project.",
+     "يذكر كل طلب الإدارة الطالبة، أما المشروع ورقمه فاختياريان. وتعرض خانات التوقيع المسمى الوظيفي لكل موقّع، فتطلب الموارد البشرية أو الحسابات أو المستودع بالسهولة نفسها التي يطلب بها مدير المشروع.", "Chat, 3 Dec", "المحادثة، 3 ديسمبر"),
+    ("D-46", "Documents separate values with a vertical line ( | ) rather than a dot.", "تفصل المستندات بين القيم بخط عمودي ( | ) بدل النقطة.", "Chat, 3 Dec", "المحادثة، 3 ديسمبر"),
 ]
 
 # (id, en, ar, if_wrong_en, if_wrong_ar)
@@ -182,7 +192,10 @@ ASSUMPTIONS = [
     ("A-16", "The note keeps three signature boxes. Incoming: prepared and received by the store manager, checked by the deliverer. Outgoing: prepared by the store manager, checked and received by the collector.", "يبقى في المستند ثلاث خانات توقيع. في الاستلام: يعدّه أمين المستودع ويستلمه، ويفحصه المُسلِّم. وفي الصرف: يعدّه أمين المستودع، ويفحصه المستلم ويوقّع بالاستلام.",
      "Two boxes only.", "خانتان فقط."),
     ("A-17", "A movement note can be created on its own (a supplier delivery, a return from a project) or from an approved request.", "يمكن إنشاء مستند الحركة مستقلًا، كتوريد من مورد أو مرتجع من مشروع، أو من طلب معتمد.",
-     "Only from requests.", "من الطلبات فقط."),
+     "Only from requests.", "من الطلبات فقط."),    ("A-18", "The verification page is public but shows only a summary: company, request number, status, signer names and times, and whether the file is unchanged. The full request needs sign-in.", "صفحة التحقق متاحة للجميع لكنها تعرض ملخصًا فقط: الشركة ورقم الطلب وحالته وأسماء الموقّعين وأوقات توقيعهم وسلامة الملف من التعديل. أما الطلب كاملًا فيتطلب تسجيل الدخول.",
+     "Sign-in needed for everything.", "تسجيل الدخول مطلوب لكل شيء."),
+    ("A-19", "Generated PDFs are named with the Almiras naming standard, using the request revision: \"Lizam - Purchase Request LZ-PR-2026-0147 - Rev02.pdf\".", "تُسمّى ملفات PDF المولّدة وفق معيار التسمية في المراس، مع رقم نسخة الطلب، مثل: Lizam - Purchase Request LZ-PR-2026-0147 - Rev02.pdf.",
+     "Another naming pattern.", "نمط تسمية آخر."),
 ]
 
 # group (en, ar) -> list of (id, en, ar, priority)  priority: now | prd | later
@@ -220,7 +233,7 @@ QUESTIONS = [
         ("Q-24", "Code rules: proposed 6 digits, valid 10 minutes, 5 wrong tries then a 15-minute lock. OK?", "ضوابط الرمز المقترحة: ست خانات، صالح عشر دقائق، وبعد خمس محاولات خاطئة يُقفل التوقيع ربع ساعة. هل نعتمدها؟", "prd"),
         ("Q-25", "If a user has not saved a signature image, block signing, or print their typed name in a signature style?", "إذا لم يحفظ المستخدم صورة توقيعه، هل نمنعه من التوقيع أم نطبع اسمه بخط يشبه التوقيع؟", "prd"),
         ("Q-26", "Seal certificate: start with an Almiras self-issued certificate, or buy a document-signing certificate from a licensed Saudi provider from day one?", "شهادة الختم: هل نبدأ بشهادة تصدرها المراس لنفسها، أم نشتري من اليوم الأول شهادة توقيع مستندات من مزود سعودي مرخّص؟", "prd"),
-        ("Q-27", "Should the QR verification page be public (anyone with the PDF), or require login? Public shows only PR number, status and signer names.", "هل تكون صفحة التحقق عبر رمز QR متاحة لكل من يملك الملف، أم تتطلب الدخول؟ الصفحة العامة تعرض رقم الطلب وحالته وأسماء الموقّعين فقط.", "prd"),
+        ("Q-27", "Verification page (D-42): public summary with the full request after sign-in (A-18), or sign-in for everything?", "صفحة التحقق (D-42): ملخص متاح للجميع والطلب كاملًا بعد تسجيل الدخول (A-18)، أم تسجيل الدخول لكل شيء؟", "prd"),
         ("Q-28", "Who drafts the internal e-signature policy text: we draft it for legal review, or legal provides it?", "من يصوغ نص سياسة التوقيع الإلكتروني؟ نكتب مسودة تراجعها الإدارة القانونية، أم تقدّمها هي؟", "later"),
     ]),
     (("Notifications and reporting", "التنبيهات والتقارير"), [
@@ -240,6 +253,11 @@ QUESTIONS = [
         ("Q-44", "For in-stock lines: does the requester send someone to collect, or does the store deliver to site? Who triggers the issue?", "في البنود المتوفرة: هل يرسل مقدّم الطلب من يستلمها، أم يوصلها المستودع إلى الموقع؟ ومن يبدأ إجراء الصرف؟", "prd"),
         ("Q-45", "Selling materials to a buyer: does it need approval and a price, and is it part of phase 1?", "بيع المواد لمشترٍ: هل يحتاج اعتمادًا وسعرًا، وهل هو ضمن المرحلة الأولى؟", "later"),
         ("Q-46", "Condition values: new, used, damaged, scrap? Anything else?", "قيم الحالة: جديد، مستعمل، تالف، خردة؟ أم غير ذلك؟", "prd"),
+    ]),
+    (("Request document", "مستند الطلب"), [
+        ("Q-47", "Which header layout: A bilingual letterhead (recommended), B letterhead band, or C side by side? It can also be a per-company setting.", "أي تخطيط للترويسة: (أ) ترويسة ثنائية اللغة وهي المقترحة، أم (ب) شريط الترويسة، أم (ج) جنبًا إلى جنب؟ ويمكن جعله إعدادًا لكل شركة.", "now"),
+        ("Q-48", "Fonts: HT Rakik is licensed to Almiras. Does the licence cover portfolio companies, or should each company pick its own font? The samples use IBM Plex Sans Arabic, which is free.", "الخطوط: خط HT Rakik مرخّص للمراس. هل يشمل الترخيص الشركات التابعة، أم تختار كل شركة خطها؟ استخدمت النماذج خط IBM Plex Sans Arabic المجاني.", "prd"),
+        ("Q-49", "Lizam's official details: legal name in English and Arabic as on the CR, full address, and brand colours (the samples use black and the blue from your paper form).", "بيانات لزام الرسمية: الاسم الرسمي بالعربية والإنجليزية كما في السجل التجاري، والعنوان الكامل، وألوان الهوية (استخدمت النماذج الأسود والأزرق الموجود في النموذج الورقي).", "prd"),
     ]),
     (("Platform and integrations", "المنصة والتكامل"), [
         ("Q-31", "Does the group use an accounting or ERP system today (for example Odoo, SAP Business One, Zoho, Qoyod) that later modules must connect to?", "هل تستخدم المجموعة اليوم نظامًا محاسبيًا أو نظام تخطيط موارد (مثل Odoo أو SAP Business One أو Zoho أو قيود) يجب أن ترتبط به الوحدات القادمة؟", "prd"),

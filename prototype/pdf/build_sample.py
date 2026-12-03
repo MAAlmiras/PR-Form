@@ -20,6 +20,7 @@ import io
 import json
 import math
 import random
+import re
 import sys
 from pathlib import Path
 
@@ -30,7 +31,6 @@ from playwright.sync_api import sync_playwright
 
 HERE = Path(__file__).resolve().parent
 BRAND = HERE / "brand"
-SEAL_CN = "Almiras PR System Document Seal (SAMPLE)"
 TSA_URL = "http://timestamp.digicert.com"
 
 
@@ -98,14 +98,14 @@ def signature_svg(seed: int) -> str:
 
 def content_hash(pr: dict) -> str:
     """Canonical hash of what signers approve: header fields and every item."""
-    canonical = {k: pr[k] for k in ("number", "revision", "project_name", "project_number", "date",
-                                    "required_by", "deliver_to", "notes", "items")}
+    canonical = {k: pr.get(k) for k in ("number", "revision", "department_en", "project_name", "project_number",
+                                        "date", "required_by", "deliver_to", "notes", "items")}
     blob = json.dumps(canonical, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
     return hashlib.sha256(blob.encode()).hexdigest()
 
 
 def signature_id(chash: str, signer: dict) -> str:
-    raw = hashlib.sha256(f"{chash}|{signer['role']}|{signer['signed_at']}".encode()).hexdigest()[:20].upper()
+    raw = hashlib.sha256(f"{chash}|{signer['step']}|{signer['signed_at']}".encode()).hexdigest()[:20].upper()
     return "-".join(raw[i:i + 4] for i in range(0, 20, 4))
 
 
@@ -120,26 +120,31 @@ def qr_svg(text: str) -> str:
 
 # --- 3. Render, print, seal --------------------------------------------------
 
+def font_css(company: dict) -> str:
+    """Company font as embedded @font-face rules (fonts/<folder>/fonts.css with relative urls)."""
+    folder = BRAND / "fonts" / company["font_folder"]
+    css = (folder / "fonts.css").read_text()
+    return re.sub(r"url\(([^)]+\.woff2)\)", lambda m: f"url({data_uri(folder / m.group(1), 'font/woff2')})", css)
+
+
+def verify_token(chash: str) -> str:
+    """Unguessable token for the verification link. Production: random, stored with the request."""
+    raw = base64.b32encode(hashlib.sha256(("verify|" + chash).encode()).digest()).decode()[:16]
+    return raw
+
+
 def render_html(data: dict) -> str:
     pr = data["pr"]
     chash = content_hash(pr)
-    signers = []
-    for s in data["signers"]:
-        signers.append({**s, "svg": signature_svg(s["seed"]), "sig_id": signature_id(chash, s)})
+    signers = [{**s, "svg": signature_svg(s["seed"]), "sig_id": signature_id(chash, s)} for s in data["signers"]]
     company = {**data["company"], "logo_src": data_uri(BRAND / data["company"]["logo"], "image/png")}
-    issuer = {**data["issuer"], "logo_src": data_uri(BRAND / data["issuer"]["logo"], "image/png")}
-    verify_url = data["issuer"]["verify_base_url"] + pr["number"]
-    fonts = {
-        "rakik_regular": data_uri(BRAND / "fonts/HTRakik-Regular.woff2", "font/woff2"),
-        "rakik_semibold": data_uri(BRAND / "fonts/HTRakik-SemiBold.woff2", "font/woff2"),
-        "bricolage_bold": data_uri(BRAND / "fonts/BricolageGrotesque-Bold.ttf", "font/ttf"),
-    }
+    verify_url = data["platform"]["verify_base_url"] + verify_token(chash)
     env = Environment(loader=FileSystemLoader(HERE), autoescape=True)
+    filler = max(0, (15 if company["header_style"] == "side" else 16) - len(pr["items"]))
     return env.get_template("template.html.j2").render(
-        sample=True, pr=pr, company=company, issuer=issuer, signers=signers, history=data["history"],
-        fonts=fonts, content_hash=chash, verify_url=verify_url.replace("https://", ""),
-        qr_svg=qr_svg(verify_url), filler_rows=max(0, 14 - len(pr["items"])),
-        sealed_at=data["history"][-1]["at"], seal_cn=SEAL_CN,
+        sample=True, pr=pr, company=company, signers=signers, font_css=font_css(company),
+        content_hash=chash, verify_url=verify_url.replace("https://", ""), qr_svg=qr_svg(verify_url),
+        filler_rows=filler,
     )
 
 
@@ -154,7 +159,7 @@ def print_pdf(html: str) -> bytes:
     return pdf
 
 
-def make_sample_seal_identity():
+def make_sample_seal_identity(company: str):
     from cryptography import x509
     from cryptography.hazmat.primitives import hashes, serialization
     from cryptography.hazmat.primitives.asymmetric import rsa
@@ -163,8 +168,8 @@ def make_sample_seal_identity():
     key = rsa.generate_private_key(public_exponent=65537, key_size=3072)
     name = x509.Name([
         x509.NameAttribute(NameOID.COUNTRY_NAME, "SA"),
-        x509.NameAttribute(NameOID.ORGANIZATION_NAME, "Almiras Holding"),
-        x509.NameAttribute(NameOID.COMMON_NAME, SEAL_CN),
+        x509.NameAttribute(NameOID.ORGANIZATION_NAME, company),
+        x509.NameAttribute(NameOID.COMMON_NAME, f"{company} Document Seal (SAMPLE)"),
     ])
     now = dt.datetime.now(dt.timezone.utc)
     cert = (x509.CertificateBuilder().subject_name(name).issuer_name(name)
@@ -179,13 +184,13 @@ def make_sample_seal_identity():
             cert.public_bytes(serialization.Encoding.PEM))
 
 
-def seal_pdf(pdf: bytes, pr_number: str) -> tuple[bytes, bool]:
+def seal_pdf(pdf: bytes, pr_number: str, company: str) -> tuple[bytes, bool]:
     from asn1crypto import keys, pem, x509 as ax509
     from pyhanko.pdf_utils.incremental_writer import IncrementalPdfFileWriter
     from pyhanko.sign import signers, timestamps
     from pyhanko.sign.fields import MDPPerm, SigSeedSubFilter
 
-    key_pem, cert_pem = make_sample_seal_identity()
+    key_pem, cert_pem = make_sample_seal_identity(company)
     signer = signers.SimpleSigner(
         signing_cert=ax509.Certificate.load(pem.unarmor(cert_pem)[2]),
         signing_key=keys.PrivateKeyInfo.load(pem.unarmor(key_pem)[2]),
@@ -193,7 +198,7 @@ def seal_pdf(pdf: bytes, pr_number: str) -> tuple[bytes, bool]:
     )
     meta = signers.PdfSignatureMetadata(
         field_name="AlmirasSeal", subfilter=SigSeedSubFilter.PADES, md_algorithm="sha256",
-        reason=f"Approved internal purchase request {pr_number}", location="Riyadh, Saudi Arabia",
+        reason=f"Signed internal purchase request {pr_number}", location="Riyadh, Saudi Arabia",
         certify=True, docmdp_permissions=MDPPerm.NO_CHANGES,
     )
     for tsa in (timestamps.HTTPTimeStamper(TSA_URL), None):
@@ -210,12 +215,16 @@ def seal_pdf(pdf: bytes, pr_number: str) -> tuple[bytes, bool]:
 
 
 def main() -> None:
-    out_path = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE / "sample.pdf"
-    data = json.loads((HERE / "sample_data.json").read_text())
+    """python build_sample.py <data.json> <output.pdf> [header_style]"""
+    data_path = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE / "sample_data.json"
+    out_path = Path(sys.argv[2]) if len(sys.argv) > 2 else HERE / "sample.pdf"
+    data = json.loads(data_path.read_text())
+    if len(sys.argv) > 3:
+        data["company"]["header_style"] = sys.argv[3]
     html = render_html(data)
-    (out_path.with_suffix(".html")).write_text(html)
+    out_path.with_suffix(".html").write_text(html)
     pdf = print_pdf(html)
-    sealed, stamped = seal_pdf(pdf, data["pr"]["number"])
+    sealed, stamped = seal_pdf(pdf, data["pr"]["number"], data["company"]["legal_name_en"])
     out_path.write_bytes(sealed)
     print(f"Wrote {out_path} ({len(sealed) // 1024} KB, timestamp: {'yes' if stamped else 'no'})")
 

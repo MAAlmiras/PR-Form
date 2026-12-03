@@ -1,0 +1,92 @@
+{
+  "company": {
+    "code": "LZ",
+    "legal_name_en": "Lizam Construction",
+    "legal_name_ar": "لزام للمقاولات",
+    "cr_number": "7014884485",
+    "address_en": "Sample address: building, street, district, Jeddah, Saudi Arabia",
+    "address_ar": "عنوان تجريبي: المبنى، الشارع، الحي، جدة، المملكة العربية السعودية",
+    "logo": "logos/lizam-logo.png",
+    "colors": {
+      "primary": "#1d1d1b",
+      "accent": "#1b5aa6"
+    },
+    "font": "IBM Plex Sans Arabic",
+    "font_folder": "plex-arabic",
+    "header_style": "bilingual"
+  },
+  "platform": {
+    "verify_base_url": "https://pr.example.com/v/"
+  },
+  "pr": {
+    "number": "LZ-PR-2026-0152",
+    "revision": 0,
+    "status": "Sent to procurement",
+    "status_ar": "أُحيل إلى المشتريات",
+    "department_en": "Human Resources",
+    "department_ar": "الموارد البشرية",
+    "project_name": null,
+    "project_number": null,
+    "date": "2 Dec 2026",
+    "required_by": "9 Dec 2026",
+    "deliver_to": "Head office, HR department",
+    "notes": "Chairs and desks for four new joiners starting on 10 Dec 2026.",
+    "items": [
+      {
+        "desc": "Office chair, ergonomic, black",
+        "unit": "Pcs",
+        "qty": 4,
+        "avail": 1,
+        "remarks": "Mesh back"
+      },
+      {
+        "desc": "Office desk 140 × 70 cm",
+        "unit": "Pcs",
+        "qty": 4,
+        "avail": 0,
+        "remarks": ""
+      },
+      {
+        "desc": "A4 copy paper 80 gsm, box of 5 reams",
+        "unit": "Box",
+        "qty": 10,
+        "avail": 6,
+        "remarks": ""
+      },
+      {
+        "desc": "Toner cartridge, black, for HR printer",
+        "unit": "Pcs",
+        "qty": 3,
+        "avail": 0,
+        "remarks": "Check model on printer"
+      },
+      {
+        "desc": "Laptop docking station, USB-C",
+        "unit": "Pcs",
+        "qty": 4,
+        "avail": 0,
+        "remarks": ""
+      }
+    ]
+  },
+  "signers": [
+    {
+      "step": "Requested by",
+      "step_ar": "مقدّم الطلب",
+      "title_en": "HR Manager",
+      "title_ar": "مديرة الموارد البشرية",
+      "name": "Noura Al-Zahrani",
+      "signed_at": "2 Dec 2026, 09:30",
+      "seed": 53
+    },
+    {
+      "step": "Stock checked by",
+      "step_ar": "فحص المخزون",
+      "title_en": "Store Manager",
+      "title_ar": "أمين المستودع",
+      "name": "Faisal Al-Otaibi",
+      "signed_at": "2 Dec 2026, 11:05",
+      "seed": 27
+    }
+  ]
+}
