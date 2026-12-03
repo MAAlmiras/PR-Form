@@ -146,6 +146,8 @@ def render_html(data: dict) -> str:
     signers = [{**s, "svg": signature_svg(s["seed"]), "sig_id": signature_id(chash, s)} for s in data["signers"]]
     company = {**data["company"], "logo_src": data_uri(BRAND / data["company"]["logo"], "image/png")}
     company["address_ar_html"] = isolate_latin(company.get("address_ar", ""))
+    # keep Arabic name prefixes with the next word, so "Al Salamah" never splits across lines
+    company["address_en"] = re.sub(r"\b(Al|Ar|As|At|Ad|Az|An|Ash|Ad-|Abu|Bin|Umm)\s", "\\1\u00a0", company.get("address_en", ""))
     verify_url = data["platform"]["verify_base_url"] + verify_token(chash)
     env = Environment(loader=FileSystemLoader(HERE), autoescape=True)
     filler = max(0, (15 if company["header_style"] == "side" else 16) - len(pr["items"]))
