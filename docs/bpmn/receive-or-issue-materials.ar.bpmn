@@ -17,7 +17,7 @@
         <bpmn:flowNodeRef>G6</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>B5</bpmn:flowNodeRef>
       </bpmn:lane>
-      <bpmn:lane id="Lane_Sys3" name="النظام">
+      <bpmn:lane id="Lane_Sys3" name="نظام المستودع">
         <bpmn:flowNodeRef>B7</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>ME</bpmn:flowNodeRef>
       </bpmn:lane>
@@ -25,7 +25,7 @@
     <bpmn:startEvent id="MS" name="وصول المواد أو حضور من يستلمها">
       <bpmn:outgoing>K1</bpmn:outgoing>
     </bpmn:startEvent>
-    <bpmn:userTask id="B1" name="١. إنشاء المستند: النوع، من، إلى">
+    <bpmn:userTask id="B1" name="١. إنشاء الإيصال: النوع، من، إلى">
       <bpmn:incoming>K1</bpmn:incoming>
       <bpmn:outgoing>K2</bpmn:outgoing>
     </bpmn:userTask>
@@ -38,7 +38,7 @@
       <bpmn:incoming>K3</bpmn:incoming>
       <bpmn:outgoing>K4</bpmn:outgoing>
     </bpmn:userTask>
-    <bpmn:exclusiveGateway id="G6" name="٤. هل تطابق المستند؟">
+    <bpmn:exclusiveGateway id="G6" name="٤. هل تطابق الإيصال؟">
       <bpmn:incoming>K4</bpmn:incoming>
       <bpmn:outgoing>K5</bpmn:outgoing>
       <bpmn:outgoing>K6</bpmn:outgoing>

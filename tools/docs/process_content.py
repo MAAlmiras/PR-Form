@@ -8,7 +8,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "bpmn"))
 from bpmn_gen import Process  # noqa: E402
 
 REQ = ("Requester", "مقدّم الطلب")
-SYS = ("System", "النظام")
+SYS = ("Procurement and store systems", "نظاما المشتريات والمستودع")
+STORE_SYS = ("Store system", "نظام المستودع")
+PLATFORM = ("Platform (shared)", "المنصة (مشتركة)")
 STORE = ("Store manager", "أمين المستودع")
 PROC = ("Procurement manager", "مدير المشتريات")
 
@@ -59,7 +61,7 @@ def purchase_request() -> Process:
 # --- 2. Sign with email code ------------------------------------------------------------
 def sign_with_code() -> Process:
     p = Process("Process_Sign", ("Sign with email code", "التوقيع برمز البريد"), [
-        ("Lane_Signer", ("Signer", "الموقّع"), 1), ("Lane_Sys2", SYS, 2)])
+        ("Lane_Signer", ("Signer", "الموقّع"), 1), ("Lane_Sys2", PLATFORM, 2)])
     n = p.node
     n("SS", "startEvent", ("Signer taps Sign", "يضغط الموقّع «توقيع»"), "Lane_Signer", 0)
     n("A1", "userTask", ("1. Confirm statement, check saved signature", "١. تأكيد الإقرار والتحقق من التوقيع المحفوظ"), "Lane_Signer", 1)
@@ -90,13 +92,13 @@ def store_movement() -> Process:
     p = Process("Process_Move", ("Receive or issue materials", "استلام المواد أو صرفها"), [
         ("Lane_Keeper", ("Store manager (preparer)", "أمين المستودع (المُعِد)"), 1),
         ("Lane_Cp", ("Driver, technician or courier (no account)", "السائق أو الفني أو المندوب (بلا حساب)"), 1),
-        ("Lane_Sys3", SYS, 1)])
+        ("Lane_Sys3", STORE_SYS, 1)])
     n = p.node
     n("MS", "startEvent", ("Materials arrive or are collected", "وصول المواد أو حضور من يستلمها"), "Lane_Keeper", 0)
-    n("B1", "userTask", ("1. Create note: type, from, to", "١. إنشاء المستند: النوع، من، إلى"), "Lane_Keeper", 1)
+    n("B1", "userTask", ("1. Create note: type, from, to", "١. إنشاء الإيصال: النوع، من، إلى"), "Lane_Keeper", 1)
     n("B2", "userTask", ("2. Add items and quantities", "٢. إضافة الأصناف والكميات"), "Lane_Keeper", 2)
     n("B3", "userTask", ("3. Inspect materials together", "٣. فحص المواد معًا"), "Lane_Cp", 3)
-    n("G6", "exclusiveGateway", ("4. Matches the note?", "٤. هل تطابق المستند؟"), "Lane_Cp", 4)
+    n("G6", "exclusiveGateway", ("4. Matches the note?", "٤. هل تطابق الإيصال؟"), "Lane_Cp", 4)
     n("B4", "userTask", ("5. Type their name, hand over phone", "٥. كتابة اسمه وتسليمه الجوال"), "Lane_Keeper", 5)
     n("B5", "userTask", ("6. Sign with finger", "٦. التوقيع بالإصبع"), "Lane_Cp", 6)
     n("B6", "userTask", ("7. Sign as preparer", "٧. التوقيع بصفته المُعِد"), "Lane_Keeper", 7)
@@ -121,7 +123,7 @@ def store_movement() -> Process:
 # --- 4. Load inventory from Excel -------------------------------------------------------
 def inventory_import() -> Process:
     p = Process("Process_Import", ("Load inventory from Excel", "تحميل المخزون من Excel"), [
-        ("Lane_Admin", ("Admin", "المشرف"), 1), ("Lane_Sys4", SYS, 1)])
+        ("Lane_Admin", ("Admin", "المشرف"), 1), ("Lane_Sys4", STORE_SYS, 1)])
     n = p.node
     n("IS", "startEvent", ("Current Excel register", "سجل Excel الحالي"), "Lane_Admin", 0)
     n("I1", "userTask", ("1. Upload Excel file", "١. رفع ملف Excel"), "Lane_Admin", 1)
@@ -153,9 +155,9 @@ PR_STEPS = [
     ("2", "Sign request", "توقيع الطلب", "Requester", "مقدّم الطلب",
      "Signs with a 6-digit email code (diagram 2). Their saved signature image goes on the PDF.",
      "يوقّع برمز من ست خانات يصله بالبريد (المخطط ٢)، وتظهر صورة توقيعه المحفوظة على ملف PDF.", "D-03, D-06"),
-    ("3", "Number request, match items to inventory, email store manager", "ترقيم الطلب ومطابقة الأصناف وتنبيه أمين المستودع", "System", "النظام",
-     "Numbers the request, compares every line with the inventory by item code or name, and emails the store manager that a new request is waiting.",
-     "يرقّم الطلب، ويقارن كل بند بالمخزون حسب رقم الصنف أو اسمه، ثم يرسل بريدًا إلى أمين المستودع بوجود طلب جديد.", "D-32, D-33"),
+    ("3", "Number request, match items to inventory, email store manager", "ترقيم الطلب ومطابقة الأصناف وتنبيه أمين المستودع", "Procurement and store systems", "نظاما المشتريات والمستودع",
+     "The procurement system numbers the request and sends its lines to the store system, which compares each one with the inventory by item code or name and emails the store manager.",
+     "يرقّم نظام المشتريات الطلب ويرسل بنوده إلى نظام المستودع، فيقارن كل بند بالمخزون حسب رقم الصنف أو اسمه، ثم يرسل بريدًا إلى أمين المستودع.", "D-32, D-33"),
     ("4", "Check matches, map unmatched items, confirm quantity available", "مراجعة المطابقة وربط غير المطابق وتأكيد المتوفر", "Store manager", "أمين المستودع",
      "Checks the suggested matches. Where nothing matched, searches the inventory by name or item code and links the line. Sees the quantity on hand and confirms how much can be given.",
      "يراجع المطابقات المقترحة. وإذا لم يجد النظام مطابقة، يبحث في المخزون بالاسم أو برقم الصنف ويربط البند به، ثم يرى الكمية المتوفرة ويؤكد ما يمكن صرفه.", "D-32, Q-37"),
@@ -163,10 +165,10 @@ PR_STEPS = [
      "Decision. No: returns the request with a reason. Yes: signs.", "نقطة قرار: إن لم يكن سليمًا يُرجَع مع ذكر السبب، وإن كان سليمًا يوقّع.", "D-08"),
     ("6", "Sign stock check", "توقيع فحص المخزون", "Store manager", "أمين المستودع",
      "Signs with the saved signature. Whether an email code is also needed is open.", "يوقّع بتوقيعه المحفوظ، ولم يُحسم بعد هل يلزم رمز البريد أيضًا.", "Q-35"),
-    ("7", "Split lines, reserve stock, notify requester", "فرز البنود وحجز المتوفر وإبلاغ مقدّم الطلب", "System", "النظام",
-     "Lines fully in stock go to the store. For partly available lines, the available quantity goes to the store and the shortfall to purchase. Reserves the stock promised and tells the requester what comes from the store and what will be bought.",
-     "البنود المتوفرة كاملة تذهب إلى المستودع. وفي البنود المتوفرة جزئيًا يذهب المتوفر إلى المستودع والنقص إلى الشراء. ويحجز النظام الكمية الموعودة، ويبلغ مقدّم الطلب بما سيُصرف من المستودع وما سيُشترى.", "D-30, A-12, A-13"),
-    ("8", "For each line", "لكل بند", "System", "النظام",
+    ("7", "Split lines, reserve stock, notify requester", "فرز البنود وحجز المتوفر وإبلاغ مقدّم الطلب", "Procurement and store systems", "نظاما المشتريات والمستودع",
+     "Lines fully in stock go to the store. For partly available lines, the available quantity goes to the store and the shortfall to purchase. The store system reserves the stock promised, and the requester is told what comes from the store and what will be bought.",
+     "البنود المتوفرة كاملة تذهب إلى المستودع. وفي البنود المتوفرة جزئيًا يذهب المتوفر إلى المستودع والنقص إلى الشراء. ويحجز نظام المستودع الكمية الموعودة، ويُبلَّغ مقدّم الطلب بما سيُصرف من المستودع وما سيُشترى.", "D-30, A-12, A-13"),
+    ("8", "For each line", "لكل بند", "Procurement and store systems", "نظاما المشتريات والمستودع",
      "Inclusive gateway: one or both paths are taken. If every line is in stock, nothing reaches procurement.",
      "بوابة شاملة: قد يُسلك مسار واحد أو المساران معًا. وإذا توفرت البنود كلها لا يصل شيء إلى المشتريات.", "D-30"),
     ("9", "Review request signed by requester and store manager", "مراجعة الطلب الموقّع من مقدّمه وأمين المستودع", "Procurement manager", "مدير المشتريات",
@@ -175,8 +177,8 @@ PR_STEPS = [
     ("10", "Purchase (phase 2)", "الشراء (المرحلة الثانية)", "Procurement manager", "مدير المشتريات",
      "Quotations, purchase order, receipt and supplier invoice. Modelled in phase 2.", "عروض الأسعار وأمر الشراء والاستلام وفاتورة المورد، وتُرسم في المرحلة الثانية.", "D-28"),
     ("11", "Issue materials from store", "صرف المواد من المستودع", "Store manager", "أمين المستودع",
-     "The in-stock lines are issued with a material issue note (diagram 3).", "تُصرف البنود المتوفرة بإذن صرف (المخطط ٣).", "D-31"),
-    ("R1", "Void signatures, notify requester", "إلغاء التواقيع وإبلاغ مقدّم الطلب", "System", "النظام",
+     "The store system issues the in-stock lines with a material issue note (diagram 3).", "تُصرف البنود المتوفرة بإيصال صرف مواد (المخطط ٣).", "D-31"),
+    ("R1", "Void signatures, notify requester", "إلغاء التواقيع وإبلاغ مقدّم الطلب", "Procurement and store systems", "نظاما المشتريات والمستودع",
      "On a return: clears every signature on this revision, keeps them in the history, emails the requester with the reason.",
      "عند الإرجاع يلغي النظام تواقيع هذه النسخة ويحتفظ بها في السجل، ثم يبلغ مقدّم الطلب بالسبب عبر البريد.", "D-08"),
     ("R2", "Revise request", "تعديل الطلب", "Requester", "مقدّم الطلب",
@@ -187,32 +189,32 @@ SIGN_STEPS = [
     ("1", "Confirm statement, check saved signature", "تأكيد الإقرار والتحقق من التوقيع المحفوظ", "Signer", "الموقّع",
      "Ticks the statement (for example \"I confirm the quantities available in store are correct\"). The app checks a signature image is saved.",
      "يؤشر على الإقرار، مثل «أقر بأن الكميات المتوفرة في المستودع صحيحة»، ويتحقق التطبيق من وجود صورة توقيع محفوظة.", "D-06, Q-25"),
-    ("2", "Email 6-digit code", "إرسال رمز من ست خانات", "System", "النظام",
+    ("2", "Email 6-digit code", "إرسال رمز من ست خانات", "Platform", "المنصة",
      "Sends a one-time code to the signer's Microsoft 365 address from the shared mailbox.",
      "يرسل رمزًا لمرة واحدة إلى بريد الموقّع في Microsoft 365 من صندوق البريد المشترك.", "D-03, D-09, Q-24"),
     ("3", "Enter code", "إدخال الرمز", "Signer", "الموقّع", "Types or pastes the code.", "يكتب الرمز أو يلصقه.", "D-03"),
-    ("4", "Code correct and not expired?", "هل الرمز صحيح وما زال صالحًا؟", "System", "النظام",
+    ("4", "Code correct and not expired?", "هل الرمز صحيح وما زال صالحًا؟", "Platform", "المنصة",
      "Checks the code and its 10-minute validity.", "يتحقق من الرمز ومن أنه ما زال ضمن مدة الصلاحية، وهي عشر دقائق.", "Q-24"),
-    ("5", "Record signature", "تسجيل التوقيع", "System", "النظام",
+    ("5", "Record signature", "تسجيل التوقيع", "Platform", "المنصة",
      "Stores the content fingerprint, time, IP address, device and signature image against this revision.",
      "يحفظ بصمة المحتوى والوقت وعنوان IP والجهاز وصورة التوقيع مرتبطة بهذه النسخة.", "D-01"),
-    ("6", "Fewer than 5 wrong tries?", "هل المحاولات الخاطئة أقل من خمس؟", "System", "النظام",
+    ("6", "Fewer than 5 wrong tries?", "هل المحاولات الخاطئة أقل من خمس؟", "Platform", "المنصة",
      "Yes: the signer tries again. No: signing is locked.", "إن كانت أقل يعيد الموقّع المحاولة، وإلا يُوقف التوقيع.", "Q-24"),
-    ("7", "Lock signing", "إيقاف التوقيع", "System", "النظام",
+    ("7", "Lock signing", "إيقاف التوقيع", "Platform", "المنصة",
      "Locks signing for this user for 15 minutes and alerts them by email.", "يوقف التوقيع لهذا المستخدم ربع ساعة وينبهه بالبريد.", "Q-24"),
 ]
 
 MOVE_STEPS = [
-    ("1", "Create note", "إنشاء المستند", "Store manager", "أمين المستودع",
-     "Chooses incoming or outgoing, the from and to parties, and the date. The system gives the next number for that type.",
-     "يختار نوع الحركة (استلام أو صرف)، والطرف المرسل والطرف المستلم، والتاريخ، ويمنح النظام المستند رقمه التالي حسب نوعه.", "D-37, D-38, Q-43"),
+    ("1", "Create note", "إنشاء الإيصال", "Store manager", "أمين المستودع",
+     "Chooses a goods received note or a material issue note, the from and to parties, and the date. The store system gives the next number for that type.",
+     "يختار نوع الإيصال (استلام مواد أو صرف مواد)، والطرف المرسل والطرف المستلم، والتاريخ، ويمنح النظام الإيصال رقمه التالي حسب نوعه.", "D-37, D-38, D-47"),
     ("2", "Add items", "إضافة الأصناف", "Store manager", "أمين المستودع",
      "Pulls the lines from an approved request, or picks items from the inventory. Enters quantity, unit, area or zone, and remarks.",
      "يجلب البنود من طلب معتمد أو يختارها من المخزون، ويدخل الكمية والوحدة والمنطقة والملاحظات.", "D-37, A-17"),
     ("3", "Inspect materials together", "فحص المواد معًا", "Counterpart", "الطرف الآخر",
      "The driver, technician or courier checks the materials against the note with the store manager.",
-     "يطابق السائق أو الفني أو المندوب المواد مع المستند بحضور أمين المستودع.", "D-39"),
-    ("4", "Matches the note?", "هل تطابق المستند؟", "Counterpart", "الطرف الآخر",
+     "يطابق السائق أو الفني أو المندوب المواد مع الإيصال بحضور أمين المستودع.", "D-39"),
+    ("4", "Matches the note?", "هل تطابق الإيصال؟", "Counterpart", "الطرف الآخر",
      "Decision. No: the store manager corrects quantities or remarks. Yes: signing starts.",
      "نقطة قرار: إن لم تطابق يصحح أمين المستودع الكميات أو الملاحظات، وإن طابقت يبدأ التوقيع.", ""),
     ("5", "Type counterpart's name, hand over the phone", "كتابة اسم الطرف الآخر وتسليمه الجوال", "Store manager", "أمين المستودع",
@@ -224,29 +226,29 @@ MOVE_STEPS = [
     ("7", "Sign as preparer", "التوقيع بصفته المُعِد", "Store manager", "أمين المستودع",
      "Signs with the saved signature. On an incoming note this is also the \"received by\" signature.",
      "يوقّع بتوقيعه المحفوظ. وفي مستند الاستلام يُعدّ هذا التوقيع أيضًا توقيع المستلم.", "D-39, A-16"),
-    ("8", "Number note, post to inventory, issue PDF", "ترقيم المستند وترحيله وإصدار PDF", "System", "النظام",
+    ("8", "Number note, post to inventory, issue PDF", "ترقيم الإيصال وترحيله وإصدار PDF", "Store system", "نظام المستودع",
      "Records the movement in the inventory ledger, updates quantities, releases any reservation, and issues the signed PDF.",
      "يسجّل الحركة في دفتر المخزون، ويحدّث الكميات، ويفك أي حجز مرتبط، ثم يصدر ملف PDF موقّعًا.", "A-13, A-14"),
 ]
 
 IMPORT_STEPS = [
     ("1", "Upload Excel file", "رفع ملف Excel", "Admin", "المشرف", "Uploads the current inventory register.", "يرفع سجل المخزون الحالي.", "D-35"),
-    ("2", "Read columns, suggest mapping", "قراءة الأعمدة واقتراح الربط", "System", "النظام",
+    ("2", "Read columns, suggest mapping", "قراءة الأعمدة واقتراح الربط", "Store system", "نظام المستودع",
      "Reads the header row and suggests which column is item number, name, unit, quantity and so on.",
      "يقرأ صف العناوين ويقترح العمود المقابل لكل حقل: رقم الصنف والاسم والوحدة والكمية وغيرها.", "D-35, D-36"),
     ("3", "Confirm column mapping", "تأكيد ربط الأعمدة", "Admin", "المشرف",
      "Confirms or corrects the mapping. The mapping is saved for the next import.", "يؤكد الربط أو يصححه، ويُحفظ الربط للاستيراد القادم.", "D-35"),
-    ("4", "Check rows", "فحص الصفوف", "System", "النظام",
+    ("4", "Check rows", "فحص الصفوف", "Store system", "نظام المستودع",
      "Flags missing units, text in number columns, duplicate item numbers and unknown locations.",
      "ينبّه إلى الوحدات الناقصة، والنصوص في أعمدة الأرقام، وأرقام الأصناف المكررة، والمواقع غير المعروفة.", "D-36"),
-    ("5", "Problems found?", "هل توجد مشكلات؟", "System", "النظام",
+    ("5", "Problems found?", "هل توجد مشكلات؟", "Store system", "نظام المستودع",
      "Decision. Yes: back to the admin. No: preview.", "نقطة قرار: إن وُجدت تعود إلى المشرف، وإلا تُعرض المعاينة.", ""),
     ("6", "Fix mapping or mark rows to skip", "تصحيح الربط أو استبعاد صفوف", "Admin", "المشرف",
      "Corrects the mapping or marks rows to leave out, then the rows are checked again.", "يصحح الربط أو يحدد الصفوف المستبعدة، ثم تُفحص الصفوف من جديد.", ""),
     ("7", "Review preview", "مراجعة المعاينة", "Admin", "المشرف",
      "Sees which items are new and which would change, with old and new values side by side.",
      "يرى الأصناف الجديدة والأصناف التي ستتغير، مع القيم القديمة والجديدة متجاورة.", "Q-41"),
-    ("8", "Import", "الاستيراد", "System", "النظام",
+    ("8", "Import", "الاستيراد", "Store system", "نظام المستودع",
      "Creates or updates items, records the quantities as opening-balance movements, and keeps a log of who imported what and when.",
      "ينشئ الأصناف أو يحدّثها، ويسجّل الكميات حركاتٍ افتتاحية، ويحفظ سجلًا بمن استورد وماذا ومتى.", "A-14"),
 ]

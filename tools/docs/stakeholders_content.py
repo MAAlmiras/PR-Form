@@ -16,8 +16,8 @@ BOXES = [
      [("Receives lines still to buy,", "تصله بنود الشراء"), ("then runs the purchase", "ثم يدير الشراء")]),
     (60, 34, 260, 88, "box", ("Driver, technician, courier", "السائق أو الفني أو المندوب"),
      [("No account; signs notes with a", "بلا حساب، يوقّع المستندات"), ("finger on the store's phone", "بإصبعه على جوال المستودع")]),
-    (440, 290, 250, 120, "dark", ("Procurement system", "نظام المشتريات"),
-     [("Requests, signing, sealed PDFs,", "الطلبات والتوقيع والملفات المختومة"), ("audit trail, later the full cycle", "وسجل التدقيق، ثم الدورة كاملة")]),
+    (440, 290, 250, 120, "dark", ("Procurement + store systems", "نظاما المشتريات والمستودع"),
+     [("Two systems, each with its own", "نظامان لكل منهما قاعدة"), ("database; integrated, one sign-in", "بياناته، متكاملان بدخول واحد")]),
     (440, 40, 250, 88, "box", ("Super admin", "المشرف العام"),
      [("Technical admin, sees and", "المسؤول التقني، يطّلع على كل"), ("controls everything (D-12)", "شيء ويتحكم فيه (D-12)")]),
     (440, 520, 250, 88, "dash", ("Management, audit", "الإدارة والمراجعة"),
@@ -147,7 +147,7 @@ PEOPLE = [
 ]
 
 RACI_COLS = [("Requester", "مقدّم الطلب"), ("Store manager", "أمين المستودع"), ("Procurement manager", "مدير المشتريات"),
-             ("Driver or technician", "السائق أو الفني"), ("System", "النظام"), ("Super admin", "المشرف العام")]
+             ("Driver or technician", "السائق أو الفني"), ("Systems", "الأنظمة"), ("Super admin", "المشرف العام")]
 RACI = [
     (("Set up companies, users, roles, settings", "إعداد الشركات والمستخدمين والأدوار والإعدادات"), ["", "", "", "", "", "R"]),
     (("Load inventory from Excel", "تحميل المخزون من Excel"), ["", "C", "", "", "C", "R"]),
@@ -155,8 +155,8 @@ RACI = [
     (("Match items and confirm what is available", "مطابقة الأصناف وتأكيد المتوفر"), ["I", "R", "", "", "C", ""]),
     (("Return a request", "إرجاع الطلب"), ["I", "R", "", "", "", ""]),
     (("Revise and re-sign", "التعديل وإعادة التوقيع"), ["R", "I", "", "", "", ""]),
-    (("Issue in-stock materials with a note", "صرف المواد المتوفرة بمستند"), ["I", "R", "", "C", "C", ""]),
-    (("Receive materials with a note", "استلام المواد بمستند"), ["", "R", "I", "C", "C", ""]),
+    (("Issue in-stock materials (material issue note)", "صرف المواد المتوفرة (إيصال صرف مواد)"), ["I", "R", "", "C", "C", ""]),
+    (("Receive materials (goods received note)", "استلام المواد (إيصال استلام مواد)"), ["", "R", "I", "C", "C", ""]),
     (("Buy lines still needed (phase 2)", "شراء البنود الناقصة (المرحلة الثانية)"), ["I", "I", "R", "", "", ""]),
 ]
 RACI_KEY = {"R": ("Does the work", "ينفّذ"), "A": ("Approves, accountable", "يعتمد ويتحمل المسؤولية"),

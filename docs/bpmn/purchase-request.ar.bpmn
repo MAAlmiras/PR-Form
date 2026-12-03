@@ -11,7 +11,7 @@
         <bpmn:flowNodeRef>T2</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>TR</bpmn:flowNodeRef>
       </bpmn:lane>
-      <bpmn:lane id="Lane_Sys" name="النظام">
+      <bpmn:lane id="Lane_Sys" name="نظاما المشتريات والمستودع">
         <bpmn:flowNodeRef>T3</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>T6</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>G5</bpmn:flowNodeRef>

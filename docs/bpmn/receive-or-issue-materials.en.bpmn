@@ -17,7 +17,7 @@
         <bpmn:flowNodeRef>G6</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>B5</bpmn:flowNodeRef>
       </bpmn:lane>
-      <bpmn:lane id="Lane_Sys3" name="System">
+      <bpmn:lane id="Lane_Sys3" name="Store system">
         <bpmn:flowNodeRef>B7</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>ME</bpmn:flowNodeRef>
       </bpmn:lane>

@@ -46,8 +46,8 @@ TEAM = [
 
 ROADMAP = [
     (("Phase 1: purchase request and store", "المرحلة الأولى: طلب الشراء والمستودع"),
-     ("Internal purchase request, signing, and the store management it needs: inventory, Excel import, matching requests to stock, receiving and issuing materials with signed notes.",
-      "طلب الشراء الداخلي والتوقيع، وما يحتاجه من إدارة المستودع: المخزون، والاستيراد من Excel، ومطابقة الطلبات بالمخزون، واستلام المواد وصرفها بمستندات موقّعة."), True),
+     ("Two integrated systems: procurement (internal purchase request and signing) and store management, a system of its own with its own database (inventory, Excel import, matching requests to stock, receiving and issuing materials with signed notes).",
+      "نظامان متكاملان: المشتريات (طلب الشراء الداخلي والتوقيع) وإدارة المستودع، وهو نظام مستقل بقاعدة بياناته (المخزون، والاستيراد من Excel، ومطابقة الطلبات بالمخزون، واستلام المواد وصرفها بإيصالات موقّعة)."), True),
     (("Phase 2: complete procurement cycle", "المرحلة الثانية: اكتمال دورة المشتريات"),
      ("Suppliers, quotations, purchase orders, receipts against POs, supplier invoices, checked against internal standards. Ends with a valid output for accounting at year end.",
       "الموردون وعروض الأسعار وأوامر الشراء والاستلام مقابلها وفواتير الموردين، وكلها تُطابَق مع المعايير الداخلية، وتنتهي بمخرجات صحيحة للمحاسبة في نهاية السنة."), False),
@@ -122,8 +122,8 @@ DECIDED = [
      "تلتزم كل وثائق المشروع بنظام تصميم المراس وتصدر بالعربية والإنجليزية، وتُرسم مخططات BPMN داخل صفحات HTML أيضًا.", "Chat, 30 Nov", "المحادثة، 30 نوفمبر"),
     ("D-28", "The work runs in three phases. Phase 1: purchase request plus the store management it needs. Phase 2: the complete procurement cycle. Phase 3: other parts of the business, such as accounting, project management and construction.",
      "يسير العمل في ثلاث مراحل. الأولى: طلب الشراء وما يحتاجه من إدارة المستودع. الثانية: دورة المشتريات كاملة. الثالثة: بقية أعمال المجموعة، كالمحاسبة وإدارة المشاريع والمقاولات.", "Chat, 3 Dec", "المحادثة، 3 ديسمبر"),
-    ("D-29", "Phase 1 includes an inventory (the store ledger) and receiving and issuing materials, as far as the purchase request needs them.",
-     "تشمل المرحلة الأولى سجل المخزون واستلام المواد وصرفها، بالقدر الذي يحتاجه طلب الشراء.", "Chat, 3 Dec", "المحادثة، 3 ديسمبر"),
+    ("D-29", "Phase 1 includes the store management system (inventory, receiving and issuing materials) as far as the purchase request needs it (see D-48).",
+     "تشمل المرحلة الأولى نظام إدارة المستودع (المخزون واستلام المواد وصرفها) بالقدر الذي يحتاجه طلب الشراء (انظر D-48).", "Chat, 3 Dec", "المحادثة، 3 ديسمبر"),
     ("D-30", "The store check works line by line. A line fully available in store is issued from the store and left out of the purchase request. If every line is available, the request never reaches procurement. (Answers Q-08.)",
      "يُفحص المخزون بندًا بندًا. البند المتوفر كاملًا يُصرف من المستودع ولا يدخل في طلب الشراء، وإذا توفرت البنود كلها لا يصل الطلب إلى المشتريات أصلًا. (جواب Q-08.)", "Chat, 3 Dec", "المحادثة، 3 ديسمبر"),
     ("D-31", "Available materials go through the store process: the store issues them with a signed note. (Answers Q-09.)",
@@ -138,11 +138,11 @@ DECIDED = [
     ("D-36", "Each inventory item holds: item number, name, description, quantity, unit, location, condition, notes and monetary value. A unique identifier comes later; the system keeps its own internal ID from day one.",
      "يحمل كل صنف في المخزون: رقم الصنف واسمه ووصفه وكميته ووحدته وموقعه وحالته وملاحظاته وقيمته المالية. ويأتي المعرّف الفريد لاحقًا، مع أن النظام يحفظ معرّفه الداخلي من اليوم الأول.", "Chat, 3 Dec", "المحادثة، 3 ديسمبر"),
     ("D-37", "Every store movement has a note with a sequential number, date, from, to, an item table (item number, description, quantity, unit, area or zone, remarks and inspection) and three signature boxes: prepared by, checked by, received by.",
-     "لكل حركة مخزنية مستند برقم متسلسل وتاريخ وطرف مرسل وطرف مستلم، وجدول أصناف (رقم الصنف والوصف والكمية والوحدة والمنطقة والملاحظات والفحص)، وثلاث خانات توقيع: أعدّه، وفحصه، واستلمه.", "Chat, 3 Dec", "المحادثة، 3 ديسمبر"),
+     "لكل حركة مخزنية إيصال برقم متسلسل وتاريخ وطرف مرسل وطرف مستلم، وجدول أصناف (رقم الصنف والوصف والكمية والوحدة والمنطقة والملاحظات والفحص)، وثلاث خانات توقيع: أعدّه، وفحصه، واستلمه.", "Chat, 3 Dec", "المحادثة، 3 ديسمبر"),
     ("D-38", "From and to are general parties, nothing hard-coded: a store, a supplier, a subsidiary, a project or a buyer, on either side.",
      "الطرفان المرسل والمستلم عامّان دون تقييد مسبق: مستودع أو مورد أو شركة تابعة أو مشروع أو مشترٍ، في أي من الجانبين.", "Chat, 3 Dec", "المحادثة، 3 ديسمبر"),
     ("D-39", "The counterpart (driver, technician or courier) has no account. The person preparing the note types their name and hands over the phone, and the counterpart signs with a finger. This belongs to the preparer's role, whoever holds it. On incoming notes the preparer is also the receiver.",
-     "الطرف الآخر (السائق أو الفني أو المندوب) لا يملك حسابًا، فيكتب مُعِدّ المستند اسمه ويسلّمه الجوال ليوقّع بإصبعه. وهذه صلاحية مرتبطة بدور المُعِد أيًّا كان شاغله، وفي الاستلام يكون المُعِد هو المستلم.", "Chat, 3 Dec", "المحادثة، 3 ديسمبر"),
+     "الطرف الآخر (السائق أو الفني أو المندوب) لا يملك حسابًا، فيكتب مُعِدّ الإيصال اسمه ويسلّمه الجوال ليوقّع بإصبعه. وهذه صلاحية مرتبطة بدور المُعِد أيًّا كان شاغله، وفي الاستلام يكون المُعِد هو المستلم.", "Chat, 3 Dec", "المحادثة، 3 ديسمبر"),
     ("D-40", "Inventory reports by period, by item and by location are designed in from the start and built later.",
      "تقارير المخزون حسب الفترة والصنف والموقع تُراعى في التصميم من البداية، وتُبنى لاحقًا.", "Chat, 3 Dec", "المحادثة، 3 ديسمبر"),    ("D-41", "The purchase request PDF carries only the requesting company's identity: its logo, legal names, CR number, address, colours and font, all set by the super admin in company settings. No Almiras branding on portfolio company documents.",
      "يحمل ملف PDF لطلب الشراء هوية الشركة الطالبة وحدها: شعارها واسمها الرسمي ورقم سجلها التجاري وعنوانها وألوانها وخطها، ويضبطها المشرف العام في إعدادات الشركة. ولا تظهر هوية المراس على مستندات الشركات التابعة.", "Chat, 3 Dec", "المحادثة، 3 ديسمبر"),
@@ -155,6 +155,10 @@ DECIDED = [
     ("D-45", "Every request names the requesting department; the project and project number are optional. Signature boxes show each signer's own job title, so HR, accounts or the store can request as easily as a project.",
      "يذكر كل طلب الإدارة الطالبة، أما المشروع ورقمه فاختياريان. وتعرض خانات التوقيع المسمى الوظيفي لكل موقّع، فتطلب الموارد البشرية أو الحسابات أو المستودع بالسهولة نفسها التي يطلب بها مدير المشروع.", "Chat, 3 Dec", "المحادثة، 3 ديسمبر"),
     ("D-46", "Documents separate values with a vertical line ( | ) rather than a dot.", "تفصل المستندات بين القيم بخط عمودي ( | ) بدل النقطة.", "Chat, 3 Dec", "المحادثة، 3 ديسمبر"),
+    ("D-47", "Store notes are named \"Goods received note\" (إيصال استلام مواد) for incoming and \"Material issue note\" (إيصال صرف مواد) for outgoing. (Answers Q-43.)",
+     "تُسمّى إيصالات المستودع «إيصال استلام مواد» للوارد و«إيصال صرف مواد» للصادر، وبالإنجليزية Goods received note وMaterial issue note. (جواب Q-43.)", "Chat, 3 Dec", "المحادثة، 3 ديسمبر"),
+    ("D-48", "Store management is a complete system of its own, with its own database, integrated with the procurement system. Procurement never writes to the store's data directly; it asks the store system through its interface.",
+     "إدارة المستودع نظام متكامل قائم بذاته، له قاعدة بياناته الخاصة، ويتكامل مع نظام المشتريات. ولا يكتب نظام المشتريات في بيانات المستودع مباشرة؛ يطلب ذلك من نظام المستودع عبر واجهته البرمجية.", "Chat, 3 Dec", "المحادثة، 3 ديسمبر"),
 ]
 
 # (id, en, ar, if_wrong_en, if_wrong_ar)
@@ -196,6 +200,12 @@ ASSUMPTIONS = [
      "Sign-in needed for everything.", "تسجيل الدخول مطلوب لكل شيء."),
     ("A-19", "Generated PDFs are named with the Almiras naming standard, using the request revision: \"Lizam - Purchase Request LZ-PR-2026-0147 - Rev02.pdf\".", "تُسمّى ملفات PDF المولّدة وفق معيار التسمية في المراس، مع رقم نسخة الطلب، مثل: Lizam - Purchase Request LZ-PR-2026-0147 - Rev02.pdf.",
      "Another naming pattern.", "نمط تسمية آخر."),
+    ("A-20", "Both systems share one platform layer: Microsoft 365 sign-in, companies and their settings, users and roles, signatures, PDF sealing and email. Each system keeps its own business data.", "يتشارك النظامان طبقة منصة واحدة: الدخول بحساب Microsoft 365، والشركات وإعداداتها، والمستخدمين والأدوار، والتوقيعات، وختم ملفات PDF، والبريد. ويحتفظ كل نظام ببياناته التشغيلية.",
+     "Each system has its own users, companies and sign-in.", "لكل نظام مستخدموه وشركاته وطريقة دخوله."),
+    ("A-21", "The store system owns the item catalogue and stock. A request line points to a store item by its ID; an item that was never stocked stays free text until it is first received.", "يملك نظام المستودع دليل الأصناف والأرصدة، ويشير بند الطلب إلى الصنف بمعرّفه. أما الصنف الذي لم يُخزَّن من قبل فيبقى نصًا حرًا حتى يُستلم أول مرة.",
+     "Procurement keeps its own item list.", "يحتفظ نظام المشتريات بقائمة أصناف خاصة به."),
+    ("A-22", "The two systems talk through a documented interface and a log of business events: match items, reserve stock, request an issue, confirm an issue, and in phase 2, receive goods against a PO.", "يتواصل النظامان عبر واجهة برمجية موثّقة وسجل أحداث: مطابقة الأصناف، وحجز المخزون، وطلب الصرف، وتأكيده، وفي المرحلة الثانية استلام البضاعة مقابل أمر الشراء.",
+     "Direct database links between them.", "ربط مباشر بين قاعدتي البيانات."),
 ]
 
 # group (en, ar) -> list of (id, en, ar, priority)  priority: now | prd | later
@@ -249,10 +259,13 @@ QUESTIONS = [
         ("Q-40", "Value: unit price or total? Which currency? On a new receipt, which value is used: the purchase price, or an average?", "القيمة: سعر الوحدة أم الإجمالي؟ وبأي عملة؟ وعند استلام جديد، أي قيمة تُعتمد: سعر الشراء أم المتوسط؟", "prd"),
         ("Q-41", "Excel import: a one-time load, or repeated? If repeated, does Excel overwrite quantities (like a stock count) or only add new items?", "الاستيراد من Excel: مرة واحدة أم يتكرر؟ وإن تكرر، هل يستبدل الكميات كأنه جرد، أم يضيف الأصناف الجديدة فقط؟", "prd"),
         ("Q-42", "On-the-spot signature: name only, or also mobile or ID number, and a photo of the goods or of the supplier's delivery note?", "التوقيع في الموقع: الاسم فقط، أم معه رقم الجوال أو الهوية، وصورة للمواد أو لإشعار تسليم المورد؟", "prd"),
-        ("Q-43", "Document names: \"Goods received note\" for incoming and \"Material issue note\" for outgoing (إذن استلام مواد، إذن صرف مواد), or one \"Delivery note\" for both?", "تسمية المستندات: «إذن استلام مواد» للوارد و«إذن صرف مواد» للصادر، أم «مذكرة تسليم» واحدة للحالتين؟", "now"),
+        ("Q-43", "Answered by D-47: goods received note and material issue note.", "أُجيب في D-47: إيصال استلام مواد وإيصال صرف مواد.", "done"),
         ("Q-44", "For in-stock lines: does the requester send someone to collect, or does the store deliver to site? Who triggers the issue?", "في البنود المتوفرة: هل يرسل مقدّم الطلب من يستلمها، أم يوصلها المستودع إلى الموقع؟ ومن يبدأ إجراء الصرف؟", "prd"),
         ("Q-45", "Selling materials to a buyer: does it need approval and a price, and is it part of phase 1?", "بيع المواد لمشترٍ: هل يحتاج اعتمادًا وسعرًا، وهل هو ضمن المرحلة الأولى؟", "later"),
         ("Q-46", "Condition values: new, used, damaged, scrap? Anything else?", "قيم الحالة: جديد، مستعمل، تالف، خردة؟ أم غير ذلك؟", "prd"),
+        ("Q-50", "Should the store system also work on its own, for stores or companies that do not use procurement through this platform?", "هل يعمل نظام المستودع منفردًا أيضًا، لمستودعات أو شركات لا تستخدم المشتريات عبر هذه المنصة؟", "prd"),
+        ("Q-51", "For users: one app with a Procurement section and a Store section, or two separate apps with their own addresses? (Either way, one sign-in.)", "للمستخدمين: تطبيق واحد فيه قسم للمشتريات وقسم للمستودع، أم تطبيقان منفصلان لكل منهما عنوانه؟ والدخول واحد في الحالتين.", "prd"),
+        ("Q-52", "Who works in the store system besides the store manager: store keepers, a store supervisor, site store staff?", "من يعمل في نظام المستودع غير أمين المستودع: أمناء مساعدون، أو مشرف مستودعات، أو موظفو مستودعات المواقع؟", "prd"),
     ]),
     (("Request document", "مستند الطلب"), [
         ("Q-47", "Which header layout: A bilingual letterhead (recommended), B letterhead band, or C side by side? It can also be a per-company setting.", "أي تخطيط للترويسة: (أ) ترويسة ثنائية اللغة وهي المقترحة، أم (ب) شريط الترويسة، أم (ج) جنبًا إلى جنب؟ ويمكن جعله إعدادًا لكل شركة.", "now"),

@@ -12,7 +12,7 @@
         <bpmn:flowNodeRef>I5</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>I6</bpmn:flowNodeRef>
       </bpmn:lane>
-      <bpmn:lane id="Lane_Sys4" name="النظام">
+      <bpmn:lane id="Lane_Sys4" name="نظام المستودع">
         <bpmn:flowNodeRef>I2</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>I4</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>G7</bpmn:flowNodeRef>
