@@ -161,6 +161,8 @@ DECIDED = [
      "إدارة المستودع نظام متكامل قائم بذاته، له قاعدة بياناته الخاصة، ويتكامل مع نظام المشتريات. ولا يكتب نظام المشتريات في بيانات المستودع مباشرة؛ يطلب ذلك من نظام المستودع عبر واجهته البرمجية.", "Chat, 3 Dec", "المحادثة، 3 ديسمبر"),
     ("D-49", "Request PDF header: bilingual letterhead. English legal name, CR number and address on the left, logo in the centre, Arabic legal name, CR number and address on the right. (Answers Q-47.)",
      "ترويسة ملف الطلب ثنائية اللغة: الاسم الرسمي ورقم السجل التجاري والعنوان بالإنجليزية يسارًا، والشعار في المنتصف، والاسم الرسمي ورقم السجل والعنوان بالعربية يمينًا. (جواب Q-47.)", "Chat, 3 Dec", "المحادثة، 3 ديسمبر"),
+    ("D-50", "Company settings, set by the super admin, hold: legal name in English and Arabic, CR number, national address in English and Arabic, logo, colours (primary and accent), document font, header layout and the code used in document numbers (for example LZ). Every document the company issues takes its header from these settings. Lizam: \"Lizam Construction Company\", \"شركة لزام للمقاولات\", CR 7014884485, 7547 Prince Sultan Street, Jeddah.",
+     "تحفظ إعدادات الشركة، ويضبطها المشرف العام: الاسم الرسمي بالعربية والإنجليزية، ورقم السجل التجاري، والعنوان الوطني بالعربية والإنجليزية، والشعار، والألوان (الأساسي والمميِّز)، وخط المستندات، وتخطيط الترويسة، والرمز المستخدم في ترقيم المستندات (مثل LZ). وكل مستند تصدره الشركة يأخذ ترويسته من هذه الإعدادات. بيانات لزام: «شركة لزام للمقاولات»، Lizam Construction Company، السجل التجاري 7014884485، 7547 شارع الأمير سلطان، جدة.", "Chat, 3 Dec", "المحادثة، 3 ديسمبر"),
 ]
 
 # (id, en, ar, if_wrong_en, if_wrong_ar)
@@ -208,6 +210,8 @@ ASSUMPTIONS = [
      "Procurement keeps its own item list.", "يحتفظ نظام المشتريات بقائمة أصناف خاصة به."),
     ("A-22", "The two systems talk through a documented interface and a log of business events: match items, reserve stock, request an issue, confirm an issue, and in phase 2, receive goods against a PO.", "يتواصل النظامان عبر واجهة برمجية موثّقة وسجل أحداث: مطابقة الأصناف، وحجز المخزون، وطلب الصرف، وتأكيده، وفي المرحلة الثانية استلام البضاعة مقابل أمر الشراء.",
      "Direct database links between them.", "ربط مباشر بين قاعدتي البيانات."),
+    ("A-23", "A VAT number joins the company settings in phase 2, when supplier documents and invoices arrive.", "يُضاف الرقم الضريبي إلى إعدادات الشركة في المرحلة الثانية، مع مستندات الموردين والفواتير.",
+     "Needed now on the purchase request.", "مطلوب الآن في طلب الشراء."),
 ]
 
 # group (en, ar) -> list of (id, en, ar, priority)  priority: now | prd | later
@@ -272,7 +276,7 @@ QUESTIONS = [
     (("Request document", "مستند الطلب"), [
         ("Q-47", "Answered by D-49: bilingual letterhead, with the address.", "أُجيب في D-49: الترويسة ثنائية اللغة مع العنوان.", "done"),
         ("Q-48", "Fonts: HT Rakik is licensed to Almiras. Does the licence cover portfolio companies, or should each company pick its own font? The samples use IBM Plex Sans Arabic, which is free.", "الخطوط: خط HT Rakik مرخّص للمراس. هل يشمل الترخيص الشركات التابعة، أم تختار كل شركة خطها؟ استخدمت النماذج خط IBM Plex Sans Arabic المجاني.", "prd"),
-        ("Q-49", "Lizam's official details: legal name in English and Arabic as on the CR, and brand colours (the samples use black and the blue from your paper form).", "بيانات لزام الرسمية: الاسم الرسمي بالعربية والإنجليزية كما في السجل التجاري، وألوان الهوية (استخدمت النماذج الأسود والأزرق الموجود في النموذج الورقي).", "prd"),
+        ("Q-49", "Lizam's brand colours. Legal name and address are now set (D-50); the samples use black and the blue from your paper form.", "ألوان هوية لزام. حُدد الاسم الرسمي والعنوان (D-50)، واستخدمت النماذج الأسود والأزرق الموجود في النموذج الورقي.", "prd"),
     ]),
     (("Platform and integrations", "المنصة والتكامل"), [
         ("Q-31", "Does the group use an accounting or ERP system today (for example Odoo, SAP Business One, Zoho, Qoyod) that later modules must connect to?", "هل تستخدم المجموعة اليوم نظامًا محاسبيًا أو نظام تخطيط موارد (مثل Odoo أو SAP Business One أو Zoho أو قيود) يجب أن ترتبط به الوحدات القادمة؟", "prd"),
