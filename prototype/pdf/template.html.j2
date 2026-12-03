@@ -111,12 +111,12 @@ table{width:100%;border-collapse:collapse}
 {% macro sep() %}<span class="sep">|</span>{% endmacro %}
 {% macro company_en() %}
   <div class="nm">{{ company.legal_name_en }}</div>
-  <div class="cr">CR <b>{{ company.cr_number }}</b></div>
+  <div class="cr">Commercial Registration No. <b>{{ company.cr_number }}</b></div>
   <div class="addr">{{ company.address_en }}</div>
 {% endmacro %}
 {% macro company_ar() %}
   <div class="nm-ar">{{ company.legal_name_ar }}</div>
-  <div class="cr">السجل التجاري <b>{{ company.cr_number }}</b></div>
+  <div class="cr">رقم السجل التجاري <b>{{ company.cr_number }}</b></div>
   <div class="addr">{{ company.address_ar_html }}</div>
 {% endmacro %}
 
@@ -131,7 +131,7 @@ table{width:100%;border-collapse:collapse}
         <div class="txt">
           <div class="nm">{{ company.legal_name_en }}</div>
           <div class="nm-ar ar">{{ company.legal_name_ar }}</div>
-          <div class="cr">CR <b>{{ company.cr_number }}</b></div>
+          <div class="cr">Commercial Registration No. <b>{{ company.cr_number }}</b></div>
                 </div>
       </div>
       <dl class="meta-list">
@@ -148,7 +148,7 @@ table{width:100%;border-collapse:collapse}
       <img src="{{ company.logo_src }}" alt="{{ company.legal_name_en }}">
       <div class="co txt">
         <div class="nm">{{ company.legal_name_en }}{{ sep() }}<span class="ar">{{ company.legal_name_ar }}</span></div>
-        <div class="cr">CR <b>{{ company.cr_number }}</b></div>
+        <div class="cr">Commercial Registration No. <b>{{ company.cr_number }}</b></div>
             </div>
     </div>
   {% else %}
