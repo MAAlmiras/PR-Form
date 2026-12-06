@@ -150,7 +150,8 @@ def render_html(data: dict) -> str:
     company["address_en"] = re.sub(r"\b(Al|Ar|As|At|Ad|Az|An|Ash|Ad-|Abu|Bin|Umm)\s", "\\1\u00a0", company.get("address_en", ""))
     verify_url = data["platform"]["verify_base_url"] + verify_token(chash)
     env = Environment(loader=FileSystemLoader(HERE), autoescape=True)
-    filler = max(0, (15 if company["header_style"] == "side" else 16) - len(pr["items"]))
+    att = len(pr.get("attachments") or [])
+    filler = max(0, (15 if company["header_style"] == "side" else 16) - len(pr["items"]) - (att + 1 if att else 0))
     return env.get_template("template.html.j2").render(
         sample=True, pr=pr, company=company, signers=signers, font_css=font_css(company),
         content_hash=chash, verify_url=verify_url.replace("https://", ""), qr_svg=qr_svg(verify_url),

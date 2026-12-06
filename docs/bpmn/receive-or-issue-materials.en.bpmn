@@ -47,7 +47,7 @@
       <bpmn:incoming>K6</bpmn:incoming>
       <bpmn:outgoing>K7</bpmn:outgoing>
     </bpmn:userTask>
-    <bpmn:userTask id="B5" name="6. Sign with finger">
+    <bpmn:userTask id="B5" name="6. Sign with finger, take photo">
       <bpmn:incoming>K7</bpmn:incoming>
       <bpmn:outgoing>K8</bpmn:outgoing>
     </bpmn:userTask>

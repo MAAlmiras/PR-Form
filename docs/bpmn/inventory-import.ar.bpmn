@@ -5,7 +5,7 @@
   </bpmn:collaboration>
   <bpmn:process id="Process_Import" name="تحميل المخزون من Excel" isExecutable="false">
     <bpmn:laneSet id="LaneSet_Process_Import">
-      <bpmn:lane id="Lane_Admin" name="المشرف">
+      <bpmn:lane id="Lane_Admin" name="المشرف العام">
         <bpmn:flowNodeRef>IS</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>I1</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>I3</bpmn:flowNodeRef>
@@ -49,7 +49,7 @@
       <bpmn:incoming>J6</bpmn:incoming>
       <bpmn:outgoing>J7</bpmn:outgoing>
     </bpmn:userTask>
-    <bpmn:userTask id="I6" name="٧. مراجعة المعاينة: الأصناف الجديدة والمعدّلة">
+    <bpmn:userTask id="I6" name="٧. مراجعة الفروقات والاختيار لكل حقل">
       <bpmn:incoming>J8</bpmn:incoming>
       <bpmn:outgoing>J9</bpmn:outgoing>
     </bpmn:userTask>
@@ -70,7 +70,7 @@
     <bpmn:sequenceFlow id="J8" name="لا" sourceRef="G7" targetRef="I6" />
     <bpmn:sequenceFlow id="J9" name="" sourceRef="I6" targetRef="I7" />
     <bpmn:sequenceFlow id="J10" name="" sourceRef="I7" targetRef="IE" />
-    <bpmn:textAnnotation id="Q1"><bpmn:text>تحميل لمرة واحدة أم يتكرر؟ انظر Q-41</bpmn:text></bpmn:textAnnotation>
+    <bpmn:textAnnotation id="Q1"><bpmn:text>مهمة لمرة واحدة، وإن تكررت تُعرض الفروقات، انظر D-76</bpmn:text></bpmn:textAnnotation>
     <bpmn:association id="Assoc_Q1" sourceRef="I1" targetRef="Q1" />
   </bpmn:process>
   <bpmndi:BPMNDiagram id="Diagram_Process_Import">
@@ -98,7 +98,7 @@
       <bpmndi:BPMNEdge id="J8_di" bpmnElement="J8" color:border-color="#0b2a3c"><di:waypoint x="635" y="195" /><di:waypoint x="495" y="195" /><di:waypoint x="495" y="105" /><bpmndi:BPMNLabel><dc:Bounds x="537" y="201" width="90" height="28" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="J9_di" bpmnElement="J9" color:border-color="#0b2a3c"><di:waypoint x="495" y="105" /><di:waypoint x="495" y="195" /><di:waypoint x="395" y="195" /></bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="J10_di" bpmnElement="J10" color:border-color="#0b2a3c"><di:waypoint x="265" y="195" /><di:waypoint x="183" y="195" /></bpmndi:BPMNEdge>
-      <bpmndi:BPMNShape id="Q1_di" bpmnElement="Q1" color:border-color="#5e7580"><dc:Bounds x="1210" y="120" width="170" height="44" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Q1_di" bpmnElement="Q1" color:border-color="#5e7580"><dc:Bounds x="1190" y="120" width="190" height="58" /></bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="Assoc_Q1_di" bpmnElement="Assoc_Q1" color:border-color="#5e7580"><di:waypoint x="1320" y="105" /><di:waypoint x="1370" y="120" /></bpmndi:BPMNEdge>
     </bpmndi:BPMNPlane>
   </bpmndi:BPMNDiagram>

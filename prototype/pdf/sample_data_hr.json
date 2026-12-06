@@ -8,15 +8,17 @@
     "address_ar": "JESA7547، 7547 شارع الامير سلطان، 2111، حي السلامة، جدة، منطقة مكة المكرمة، 23437",
     "logo": "logos/lizam-logo.png",
     "colors": {
-      "primary": "#1d1d1b",
-      "accent": "#1b5aa6"
+      "primary": "#0b2a3c",
+      "accent": "#df5323",
+      "tint": "#ffeee8",
+      "accent_text": "#0b2a3c"
     },
     "font": "IBM Plex Sans Arabic",
     "font_folder": "plex-arabic",
     "header_style": "bilingual"
   },
   "platform": {
-    "verify_base_url": "https://pr.example.com/v/"
+    "verify_base_url": "https://erp.almiras.com/v/"
   },
   "pr": {
     "number": "LZ-PR-2026-0152",
@@ -66,6 +68,13 @@
         "qty": 4,
         "avail": 0,
         "remarks": ""
+      }
+    ],
+    "attachments": [
+      {
+        "title": "Desk specification",
+        "note": "Size and finish agreed with management",
+        "file": "Office-desk-spec.pdf"
       }
     ]
   },

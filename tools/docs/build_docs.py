@@ -53,6 +53,10 @@ def build_concept() -> str:
                "المشتريات هي الجزء الأول من منصة تشغيل داخلية أكبر للمجموعة، تُبنى على ثلاث مراحل (D-28).", "lead"))
     road = "".join(f'<li class="{"cur" if cur else ""}"><b>{L(*t)}</b>{L(*d)}</li>' for t, d, cur in C.ROADMAP)
     b.append(f'<ol class="road">{road}</ol>')
+    b.append(f'<h3 id="companies">{L("Group companies (D-83)", "شركات المجموعة (D-83)")}</h3>')
+    b.append(table([("#", "#"), ("English name", "الاسم بالإنجليزية"), ("Arabic name", "الاسم بالعربية"), ("Short name", "الاسم المختصر"), ("Role", "الصفة")],
+                   [[str(n), esc(en), f'<span lang="ar" dir="rtl">{esc(ar)}</span>', f'<span lang="ar" dir="rtl">{esc(sh)}</span>', L(*role)] for n, en, ar, sh, role in C.COMPANIES],
+                   col_cls=["id", "", "", "", ""]))
     items = "".join(f"<li>{rich(e, a)}</li>" for e, a in C.ODOO_READY)
     b.append(f'<div class="panel"><b>{L("Design for the Odoo phase (D-26)", "التصميم الجاهز لمرحلة Odoo (D-26)")}</b><ul>{items}</ul></div>')
 
@@ -151,13 +155,13 @@ def build_process() -> str:
     files = " · ".join(f'<a href="bpmn/{n}.{lg}.bpmn"><code>{n}.{lg}.bpmn</code></a>' for n in names.values() for lg in ("en", "ar"))
     b = []
     b.append(f'<h2>{L("1. Internal purchase request", "١. طلب الشراء الداخلي")}</h2>')
-    b.append(B("p", "From \"materials needed\" to each line being either issued from the store or passed to procurement for purchase. A line fully in stock never reaches procurement. Any return sends the request back to the requester and the cycle starts again.",
-               "من لحظة الحاجة إلى المواد حتى يُصرف كل بند من المستودع أو ينتقل إلى المشتريات لشرائه. والبند المتوفر كاملًا لا يصل إلى المشتريات أبدًا. وأي إرجاع يعيد الطلب إلى مقدّمه لتبدأ الدورة من أولها.", "lead"))
+    b.append(B("p", "From \"materials needed\" to the signed request reaching the procurement manager, where phase 1 ends. Each line is issued from the store, bought, or both. The store manager confirms and passes the request on; only the general manager (above the threshold) and procurement can return it.",
+               "من لحظة الحاجة إلى المواد حتى يصل الطلب الموقّع إلى مدير المشتريات، وعندها تنتهي المرحلة الأولى. ويُصرف كل بند من المستودع أو يُشترى أو الاثنان معًا. ويؤكد أمين المستودع المتوفر ويمرر الطلب، ولا يُرجعه إلا المدير العام (فيما يتجاوز الحد) والمشتريات.", "lead"))
     b.append(figure("pr", svgs, ("Internal purchase request, BPMN 2.0", "طلب الشراء الداخلي، مخطط BPMN 2.0")))
     b.append(steps_table(P.PR_STEPS))
     b.append(f'<h2>{L("2. Sign with email code", "٢. التوقيع برمز البريد")}</h2>')
-    b.append(B("p", "Used in diagram 1 for the requester (step 2) and the store manager (step 6). It appears there as a call activity with a bold border.",
-               "يُستخدم في المخطط ١ لتوقيع مقدّم الطلب (الخطوة ٢) وتوقيع أمين المستودع (الخطوة ٦)، ويظهر هناك مربعًا بإطار عريض.", "lead"))
+    b.append(B("p", "Used in diagram 1 for the applicant (step 2) and the store manager (step 5). It appears there as a call activity with a bold border.",
+               "يُستخدم في المخطط ١ لتوقيع مقدّم الطلب (الخطوة ٢) وتوقيع أمين المستودع (الخطوة ٥)، ويظهر هناك مربعًا بإطار عريض.", "lead"))
     b.append(figure("sign", svgs, ("Sign with email code, BPMN 2.0", "التوقيع برمز البريد، مخطط BPMN 2.0")))
     b.append(steps_table(P.SIGN_STEPS))
     b.append(f'<h2>{L("3. Receive or issue materials", "٣. استلام المواد أو صرفها")}</h2>')
