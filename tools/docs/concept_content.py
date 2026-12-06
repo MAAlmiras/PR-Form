@@ -1,7 +1,7 @@
 """Concept board content, English and Arabic. Edit here, then run build_docs.py."""
 from __future__ import annotations
 
-UPDATED = ("3 Dec 2026", "3 ديسمبر 2026")
+UPDATED = ("6 Dec 2026", "6 ديسمبر 2026")
 
 STAGES = [
     (("1. Concept (now)", "١. المفهوم (المرحلة الحالية)"),
@@ -163,6 +163,8 @@ DECIDED = [
      "ترويسة ملف الطلب ثنائية اللغة: الاسم الرسمي ورقم السجل التجاري والعنوان بالإنجليزية يسارًا، والشعار في المنتصف، والاسم الرسمي ورقم السجل والعنوان بالعربية يمينًا. (جواب Q-47.)", "Chat, 3 Dec", "المحادثة، 3 ديسمبر"),
     ("D-50", "Company settings, set by the super admin, hold: legal name in English and Arabic, CR number, national address in English and Arabic, logo, colours (primary and accent), document font, header layout and the code used in document numbers (for example LZ). Every document the company issues takes its header from these settings. Lizam: \"Lizam Construction Company\", \"شركة لزام للمقاولات\", CR 7014884485, 7547 Prince Sultan Street, Jeddah.",
      "تحفظ إعدادات الشركة، ويضبطها المشرف العام: الاسم الرسمي بالعربية والإنجليزية، ورقم السجل التجاري، والعنوان الوطني بالعربية والإنجليزية، والشعار، والألوان (الأساسي والمميِّز)، وخط المستندات، وتخطيط الترويسة، والرمز المستخدم في ترقيم المستندات (مثل LZ). وكل مستند تصدره الشركة يأخذ ترويسته من هذه الإعدادات. بيانات لزام: «شركة لزام للمقاولات»، Lizam Construction Company، السجل التجاري 7014884485، 7547 شارع الأمير سلطان، جدة.", "Chat, 3 Dec", "المحادثة، 3 ديسمبر"),
+    ("D-51", "Signing proof lives in the system: the signed-in account, the email code, the content fingerprint and a record that cannot be edited. The system record is the official copy, and the PDF's QR code leads to it. On top, each company's PDFs get a simple digital seal with its own self-issued key, kept in the hosting provider's secret store, plus an independent trusted timestamp, so any edit to the file shows. No private certificate authority. A licensed Saudi seal is reconsidered in phase 2 for documents that go outside the group. (Answers Q-26.)",
+     "إثبات التوقيع محفوظ في النظام: الحساب الذي دخل به الموقّع، ورمز البريد، وبصمة المحتوى، وسجل لا يمكن تعديله. سجل النظام هو النسخة الرسمية، ويقود إليه رمز QR في ملف PDF. ويُضاف إلى ذلك ختم رقمي بسيط على ملفات كل شركة بمفتاح تصدره الشركة لنفسها ويُحفظ في خزنة الأسرار لدى مزود الاستضافة، مع ختم زمني موثوق من جهة مستقلة، فيظهر أي تعديل على الملف. لا نشغّل جهة إصدار شهادات خاصة، ونعيد النظر في الختم المرخّص من جهة سعودية في المرحلة الثانية للمستندات التي تخرج عن المجموعة. (جواب Q-26.)", "Chat, 6 Dec", "المحادثة، 6 ديسمبر"),
 ]
 
 # (id, en, ar, if_wrong_en, if_wrong_ar)
@@ -248,7 +250,7 @@ QUESTIONS = [
     (("Signing, login and security", "التوقيع والدخول والأمان"), [
         ("Q-24", "Code rules: proposed 6 digits, valid 10 minutes, 5 wrong tries then a 15-minute lock. OK?", "ضوابط الرمز المقترحة: ست خانات، صالح عشر دقائق، وبعد خمس محاولات خاطئة يُقفل التوقيع ربع ساعة. هل نعتمدها؟", "prd"),
         ("Q-25", "If a user has not saved a signature image, block signing, or print their typed name in a signature style?", "إذا لم يحفظ المستخدم صورة توقيعه، هل نمنعه من التوقيع أم نطبع اسمه بخط يشبه التوقيع؟", "prd"),
-        ("Q-26", "Seal certificate: start with an Almiras self-issued certificate, or buy a document-signing certificate from a licensed Saudi provider from day one?", "شهادة الختم: هل نبدأ بشهادة تصدرها المراس لنفسها، أم نشتري من اليوم الأول شهادة توقيع مستندات من مزود سعودي مرخّص؟", "prd"),
+        ("Q-26", "Answered by D-51: a simple company seal with a self-issued key; no certificate authority; licensed seal reconsidered in phase 2.", "أُجيب في D-51: ختم بسيط للشركة بمفتاح تصدره بنفسها، دون جهة إصدار شهادات، ويُعاد النظر في الختم المرخّص في المرحلة الثانية.", "done"),
         ("Q-27", "Verification page (D-42): public summary with the full request after sign-in (A-18), or sign-in for everything?", "صفحة التحقق (D-42): ملخص متاح للجميع والطلب كاملًا بعد تسجيل الدخول (A-18)، أم تسجيل الدخول لكل شيء؟", "prd"),
         ("Q-28", "Who drafts the internal e-signature policy text: we draft it for legal review, or legal provides it?", "من يصوغ نص سياسة التوقيع الإلكتروني؟ نكتب مسودة تراجعها الإدارة القانونية، أم تقدّمها هي؟", "later"),
     ]),
