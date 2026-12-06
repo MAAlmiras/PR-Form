@@ -116,7 +116,7 @@
     <bpmn:association id="Assoc_N2" sourceRef="TR" targetRef="N2" />
     <bpmn:textAnnotation id="N3"><bpmn:text>Matched by item code or name; unmatched lines mapped by hand (D-32)</bpmn:text></bpmn:textAnnotation>
     <bpmn:association id="Assoc_N3" sourceRef="T4" targetRef="N3" />
-    <bpmn:textAnnotation id="N4"><bpmn:text>One click, or email code too? (Q-35)</bpmn:text></bpmn:textAnnotation>
+    <bpmn:textAnnotation id="N4"><bpmn:text>Saved signature and email code (D-52)</bpmn:text></bpmn:textAnnotation>
     <bpmn:association id="Assoc_N4" sourceRef="T5" targetRef="N4" />
     <bpmn:textAnnotation id="N5"><bpmn:text>A line can go both ways: issue what is in stock, buy the shortfall (A-12)</bpmn:text></bpmn:textAnnotation>
     <bpmn:association id="Assoc_N5" sourceRef="G5" targetRef="N5" />

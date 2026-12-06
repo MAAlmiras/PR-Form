@@ -156,8 +156,8 @@ def build_process() -> str:
     b.append(figure("pr", svgs, ("Internal purchase request, BPMN 2.0", "طلب الشراء الداخلي، مخطط BPMN 2.0")))
     b.append(steps_table(P.PR_STEPS))
     b.append(f'<h2>{L("2. Sign with email code", "٢. التوقيع برمز البريد")}</h2>')
-    b.append(B("p", "Used in diagram 1 for the requester (step 2) and, depending on Q-35, the store manager (step 6). It appears there as a call activity with a bold border.",
-               "يُستخدم في المخطط ١ لتوقيع مقدّم الطلب (الخطوة ٢)، ولتوقيع أمين المستودع (الخطوة ٦) حسب ما يُحسم في Q-35، ويظهر هناك مربعًا بإطار عريض.", "lead"))
+    b.append(B("p", "Used in diagram 1 for the requester (step 2) and the store manager (step 6). It appears there as a call activity with a bold border.",
+               "يُستخدم في المخطط ١ لتوقيع مقدّم الطلب (الخطوة ٢) وتوقيع أمين المستودع (الخطوة ٦)، ويظهر هناك مربعًا بإطار عريض.", "lead"))
     b.append(figure("sign", svgs, ("Sign with email code, BPMN 2.0", "التوقيع برمز البريد، مخطط BPMN 2.0")))
     b.append(steps_table(P.SIGN_STEPS))
     b.append(f'<h2>{L("3. Receive or issue materials", "٣. استلام المواد أو صرفها")}</h2>')

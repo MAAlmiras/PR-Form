@@ -53,7 +53,7 @@ def purchase_request() -> Process:
     p.note("N1", ("Project, items, units, quantities, required-by date", "المشروع والأصناف والوحدات والكميات وتاريخ الحاجة"), "T1", dx=-40, dy=95, w=190, h=44)
     p.note("N2", ("Whole cycle restarts; earlier signatures are voided (D-08)", "تبدأ الدورة من أولها وتُلغى التواقيع السابقة، انظر D-08"), "TR", dx=-75, dy=95, w=150, h=58)
     p.note("N3", ("Matched by item code or name; unmatched lines mapped by hand (D-32)", "مطابقة برقم الصنف أو اسمه، والبنود غير المطابقة تُربط يدويًا، انظر D-32"), "T4", dx=-90, dy=95, w=190, h=58)
-    p.note("N4", ("One click, or email code too? (Q-35)", "بنقرة واحدة أم برمز البريد أيضًا؟ انظر Q-35"), "T5", dx=-80, dy=95, w=170, h=44)
+    p.note("N4", ("Saved signature and email code (D-52)", "التوقيع المحفوظ ورمز البريد، انظر D-52"), "T5", dx=-80, dy=95, w=170, h=44)
     p.note("N5", ("A line can go both ways: issue what is in stock, buy the shortfall (A-12)", "قد يسلك البند المسارين: يُصرف المتوفر ويُشترى النقص، انظر A-12"), "G5", dx=30, dy=-100, w=200, h=58)
     return p
 
@@ -164,7 +164,7 @@ PR_STEPS = [
     ("5", "Request OK?", "هل الطلب سليم؟", "Store manager", "أمين المستودع",
      "Decision. No: returns the request with a reason. Yes: signs.", "نقطة قرار: إن لم يكن سليمًا يُرجَع مع ذكر السبب، وإن كان سليمًا يوقّع.", "D-08"),
     ("6", "Sign stock check", "توقيع فحص المخزون", "Store manager", "أمين المستودع",
-     "Signs with the saved signature. Whether an email code is also needed is open.", "يوقّع بتوقيعه المحفوظ، ولم يُحسم بعد هل يلزم رمز البريد أيضًا.", "Q-35"),
+     "Signs with the saved signature and an email code (diagram 2).", "يوقّع بتوقيعه المحفوظ وبرمز البريد (المخطط ٢).", "D-52"),
     ("7", "Split lines, reserve stock, notify requester", "فرز البنود وحجز المتوفر وإبلاغ مقدّم الطلب", "Procurement and store systems", "نظاما المشتريات والمستودع",
      "Lines fully in stock go to the store. For partly available lines, the available quantity goes to the store and the shortfall to purchase. The store system reserves the stock promised, and the requester is told what comes from the store and what will be bought.",
      "البنود المتوفرة كاملة تذهب إلى المستودع. وفي البنود المتوفرة جزئيًا يذهب المتوفر إلى المستودع والنقص إلى الشراء. ويحجز نظام المستودع الكمية الموعودة، ويُبلَّغ مقدّم الطلب بما سيُصرف من المستودع وما سيُشترى.", "D-30, A-12, A-13"),
@@ -172,8 +172,8 @@ PR_STEPS = [
      "Inclusive gateway: one or both paths are taken. If every line is in stock, nothing reaches procurement.",
      "بوابة شاملة: قد يُسلك مسار واحد أو المساران معًا. وإذا توفرت البنود كلها لا يصل شيء إلى المشتريات.", "D-30"),
     ("9", "Review request signed by requester and store manager", "مراجعة الطلب الموقّع من مقدّمه وأمين المستودع", "Procurement manager", "مدير المشتريات",
-     "Receives the shortfall lines automatically, with both signatures, and starts the purchase.",
-     "تصله بنود النقص تلقائيًا موقّعة من الطرفين، فيبدأ إجراءات الشراء.", "D-34, Q-36"),
+     "Receives the shortfall lines automatically, with both signatures, and starts the purchase. Does not sign the request.",
+     "تصله بنود النقص تلقائيًا موقّعة من الطرفين، فيبدأ إجراءات الشراء دون أن يوقّع على الطلب.", "D-34, D-53"),
     ("10", "Purchase (phase 2)", "الشراء (المرحلة الثانية)", "Procurement manager", "مدير المشتريات",
      "Quotations, purchase order, receipt and supplier invoice. Modelled in phase 2.", "عروض الأسعار وأمر الشراء والاستلام وفاتورة المورد، وتُرسم في المرحلة الثانية.", "D-28"),
     ("11", "Issue materials from store", "صرف المواد من المستودع", "Store manager", "أمين المستودع",
@@ -209,8 +209,8 @@ MOVE_STEPS = [
      "Chooses a goods received note or a material issue note, the from and to parties, and the date. The store system gives the next number for that type.",
      "يختار نوع الإيصال (استلام مواد أو صرف مواد)، والطرف المرسل والطرف المستلم، والتاريخ، ويمنح النظام الإيصال رقمه التالي حسب نوعه.", "D-37, D-38, D-47"),
     ("2", "Add items", "إضافة الأصناف", "Store manager", "أمين المستودع",
-     "Pulls the lines from an approved request, or picks items from the inventory. Enters quantity, unit, area or zone, and remarks.",
-     "يجلب البنود من طلب معتمد أو يختارها من المخزون، ويدخل الكمية والوحدة والمنطقة والملاحظات.", "D-37, A-17"),
+     "Pulls the lines from an approved request, or picks items from the inventory. Enters quantity, unit, area or zone, and remarks. On incoming materials, picks the owner: the company or a subsidiary from the list.",
+     "يجلب البنود من طلب معتمد أو يختارها من المخزون، ويدخل الكمية والوحدة والمنطقة والملاحظات. وفي المواد الواردة يختار المالك: الشركة أو شركة تابعة من القائمة.", "D-37, A-17, D-55"),
     ("3", "Inspect materials together", "فحص المواد معًا", "Counterpart", "الطرف الآخر",
      "The driver, technician or courier checks the materials against the note with the store manager.",
      "يطابق السائق أو الفني أو المندوب المواد مع الإيصال بحضور أمين المستودع.", "D-39"),

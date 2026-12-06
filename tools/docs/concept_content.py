@@ -165,6 +165,14 @@ DECIDED = [
      "تحفظ إعدادات الشركة، ويضبطها المشرف العام: الاسم الرسمي بالعربية والإنجليزية، ورقم السجل التجاري، والعنوان الوطني بالعربية والإنجليزية، والشعار، والألوان (الأساسي والمميِّز)، وخط المستندات، وتخطيط الترويسة، والرمز المستخدم في ترقيم المستندات (مثل LZ). وكل مستند تصدره الشركة يأخذ ترويسته من هذه الإعدادات. بيانات لزام: «شركة لزام للمقاولات»، Lizam Construction Company، السجل التجاري 7014884485، 7547 شارع الأمير سلطان، جدة.", "Chat, 3 Dec", "المحادثة، 3 ديسمبر"),
     ("D-51", "Signing proof lives in the system: the signed-in account, the email code, the content fingerprint and a record that cannot be edited. The system record is the official copy, and the PDF's QR code leads to it. On top, each company's PDFs get a simple digital seal with its own self-issued key, kept in the hosting provider's secret store, plus an independent trusted timestamp, so any edit to the file shows. No private certificate authority. A licensed Saudi seal is reconsidered in phase 2 for documents that go outside the group. (Answers Q-26.)",
      "إثبات التوقيع محفوظ في النظام: الحساب الذي دخل به الموقّع، ورمز البريد، وبصمة المحتوى، وسجل لا يمكن تعديله. سجل النظام هو النسخة الرسمية، ويقود إليه رمز QR في ملف PDF. ويُضاف إلى ذلك ختم رقمي بسيط على ملفات كل شركة بمفتاح تصدره الشركة لنفسها ويُحفظ في خزنة الأسرار لدى مزود الاستضافة، مع ختم زمني موثوق من جهة مستقلة، فيظهر أي تعديل على الملف. لا نشغّل جهة إصدار شهادات خاصة، ونعيد النظر في الختم المرخّص من جهة سعودية في المرحلة الثانية للمستندات التي تخرج عن المجموعة. (جواب Q-26.)", "Chat, 6 Dec", "المحادثة، 6 ديسمبر"),
+    ("D-52", "The store manager signs the stock check with the saved signature and an email code, like the requester. (Answers Q-35.)",
+     "يوقّع أمين المستودع على فحص المخزون بتوقيعه المحفوظ ورمز البريد، كما يفعل مقدّم الطلب. (جواب Q-35.)", "Chat, 6 Dec", "المحادثة، 6 ديسمبر"),
+    ("D-53", "The procurement manager does not sign the request. They receive it, signed by the requester and the store manager, and start the purchase. (Answers Q-36.)",
+     "لا يوقّع مدير المشتريات على الطلب؛ يستلمه موقّعًا من مقدّمه وأمين المستودع، ثم يبدأ الشراء. (جواب Q-36.)", "Chat, 6 Dec", "المحادثة، 6 ديسمبر"),
+    ("D-54", "There is one store for now. The data model still allows more stores later, without changes to the screens. (Answers Q-38.)",
+     "يوجد مستودع واحد حاليًا، ويسمح نموذج البيانات بإضافة مستودعات أخرى لاحقًا دون تغيير الشاشات. (جواب Q-38.)", "Chat, 6 Dec", "المحادثة، 6 ديسمبر"),
+    ("D-55", "Every stock line records its owner: the company itself, or another subsidiary. The super admin keeps a predefined list of subsidiaries, and the store manager picks the owner when registering incoming materials. Stock owned by another subsidiary is flagged, kept on record, and left out of the company's own inventory value, year-end figures and stock reports. (Answers Q-39.)",
+     "يسجَّل مالك كل رصيد في المخزون: الشركة نفسها أو شركة تابعة أخرى. يحتفظ المشرف العام بقائمة محددة للشركات التابعة، ويختار أمين المستودع المالك منها عند تسجيل المواد الواردة. ويُميَّز المخزون المملوك لشركة تابعة أخرى ويبقى مسجّلًا، لكنه يُستبعد من قيمة مخزون الشركة وأرقام نهاية السنة وتقارير المخزون. (جواب Q-39.)", "Chat, 6 Dec", "المحادثة، 6 ديسمبر"),
 ]
 
 # (id, en, ar, if_wrong_en, if_wrong_ar)
@@ -214,6 +222,10 @@ ASSUMPTIONS = [
      "Direct database links between them.", "ربط مباشر بين قاعدتي البيانات."),
     ("A-23", "A VAT number joins the company settings in phase 2, when supplier documents and invoices arrive.", "يُضاف الرقم الضريبي إلى إعدادات الشركة في المرحلة الثانية، مع مستندات الموردين والفواتير.",
      "Needed now on the purchase request.", "مطلوب الآن في طلب الشراء."),
+    ("A-24", "With one store, \"location\" means a place inside it, such as a zone, rack or shelf.", "ما دام المستودع واحدًا، فالموقع يعني مكانًا داخله، كالمنطقة أو الرف.",
+     "Location means something else.", "للموقع معنى آخر."),
+    ("A-25", "Stock owned by another subsidiary is never offered when matching a request. It only leaves the store back to its owner, or with the owner's approval.", "لا يُعرض المخزون المملوك لشركة تابعة أخرى عند مطابقة الطلبات، ولا يخرج من المستودع إلا إلى مالكه أو بموافقته.",
+     "It can be issued to any request.", "يمكن صرفه لأي طلب."),
 ]
 
 # group (en, ar) -> list of (id, en, ar, priority)  priority: now | prd | later
@@ -259,11 +271,11 @@ QUESTIONS = [
         ("Q-30", "Which reports and lists matter on day one (my requests, waiting for me, all PRs per project, overdue PRs, export to Excel)?", "ما التقارير والقوائم المطلوبة من اليوم الأول؟ طلباتي، وما ينتظر إجرائي، وطلبات كل مشروع، والمتأخر منها، والتصدير إلى Excel؟", "prd"),
     ]),
     (("Store management (phase 1)", "إدارة المستودع (المرحلة الأولى)"), [
-        ("Q-35", "Store manager signature: you said one click with the saved signature. Should the email code (D-03) still be asked, or is one click enough for the store manager?", "توقيع أمين المستودع: ذكرت أنه بنقرة واحدة بالتوقيع المحفوظ. هل يبقى رمز البريد (D-03) مطلوبًا، أم تكفي النقرة؟", "now"),
-        ("Q-36", "Does the procurement manager still sign the request (a third signature) and can they return it, or do they simply start the purchase?", "هل يوقّع مدير المشتريات على الطلب توقيعًا ثالثًا ويستطيع إرجاعه، أم يبدأ الشراء مباشرة؟", "now"),
-        ("Q-37", "\"They can see how many days they have\": did you mean how many units they have, or something else such as days of stock or delivery time?", "«يرى كم يومًا لديه»: هل المقصود الكمية المتوفرة، أم شيء آخر مثل مدة كفاية المخزون أو مدة التوريد؟", "now"),
-        ("Q-38", "One store or several (per company, per project site)? Does \"location\" mean the store, or a place inside it such as a zone or shelf?", "مستودع واحد أم عدة مستودعات (لكل شركة أو لكل موقع مشروع)؟ وهل «الموقع» هو المستودع نفسه أم مكان داخله كالمنطقة أو الرف؟", "now"),
-        ("Q-39", "Materials a subsidiary stores in our store: whose stock are they? Do we need an owner on each stock line?", "المواد التي تخزّنها شركة تابعة في مستودعنا: لمن ملكيتها؟ وهل نحتاج حقل المالك في كل رصيد؟", "now"),
+        ("Q-35", "Answered by D-52: the store manager signs with an email code too.", "أُجيب في D-52: يوقّع أمين المستودع برمز البريد أيضًا.", "done"),
+        ("Q-36", "Answered by D-53: the procurement manager does not sign; they receive the signed request and start the purchase.", "أُجيب في D-53: لا يوقّع مدير المشتريات؛ يستلم الطلب الموقّع ويبدأ الشراء.", "done"),
+        ("Q-37", "You wrote: \"they can see how many days they have, what quantity they have right now, and whether they can offer to them or not\". Was \"days\" a slip for \"how many they have\", or did you mean days of stock left, the time until stock arrives, or how long items have sat in store?", "كتبتَ: «يرى كم يومًا لديه، وما الكمية المتوفرة الآن، وهل يستطيع توفيرها أم لا». هل كلمة «يومًا» سهو والمقصود «كم لديه»، أم المقصود عدد الأيام التي يكفيها المخزون، أو المدة حتى وصول المخزون، أو المدة التي قضتها المواد في المستودع؟", "now"),
+        ("Q-38", "Answered by D-54: one store for now.", "أُجيب في D-54: مستودع واحد حاليًا.", "done"),
+        ("Q-39", "Answered by D-55: every stock line records its owner; stock owned by another subsidiary is flagged and left out of the company's own inventory.", "أُجيب في D-55: يسجَّل مالك كل رصيد، ويُميَّز المخزون المملوك لشركة تابعة أخرى ويُستبعد من مخزون الشركة.", "done"),
         ("Q-40", "Value: unit price or total? Which currency? On a new receipt, which value is used: the purchase price, or an average?", "القيمة: سعر الوحدة أم الإجمالي؟ وبأي عملة؟ وعند استلام جديد، أي قيمة تُعتمد: سعر الشراء أم المتوسط؟", "prd"),
         ("Q-41", "Excel import: a one-time load, or repeated? If repeated, does Excel overwrite quantities (like a stock count) or only add new items?", "الاستيراد من Excel: مرة واحدة أم يتكرر؟ وإن تكرر، هل يستبدل الكميات كأنه جرد، أم يضيف الأصناف الجديدة فقط؟", "prd"),
         ("Q-42", "On-the-spot signature: name only, or also mobile or ID number, and a photo of the goods or of the supplier's delivery note?", "التوقيع في الموقع: الاسم فقط، أم معه رقم الجوال أو الهوية، وصورة للمواد أو لإشعار تسليم المورد؟", "prd"),
@@ -274,6 +286,7 @@ QUESTIONS = [
         ("Q-50", "Should the store system also work on its own, for stores or companies that do not use procurement through this platform?", "هل يعمل نظام المستودع منفردًا أيضًا، لمستودعات أو شركات لا تستخدم المشتريات عبر هذه المنصة؟", "prd"),
         ("Q-51", "For users: one app with a Procurement section and a Store section, or two separate apps with their own addresses? (Either way, one sign-in.)", "للمستخدمين: تطبيق واحد فيه قسم للمشتريات وقسم للمستودع، أم تطبيقان منفصلان لكل منهما عنوانه؟ والدخول واحد في الحالتين.", "prd"),
         ("Q-52", "Who works in the store system besides the store manager: store keepers, a store supervisor, site store staff?", "من يعمل في نظام المستودع غير أمين المستودع: أمناء مساعدون، أو مشرف مستودعات، أو موظفو مستودعات المواقع؟", "prd"),
+        ("Q-53", "Is the subsidiaries list the same as the companies set up in the platform (for example Lizam and its sister companies), or a separate list the super admin types in?", "هل قائمة الشركات التابعة هي نفسها الشركات المعرّفة في المنصة (مثل لزام وشقيقاتها)، أم قائمة مستقلة يدخلها المشرف العام؟", "prd"),
     ]),
     (("Request document", "مستند الطلب"), [
         ("Q-47", "Answered by D-49: bilingual letterhead, with the address.", "أُجيب في D-49: الترويسة ثنائية اللغة مع العنوان.", "done"),
