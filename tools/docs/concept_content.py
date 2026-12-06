@@ -246,6 +246,8 @@ DECIDED = [
      "يمكن إسناد الشخص إلى عدة شركات بدور واحد فيها جميعًا: فمدير المشتريات مدير للمشتريات في الشركات (أ) و(ب) و(ج)، أو في الشركة (أ) وحدها. وقد تأتي الأدوار المختلفة لكل شركة لاحقًا.", "Chat, 6 Dec", "المحادثة، 6 ديسمبر"),
     ("D-91", "Signers can be named per project, and each step can hold more than one signer. For now each step has one signer, but the design keeps room for several.",
      "يمكن تحديد الموقّعين لكل مشروع، وأن تضم كل خطوة أكثر من موقّع. وحاليًا لكل خطوة موقّع واحد، مع ترك مجال في التصميم لأكثر من موقّع.", "Chat, 6 Dec", "المحادثة، 6 ديسمبر"),
+    ("D-92", "The store system sends from store@almiras.com. Later modules follow the same pattern, for example finance@almiras.com and projects@almiras.com. (Answers Q-57.)",
+     "يرسل نظام المستودع من store@almiras.com، وتسير الوحدات القادمة على النمط نفسه، مثل finance@almiras.com وprojects@almiras.com. (جواب Q-57.)", "Chat, 6 Dec", "المحادثة، 6 ديسمبر"),
 ]
 
 # (id, en, ar, if_wrong_en, if_wrong_ar)
@@ -372,7 +374,7 @@ QUESTIONS = [
         ("Q-54", "General manager threshold (D-65): measured on what value? Requests carry no prices. Options: quantity times the inventory average price where known, or an estimated price the applicant enters per line.", "حد اعتماد المدير العام (D-65): على أي قيمة يُقاس؟ لا تحمل الطلبات أسعارًا. الخيارات: الكمية مضروبة في متوسط السعر من المخزون حيث يُعرف، أو سعر تقديري يدخله مقدّم الطلب لكل بند.", "now"),
         ("Q-55", "On-the-spot photo (D-77): of the person collecting, of the materials, or both?", "صورة التوقيع في الموقع (D-77): للمستلم أم للمواد أم لهما معًا؟", "prd"),
         ("Q-56", "Document code per company, used in numbers like LZ-PR-2026-0147: LZ for Lizam. Codes for the other seven companies? And English short names: Almiras, Elana, Leafan, Saj, Lidan, Sheen match the Almiras naming standard; what is the English short name for the engineering office?", "رمز المستندات لكل شركة، المستخدم في أرقام مثل LZ-PR-2026-0147: الرمز LZ للزام. فما رموز الشركات السبع الأخرى؟ والأسماء المختصرة بالإنجليزية: Almiras وElana وLeafan وSaj وLidan وSheen تطابق معيار التسمية في المراس، فما الاسم المختصر بالإنجليزية للمكتب الهندسي؟", "prd"),
-        ("Q-57", "Store system mailbox: I suggest store@almiras.com, and the same pattern for later modules (for example finance@, projects@). Agreed, or another address?", "بريد نظام المستودع: أقترح store@almiras.com، وعلى النمط نفسه للوحدات القادمة (مثل finance@ وprojects@). هل توافق أم تفضّل عنوانًا آخر؟", "prd"),
+        ("Q-57", "Answered by D-92: store@almiras.com, and the same pattern for later modules.", "أُجيب في D-92: store@almiras.com، وعلى النمط نفسه للوحدات القادمة.", "done"),
         ("Q-58", "When a step has several signers (D-91): does any one of them sign for the step, or must all of them sign?", "عندما يكون للخطوة أكثر من موقّع (D-91): هل يكفي توقيع أحدهم، أم يجب أن يوقّعوا جميعًا؟", "prd"),
     ]),
     (("Request document", "مستند الطلب"), [
