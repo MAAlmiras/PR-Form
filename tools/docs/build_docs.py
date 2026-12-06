@@ -16,6 +16,7 @@ from pathlib import Path
 import concept_content as C
 import process_content as P
 import stakeholders_content as S
+import reviews_content as RV
 from render_bpmn import render
 from shared import B, L, ROOT, esc, page, table
 
@@ -259,9 +260,25 @@ def build_prd() -> str:
                 notice + f'<div class="prd-body" lang="en">{body}</div>', extra_head=extra)
 
 
+def build_review() -> str:
+    import markdown
+    md = lambda s: markdown.markdown(s, extensions=["tables"])
+    notice = '<div class="ar panel" lang="ar" dir="rtl"><b>النسخة العربية:</b> تقارير المراجعة بالإنجليزية لأنها أدوات عمل داخلية للفريق. الملخص والقرارات المطلوبة في الأعلى.</div>'
+    body = (md(RV.TRIAGE) + md(RV.DECISIONS)
+            + '<h2>Senior full-stack engineer report</h2>' + md(RV.ENGINEER)
+            + '<h2>Product manager report</h2>' + md(RV.PRODUCT))
+    extra = "<style>.prd-body{direction:ltr;text-align:left}.prd-body table{display:block;overflow-x:auto}.prd-body h2{margin-top:44px}</style>"
+    return page("review-prd-v0.1.html", RV.TITLE,
+                ("Product manager and senior full-stack engineer reviews of PRD v0.1, with the outcome and the decisions needed.",
+                 "مراجعة مدير المنتج والمهندس الأول لوثيقة المتطلبات 0.1، مع النتيجة والقرارات المطلوبة."),
+                [("Status", "الحالة", L("Reviews complete", "اكتملت المراجعة")), ("Date", "التاريخ", L(*RV.DATE))],
+                notice + f'<div class="prd-body" lang="en">{body}</div>', extra_head=extra)
+
+
 def main() -> None:
     (DOCS / "concept.html").write_text(build_concept())
     (DOCS / "prd.html").write_text(build_prd())
+    (DOCS / "review-prd-v0.1.html").write_text(build_review())
     (DOCS / "stakeholders.html").write_text(build_stakeholders())
     (DOCS / "process-procurement.html").write_text(build_process())
     print("Built docs/concept.html, docs/prd.html, docs/process-procurement.html, docs/stakeholders.html and docs/bpmn/*.bpmn")

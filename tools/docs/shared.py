@@ -116,6 +116,7 @@ footer{color:var(--ink-muted);font-size:14px;margin-top:48px}
 DOCS = [
     ("concept.html", "Concept board", "لوحة المفهوم"),
     ("prd.html", "PRD: phase 1", "وثيقة المتطلبات: المرحلة الأولى"),
+    ("review-prd-v0.1.html", "PRD review", "مراجعة الوثيقة"),
     ("process-procurement.html", "Process maps", "مخططات الإجراءات"),
     ("stakeholders.html", "Stakeholders", "أصحاب العلاقة"),
 ]
