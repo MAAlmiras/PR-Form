@@ -18,7 +18,7 @@ import process_content as P
 import stakeholders_content as S
 import reviews_content as RV
 from render_bpmn import render
-from shared import B, L, ROOT, esc, page, table
+from shared import B, L, ROOT, esc, page, rid, table
 
 DOCS = ROOT / "docs"
 UPD = L(*C.UPDATED)
@@ -249,30 +249,33 @@ def build_stakeholders() -> str:
 
 
 def build_prd() -> str:
-    body = (Path(__file__).resolve().parent / "prd_en.html").read_text()
-    notice = '<div class="ar panel" lang="ar" dir="rtl"><b>النسخة العربية:</b> تُضاف الترجمة العربية لهذه الوثيقة بعد اعتماد النسخة 1.0، حتى لا نترجم نصًا ما زال يتغير أثناء المراجعة. النص أدناه بالإنجليزية.</div>'
-    extra = "<style>.prd-body{direction:ltr;text-align:left}.prd-body h2{margin-top:44px}.prd-body ul,.prd-body ol{max-width:90ch}.prd-body p{max-width:90ch}</style>"
+    here = Path(__file__).resolve().parent
+    en, ar = (here / "prd_en.html").read_text(), (here / "prd_ar.html").read_text()
+    extra = ("<style>.prd-body h2{margin-top:44px}.prd-body ul,.prd-body ol,.prd-body p{max-width:90ch}"
+             ".prd-body ul,.prd-body ol{padding-inline-start:22px}</style>")
     return page("prd.html", ("PRD: phase 1", "وثيقة المتطلبات: المرحلة الأولى"),
                 ("Product requirements for phase 1: the internal purchase request and the store management system. Draft for review by the product manager and the senior full-stack engineer.",
                  "متطلبات المنتج للمرحلة الأولى: طلب الشراء الداخلي ونظام إدارة المستودع. مسودة للمراجعة من مدير المنتج والمهندس الأول."),
-                [("Status", "الحالة", L("Draft v0.1, for review", "مسودة 0.1 للمراجعة")), ("Updated", "آخر تحديث", L("6 Dec 2026", "6 ديسمبر 2026")),
+                [("Status", "الحالة", L("Draft v0.1, reviewed", "مسودة 0.1، رُوجعت")), ("Updated", "آخر تحديث", L("6 Dec 2026", "6 ديسمبر 2026")),
                  ("Owner", "المالك", L("Mohamed, with the product manager agent", "محمد مع وكيل مدير المنتج"))],
-                notice + f'<div class="prd-body" lang="en">{body}</div>', extra_head=extra)
+                f'<div class="en prd-body" lang="en">{en}</div><div class="ar prd-body" lang="ar" dir="rtl">{rid(ar)}</div>', extra_head=extra)
 
 
 def build_review() -> str:
     import markdown
     md = lambda s: markdown.markdown(s, extensions=["tables"])
-    notice = '<div class="ar panel" lang="ar" dir="rtl"><b>النسخة العربية:</b> تقارير المراجعة بالإنجليزية لأنها أدوات عمل داخلية للفريق. الملخص والقرارات المطلوبة في الأعلى.</div>'
-    body = (md(RV.TRIAGE) + md(RV.DECISIONS)
-            + '<h2>Senior full-stack engineer report</h2>' + md(RV.ENGINEER)
-            + '<h2>Product manager report</h2>' + md(RV.PRODUCT))
-    extra = "<style>.prd-body{direction:ltr;text-align:left}.prd-body table{display:block;overflow-x:auto}.prd-body h2{margin-top:44px}</style>"
+    en = (md(RV.TRIAGE) + md(RV.DECISIONS)
+          + '<h2>Senior full-stack engineer report</h2>' + md(RV.ENGINEER)
+          + '<h2>Product manager report</h2>' + md(RV.PRODUCT))
+    ar = (md(RV.TRIAGE_AR) + md(RV.DECISIONS_AR)
+          + '<h2>تقرير المهندس الأول</h2>' + md(RV.ENGINEER_AR)
+          + '<h2>تقرير مدير المنتج</h2>' + md(RV.PRODUCT_AR))
+    extra = "<style>.prd-body table{display:block;overflow-x:auto}.prd-body h2{margin-top:44px}</style>"
     return page("review-prd-v0.1.html", RV.TITLE,
                 ("Product manager and senior full-stack engineer reviews of PRD v0.1, with the outcome and the decisions needed.",
                  "مراجعة مدير المنتج والمهندس الأول لوثيقة المتطلبات 0.1، مع النتيجة والقرارات المطلوبة."),
                 [("Status", "الحالة", L("Reviews complete", "اكتملت المراجعة")), ("Date", "التاريخ", L(*RV.DATE))],
-                notice + f'<div class="prd-body" lang="en">{body}</div>', extra_head=extra)
+                f'<div class="en prd-body" lang="en">{en}</div><div class="ar prd-body" lang="ar" dir="rtl">{rid(ar)}</div>', extra_head=extra)
 
 
 def main() -> None:

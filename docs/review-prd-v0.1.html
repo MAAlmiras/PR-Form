@@ -32,6 +32,7 @@ h2{font-size:24px;line-height:1.2;margin:52px 0 10px}
 h2 .ar{line-height:1.45}
 h3{font-size:18px;line-height:1.25;margin:28px 0 8px}
 code{font-size:.9em;direction:ltr;unicode-bidi:isolate}
+bdi.rid{white-space:nowrap;direction:ltr;unicode-bidi:isolate}
 a{color:inherit}
 .band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1240px;margin:0 auto}
@@ -76,7 +77,7 @@ footer{color:var(--ink-muted);font-size:14px;margin-top:48px}
 @media(max-width:600px){table{font-size:14px}th,td{padding:8px 6px}h2{margin-top:40px}}
 @media print{.switch,.docnav{display:none}}
 </style>
-<style>.prd-body{direction:ltr;text-align:left}.prd-body table{display:block;overflow-x:auto}.prd-body h2{margin-top:44px}</style>
+<style>.prd-body table{display:block;overflow-x:auto}.prd-body h2{margin-top:44px}</style>
 </head>
 <body>
 <input type="radio" name="lang" id="lang-en" class="lang-radio" checked aria-label="English">
@@ -94,7 +95,7 @@ footer{color:var(--ink-muted);font-size:14px;margin-top:48px}
   <nav class="docnav" aria-label="Project documents"><a href="concept.html"><span class="en" lang="en">Concept board</span><span class="ar" lang="ar" dir="rtl">لوحة المفهوم</span></a><a href="prd.html"><span class="en" lang="en">PRD: phase 1</span><span class="ar" lang="ar" dir="rtl">وثيقة المتطلبات: المرحلة الأولى</span></a><a href="review-prd-v0.1.html" aria-current=page><span class="en" lang="en">PRD review</span><span class="ar" lang="ar" dir="rtl">مراجعة الوثيقة</span></a><a href="process-procurement.html"><span class="en" lang="en">Process maps</span><span class="ar" lang="ar" dir="rtl">مخططات الإجراءات</span></a><a href="stakeholders.html"><span class="en" lang="en">Stakeholders</span><span class="ar" lang="ar" dir="rtl">أصحاب العلاقة</span></a></nav>
 </div></header>
 <main class="band"><div class="wrap">
-<div class="ar panel" lang="ar" dir="rtl"><b>النسخة العربية:</b> تقارير المراجعة بالإنجليزية لأنها أدوات عمل داخلية للفريق. الملخص والقرارات المطلوبة في الأعلى.</div><div class="prd-body" lang="en"><h2>Outcome</h2>
+<div class="en prd-body" lang="en"><h2>Outcome</h2>
 <p>Both reviewers say <strong>ready with changes</strong>. They agree on the main problem: the request, revision and
 reservation lifecycle is not fully defined (ENG-01, PM-01, PM-02, PM-03). Both also want an
 explicit priority order and smaller release slices.</p>
@@ -551,8 +552,465 @@ explicit priority order and smaller release slices.</p>
 </tr>
 </tbody>
 </table>
-<p><strong>Coverage gaps:</strong> D-02 e-signature policy as a go-live prerequisite; D-16 and D-57 app theme (GodUI theme still owed); D-26 Odoo ID field and replayable event log; D-38 party list; D-41 no Almiras branding on company PDFs and email branding; D-45 signer job title source; D-46 separator; D-51 system record as the official copy and seal key creation; D-61 viewer role and its dashboards; D-66 "no urgent flag" in out of scope; D-80 switch to turn procurement off per company; D-84 defaults for new companies; D-55 owner column in the import.</p></div>
-<footer><span class="en" lang="en">Project documents are written in HTML, in English and Arabic (D-20, D-27). Almiras design system.</span><span class="ar" lang="ar" dir="rtl">تُكتب وثائق المشروع بصيغة HTML بالعربية والإنجليزية (D-20، D-27)، وفق نظام التصميم الخاص بالمراس.</span></footer>
+<p><strong>Coverage gaps:</strong> D-02 e-signature policy as a go-live prerequisite; D-16 and D-57 app theme (GodUI theme still owed); D-26 Odoo ID field and replayable event log; D-38 party list; D-41 no Almiras branding on company PDFs and email branding; D-45 signer job title source; D-46 separator; D-51 system record as the official copy and seal key creation; D-61 viewer role and its dashboards; D-66 "no urgent flag" in out of scope; D-80 switch to turn procurement off per company; D-84 defaults for new companies; D-55 owner column in the import.</p></div><div class="ar prd-body" lang="ar" dir="rtl"><h2>النتيجة</h2>
+<p>يرى المراجعان أن الوثيقة <strong>جاهزة بعد تعديلات</strong>، ويتفقان على المشكلة الأساسية: دورة حياة الطلب ونسخه
+والحجوزات غير محددة بالكامل (<bdi class="rid">ENG-01</bdi>، <bdi class="rid">PM-01</bdi>، <bdi class="rid">PM-02</bdi>، <bdi class="rid">PM-03</bdi>). ويطلب الاثنان ترتيبًا واضحًا للأولويات
+وتقسيم الإطلاق إلى دفعات أصغر.</p>
+<table>
+<thead>
+<tr>
+<th>المجموعة</th>
+<th>الملاحظات</th>
+<th>ما سيحدث</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>دورة الحياة والحالات</td>
+<td>ENG-01، <bdi class="rid">ENG-03</bdi>، <bdi class="rid">ENG-04</bdi>، <bdi class="rid">PM-01</bdi>، <bdi class="rid">PM-02</bdi>، <bdi class="rid">PM-03</bdi>، <bdi class="rid">PM-11</bdi>، <bdi class="rid">PM-17</bdi>، <bdi class="rid">PM-19</bdi></td>
+<td>تُعاد كتابتها في النسخة 0.2: فصل حالة الطلب عن حالة البند، وجدول انتقالات كامل يحدد المسؤول عن كل انتقال، وحالتا «مغلق» و«لم يُستلم»، وترحيل الكميات بين النسخ. تحتاج القرارات D1 وD2 وD5.</td>
+</tr>
+<tr>
+<td>البنية التقنية</td>
+<td>ENG-02، <bdi class="rid">ENG-05</bdi>، <bdi class="rid">ENG-14</bdi>، <bdi class="rid">ENG-17</bdi>، <bdi class="rid">ENG-20</bdi>، وقائمة التعديلات</td>
+<td>مقبولة: واجهة برمجية واحدة بلغة TypeScript فيها وحدات المنصة والمشتريات والمستودع، لكل منها قاعدة بيانات ومستخدم خاص، مع خدمة المستندات بلغة Python وخدمة فحص البرمجيات الخبيثة إلى جانبها، وجدول أحداث يقبل الإضافة فقط في كل نظام، ونسخ احتياطية ليلية خارج منصة الاستضافة، وواجهة توقيع جاهزة لخدمة المفاتيح. وتطبيق React من صفحة واحدة بدل Next.js.</td>
+</tr>
+<tr>
+<td>نموذج البيانات</td>
+<td>ENG-06، <bdi class="rid">ENG-07</bdi>، <bdi class="rid">ENG-08</bdi>، <bdi class="rid">ENG-09</bdi>، <bdi class="rid">ENG-10</bdi>، <bdi class="rid">ENG-15</bdi>، <bdi class="rid">PM-12</bdi>، <bdi class="rid">PM-13</bdi></td>
+<td>مقبولة: الأرصدة حسب الصنف والموقع والمالك والحالة، ومتوسط تكلفة متحرك لكل صنف ومالك، وعمود للشركة المشغّلة وآخر للشركة المالكة، وحقل فارغ لمعرّف Odoo، وفئات للوحدات، والدمج بأسماء بديلة، وبصمة موحدة تُحسب في مكان واحد، والترقيم عند الترحيل. تحتاج القرار D10.</td>
+</tr>
+<tr>
+<td>المستندات</td>
+<td>ENG-11، <bdi class="rid">ENG-12</bdi>، <bdi class="rid">PM-05</bdi>، <bdi class="rid">PM-08</bdi>، <bdi class="rid">ENG-18</bdi></td>
+<td>مقبولة: ملف PDF متعدد الصفحات برأس جدول يتكرر وأرقام صفحات حقيقية، وعلامة مائية بالحالة على المسودات، ولا ختم دون ختم زمني أبدًا، ومقارنة البصمة داخل المتصفح. تحتاج القرارين D6 وD7.</td>
+</tr>
+<tr>
+<td>العمل دون اتصال</td>
+<td>ENG-13، <bdi class="rid">PM-09</bdi></td>
+<td>مقبولة: المسودات ونسخة من دليل الأصناف تعمل دون اتصال، ويوقّع مقدّم الطلب بعد عودة الاتصال.</td>
+</tr>
+<tr>
+<td>قواعد الاعتماد والتوقيع</td>
+<td>PM-04، <bdi class="rid">PM-06</bdi>، <bdi class="rid">PM-10</bdi>، <bdi class="rid">PM-18</bdi></td>
+<td>تحتاج القرارات D3 وD4 وD8 وD9.</td>
+</tr>
+<tr>
+<td>النطاق والأولويات وقابلية الاختبار</td>
+<td>PM-07، <bdi class="rid">PM-14</bdi>، <bdi class="rid">PM-15</bdi>، <bdi class="rid">PM-16</bdi>، والفجوات</td>
+<td>مقبولة: تصنيف كل متطلب (ضروري، مهم، إضافي)، ودفعتا الإطلاق R1 وR2، والتقارير «إضافي»، ونقل صناديق البريد إلى إعدادات المنصة، وأرقام للمعايير الغامضة، وتغطية القرارات الناقصة.</td>
+</tr>
+<tr>
+<td>تصحيحات الاتساق</td>
+<td>ENG-21، <bdi class="rid">PM-20</bdi></td>
+<td>تُصحَّح المخططات وجدول أصحاب العلاقة وقالب PDF في الجولة نفسها.</td>
+</tr>
+<tr>
+<td>اللغة</td>
+<td>PM-21</td>
+<td>حُسم: الوثيقة بالعربية الآن.</td>
+</tr>
+</tbody>
+</table><h2>قرارات مطلوبة من محمد</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>السؤال</th>
+<th>الافتراض المقترح</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D1</td>
+<td>إرجاع المشتريات بنودًا من الطلب: كيف تعود البنود المُرجَعة؟</td>
+<td>تصبح البنود المُرجَعة النسخة التالية بالرقم نفسه، وتحتفظ المشتريات بالنسخة السابقة مع تمييز تلك البنود بأنها أُرجعت، وتصل البنود المصححة إليها في ملف مختوم مستقل.</td>
+</tr>
+<tr>
+<td>D2</td>
+<td>انتهاء الحجز لأن أحدًا لم يحضر للاستلام.</td>
+<td>14 يومًا مع تذكير في اليوم العاشر، ثم يختار مقدّم الطلب: إعادة الحجز، أو إرسال البند إلى الشراء.</td>
+</tr>
+<tr>
+<td>D3</td>
+<td>ما الذي يقيسه حد الاعتماد (<bdi class="rid">Q-54</bdi>).</td>
+<td>متوسط سعر المخزون حيث يُعرف، ويُدخل مقدّم الطلب سعرًا تقديريًا للبنود التي لا سعر لها.</td>
+</tr>
+<tr>
+<td>D4</td>
+<td>هل يُتم شخص واحد خطوتين في الطلب نفسه (كأمين مستودع هو مقدّم الطلب)؟</td>
+<td>لا، ويُتم الخطوة الثانية موقّع آخر محدد أو المشرف العام.</td>
+</tr>
+<tr>
+<td>D5</td>
+<td>هل «تقبل» المشتريات الطلب؟</td>
+<td>نعم، بنقرة واحدة تُغلق الطلب في المرحلة الأولى، ويبقى الإرجاع ممكنًا حتى القبول.</td>
+</tr>
+<tr>
+<td>D6</td>
+<td>هل تدخل المرفقات في ملف PDF؟</td>
+<td>تُضمَّن الصور وملفات PDF داخل الملف المختوم، وتُذكر الملفات الأخرى في القائمة فقط.</td>
+</tr>
+<tr>
+<td>D7</td>
+<td>ما الذي يعرضه ملف المشتريات؟</td>
+<td>البنود التي فيها ما يُشترى فقط، و«المتوفر بالمخزن» هو الكمية المؤكدة، والكمية للشراء = الكمية ناقص المتوفر.</td>
+</tr>
+<tr>
+<td>D8</td>
+<td>غياب موظف دون تفويض.</td>
+<td>يستطيع المشرف العام إعادة إسناد الخطوة المنتظرة، مع تسجيل ذلك في سجل التدقيق.</td>
+</tr>
+<tr>
+<td>D9</td>
+<td>هل يُرجع المدير العام بنودًا مفردة؟</td>
+<td>لا، الطلب كاملًا فقط، ويبقى إرجاع البنود المفردة للمشتريات.</td>
+</tr>
+<tr>
+<td>D10</td>
+<td>تكلفة المواد المستلمة دون أمر شراء.</td>
+<td>سعر وحدة اختياري في سطر إيصال الاستلام، وإلا فالمتوسط الحالي. والكميات تقبل الكسور العشرية.</td>
+</tr>
+<tr>
+<td>D11</td>
+<td>النسخة العربية من الوثيقة.</td>
+<td>حُسم: أُضيفت العربية الآن.</td>
+</tr>
+<tr>
+<td>D12</td>
+<td>صندوق البريد لرموز الدخول ورسائل التفويض.</td>
+<td>erp@almiras.com، وتبقى pr@ للمشتريات وstore@ للمستودع.</td>
+</tr>
+<tr>
+<td>D13</td>
+<td>بقية افتراضات العمل.</td>
+<td>اعتماد <bdi class="rid">Q-55</bdi> وQ-59 إلى <bdi class="rid">Q-62</bdi> كما هي، وإرسال رموز المستندات للشركات السبع الأخرى (<bdi class="rid">Q-56</bdi>).</td>
+</tr>
+</tbody>
+</table><h2>تقرير المهندس الأول</h2><p><strong>الحكم: يُعتمد بعد تعديلات.</strong> الوثيقة قابلة للتنفيذ لفريق صغير إذا بُسّطت البنية (أربعة أجزاء تتواصل عبر الشبكة أكثر من اللازم لنحو 100 مستخدم)، وعُولجت الملاحظة الحاسمة والملاحظات الكبيرة قبل خطة التنفيذ.</p>
+<table>
+<thead>
+<tr>
+<th>الرقم</th>
+<th>الدرجة</th>
+<th>الموضع</th>
+<th>المشكلة</th>
+<th>التوصية</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ENG-01</td>
+<td>حاسمة</td>
+<td>7.1، <bdi class="rid">PR-11</bdi>، <bdi class="rid">PR-12</bdi>، <bdi class="rid">ST-09</bdi></td>
+<td>الإرجاع الجزئي يجعل للرقم الواحد نسختين نشطتين، وإعادة فحص المخزون قد تحجز مرتين أو تعيد فحص كميات صُرفت، والحجز المنتهي في طلب «صُرف من المستودع» بلا حالة تالية، وحالة «مغلق» غير مذكورة.</td>
+<td>كميات لكل بند (مطلوبة، مؤكدة، محجوزة، مصروفة، للشراء، مُرجَعة) تُشتق منها حالة الطلب، والنسخة التالية تضم البنود المُرجَعة فقط، وترحيل المصروف والمحجوز، وإضافة «مغلق» و«لم يُستلم»، وجدول انتقالات كامل.</td>
+</tr>
+<tr>
+<td>ENG-02</td>
+<td>كبيرة</td>
+<td>5، 14</td>
+<td>خدمات منفصلة عبر الشبكة تجلب تعقيد الهوية والأعطال الجزئية وترتيب النشر.</td>
+<td>نظام واحد بوحدات منفصلة، لكل وحدة قاعدة بيانات ومستخدم، والتواصل عبر الواجهة فقط.</td>
+</tr>
+<tr>
+<td>ENG-03</td>
+<td>كبيرة</td>
+<td>PR-06، <bdi class="rid">ST-08</bdi>، <bdi class="rid">PLT-08</bdi></td>
+<td>توقيع فحص المخزون يمس ثلاث قواعد بيانات دون حد تنفيذ واحد.</td>
+<td>المستودع يملك الخطوة: تتحقق المنصة من الرمز وتعيد معرّف الدليل، ويسجّل المستودع الفحص والحجوزات والحدث في عملية واحدة، وتستقبله المشتريات دون تكرار، مع قفل سطور الرصيد وقيد يمنع أن يتجاوز المحجوز الرصيد.</td>
+</tr>
+<tr>
+<td>ENG-04</td>
+<td>كبيرة</td>
+<td>9</td>
+<td>أحداث ناقصة (فحص أُلغي أو حلّت محله نسخة، حجز انتهى، صنف دُمج)، ولا ترتيب للأحداث.</td>
+<td>إضافة الأحداث، وأرقام تسلسل لكل كيان، وجدول وارد يمنع التكرار، ومخططات أحداث مشتركة بإصدارات.</td>
+</tr>
+<tr>
+<td>ENG-05</td>
+<td>كبيرة</td>
+<td>14</td>
+<td>أداة pg-boss تحذف المهام المكتملة، فلا تصلح سجلًا للأحداث يمكن إعادة تمريره.</td>
+<td>جدول أحداث يقبل الإضافة فقط في كل نظام، وpg-boss للتوصيل فقط.</td>
+</tr>
+<tr>
+<td>ENG-06</td>
+<td>كبيرة</td>
+<td>ST-01، <bdi class="rid">ST-04</bdi>، <bdi class="rid">ST-06</bdi></td>
+<td>الحالة والقيمة على الصنف، ومصدر تكلفة الاستلام غير محدد، وطريقة المتوسط مبهمة.</td>
+<td>أرصدة حسب الصنف والموقع والمالك والحالة، ومتوسط متحرك دائم لكل صنف ومالك، وسعر اختياري في سطر الاستلام.</td>
+</tr>
+<tr>
+<td>ENG-07</td>
+<td>كبيرة</td>
+<td>11، <bdi class="rid">ST-05</bdi></td>
+<td>الخلط بين الشركة المشغّلة والشركة المالكة.</td>
+<td>عمودان منفصلان، وحقل اختياري لمعرّف Odoo في الجداول المقابلة.</td>
+</tr>
+<tr>
+<td>ENG-08</td>
+<td>كبيرة</td>
+<td>PR-01، <bdi class="rid">ST-08</bdi></td>
+<td>لا تحويل للوحدات، والوحدة قد تختلف.</td>
+<td>التأكيد بوحدة الصنف فقط، وفئات للوحدات من الآن.</td>
+</tr>
+<tr>
+<td>ENG-09</td>
+<td>كبيرة</td>
+<td>PLT-15</td>
+<td>الدمج يعيد كتابة الإشارات في قاعدتين.</td>
+<td>لا إعادة كتابة: اسم بديل وحدث دمج.</td>
+</tr>
+<tr>
+<td>ENG-10</td>
+<td>كبيرة</td>
+<td>PLT-08</td>
+<td>تختلف طريقة تحويل البيانات إلى نص بين Python وTypeScript.</td>
+<td>صيغة JSON موحدة (RFC 8785)، والأرقام العشرية نصوص، وتوحيد NFC، وحفظ الإصدار، والحساب في المنصة وحدها.</td>
+</tr>
+<tr>
+<td>ENG-11</td>
+<td>كبيرة</td>
+<td>DOC-01، القالب</td>
+<td>الصفحة الثابتة الواحدة تقص البنود، ولا علامة مائية ولا سطر للاعتماد.</td>
+<td>ترقيم الصفحات، وأرقام صفحات حقيقية، واختبارات مرجعية.</td>
+</tr>
+<tr>
+<td>ENG-12</td>
+<td>كبيرة</td>
+<td>DOC-03، الختم</td>
+<td>يُختم الملف دون ختم زمني إذا تعطل خادمه.</td>
+<td>لا تنازل أبدًا، وإعادة المحاولة عبر خادمين، وحفظ بصمة كل ملف.</td>
+</tr>
+<tr>
+<td>ENG-13</td>
+<td>كبيرة</td>
+<td>PR-03</td>
+<td>قيود iOS تجعل «يُرسل عند عودة الاتصال» غير ممكن كما كُتب.</td>
+<td>تُزامَن المسودة عند فتح التطبيق متصلًا ثم يوقّع المستخدم، مع نسخة من الدليل وأصناف مؤقتة وتثبيت التطبيق على جوالات المواقع.</td>
+</tr>
+<tr>
+<td>ENG-14</td>
+<td>كبيرة</td>
+<td>NFR-05، <bdi class="rid">NFR-06</bdi></td>
+<td>النسخ الاحتياطي في المنصة غير مؤكد، والقواعد الثلاث تفقد اتساقها عند الاستعادة.</td>
+<td>نسخ ليلي إلى تخزين خارجي، وقفل الملفات المختومة، ومطابقة بعد الاستعادة، وتمرين كل ربع سنة.</td>
+</tr>
+<tr>
+<td>ENG-15</td>
+<td>صغيرة</td>
+<td>ST-13</td>
+<td>الترقيم عند الإنشاء يترك فجوات.</td>
+<td>الترقيم عند الترحيل.</td>
+</tr>
+<tr>
+<td>ENG-16</td>
+<td>صغيرة</td>
+<td>SEC-07</td>
+<td>مالك قاعدة البيانات يستطيع إعادة بناء سلسلة البصمات.</td>
+<td>مستخدم يضيف فقط، ومانع للتعديل، وختم زمني يومي لرأس السلسلة.</td>
+</tr>
+<tr>
+<td>ENG-17</td>
+<td>صغيرة</td>
+<td>PLT-14</td>
+<td>ذاكرة فاحص البرمجيات الخبيثة.</td>
+<td>خدمة صغيرة مستقلة، والملفات معلّقة حتى سلامتها.</td>
+</tr>
+<tr>
+<td>ENG-18</td>
+<td>صغيرة</td>
+<td>PLT-11</td>
+<td>رفع ملفات PDF علنًا يفتح باب الإساءة.</td>
+<td>حساب البصمة في المتصفح وإرسالها وحدها.</td>
+</tr>
+<tr>
+<td>ENG-19</td>
+<td>صغيرة</td>
+<td>PR-02</td>
+<td>البحث العربي دون توحيد للحروف.</td>
+<td>عمود موحّد (الألف والتاء المربوطة والياء والتشكيل والأرقام) مع بحث تقريبي وأسماء بديلة.</td>
+</tr>
+<tr>
+<td>ENG-20</td>
+<td>صغيرة</td>
+<td>SEC-05، <bdi class="rid">NFR-09</bdi></td>
+<td>التعامل مع مفتاح الختم يختلف على AWS.</td>
+<td>واجهة للتوقيع، والاحتفاظ بالشهادات القديمة.</td>
+</tr>
+<tr>
+<td>ENG-21</td>
+<td>صغيرة</td>
+<td>المخططات</td>
+<td>ملاحظة M1 قديمة، وتوقيع دون رمز في مخطط الحركة.</td>
+<td>المواءمة مع الوثيقة.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>المخاطر:</strong> منتجان في مرحلة واحدة (الإطلاق على دفعات)، وحدود Microsoft Graph وتأخر البريد، وذاكرة Chromium وبطء تشغيله الأول، وتحذير Adobe Reader من الختم الصادر ذاتيًا، وعدم وجود منطقة سعودية لدى Railway (تُراجع مع القانونية).</p><h2>تقرير مدير المنتج</h2><p><strong>الحكم: جاهزة بعد تعديلات.</strong> إمكانية التتبع جيدة، والقرارات المعدّلة مطبقة كما ينبغي. وأربعة أمور تعطّل بدء تصميم الواجهات ونموذج البيانات: ثغرات في الحالات، ودورة الحجز عبر النسخ، وإمكانية تجاوز افتراض الحد، وغياب الأولويات.</p>
+<table>
+<thead>
+<tr>
+<th>الرقم</th>
+<th>الدرجة</th>
+<th>الموضع</th>
+<th>المشكلة</th>
+<th>التوصية</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PM-01</td>
+<td>حاسمة</td>
+<td>7.1، <bdi class="rid">PR-06</bdi>/07/10</td>
+<td>الخلط بين حالة الطلب وحالة البند، ولا حالة لطلب «لدى المشتريات وما زال ينتظر الاستلام»، و«مُرسَل» و«مغلق» غير معرّفتين، و«لدى المشتريات» لا تنتهي.</td>
+<td>فصل الحالتين، وتعريف «مغلق»، وجدول انتقالات يحدد المسؤول.</td>
+</tr>
+<tr>
+<td>PM-02</td>
+<td>حاسمة</td>
+<td>PR-11، <bdi class="rid">PR-12</bdi>، <bdi class="rid">A-29</bdi></td>
+<td>الإرجاع الجزئي يجعل للرقم الواحد نسختين نشطتين، ولا يتضح أي ملف تحتفظ به المشتريات.</td>
+<td>حسم النموذج (D1).</td>
+</tr>
+<tr>
+<td>PM-03</td>
+<td>كبيرة</td>
+<td>ST-09، <bdi class="rid">PR-12</bdi>، <bdi class="rid">PR-13</bdi></td>
+<td>إعادة حجز كميات صُرفت، والحجز المنتهي طريق مسدود، ولا بريد عند انتهائه.</td>
+<td>ترحيل المصروف، وإبلاغ مقدّم الطلب وسؤاله عند الانتهاء (D2).</td>
+</tr>
+<tr>
+<td>PM-04</td>
+<td>كبيرة</td>
+<td>PR-08</td>
+<td>الأصناف الجديدة بلا سعر فتُقدَّر بصفر وتتجاوز الاعتماد.</td>
+<td>سعر تقديري للبنود غير المسعّرة (D3).</td>
+</tr>
+<tr>
+<td>PM-05</td>
+<td>كبيرة</td>
+<td>PR-10، <bdi class="rid">DOC-01</bdi></td>
+<td>محتوى ملف المشتريات ومعنى «المتوفر» غير محددين.</td>
+<td>بنود الشراء فقط، والمتوفر هو المؤكد (D7).</td>
+</tr>
+<tr>
+<td>PM-06</td>
+<td>كبيرة</td>
+<td>4، <bdi class="rid">PLT-06</bdi>، <bdi class="rid">PLT-09</bdi>، <bdi class="rid">PR-09</bdi></td>
+<td>قد يوقّع شخص واحد خطوتين أو يعتمد طلبه بنفسه.</td>
+<td>قاعدة فصل وموقّع بديل (D4).</td>
+</tr>
+<tr>
+<td>PM-07</td>
+<td>كبيرة</td>
+<td>الوثيقة كلها</td>
+<td>لا أولويات ولا ترتيب للبناء.</td>
+<td>تصنيف ضروري ومهم وإضافي، والترتيب: المنصة والتوقيع، ثم الاستيراد والدليل، ثم الطلب وفحص المخزون، ثم الإيصالات، ثم الجرد وبطاقة الصنف، ثم التقارير.</td>
+</tr>
+<tr>
+<td>PM-08</td>
+<td>كبيرة</td>
+<td>DOC-01، <bdi class="rid">PLT-14</bdi></td>
+<td>القرار <bdi class="rid">D-68</bdi> يقتضي إدخال الملفات القابلة للتضمين داخل PDF.</td>
+<td>تضمين الصور وملفات PDF (D6).</td>
+</tr>
+<tr>
+<td>PM-09</td>
+<td>كبيرة</td>
+<td>PR-03</td>
+<td>معيار العمل دون اتصال يناقض خطوة التوقيع، ولا يغطي الدليل والمرفقات دون اتصال.</td>
+<td>إعادة كتابة سلوك العمل دون اتصال.</td>
+</tr>
+<tr>
+<td>PM-10</td>
+<td>كبيرة</td>
+<td>PLT-04، <bdi class="rid">PLT-09</bdi></td>
+<td>الغياب دون تفويض يعطّل كل شيء.</td>
+<td>يعيد المشرف العام إسناد الخطوة المنتظرة (D8).</td>
+</tr>
+<tr>
+<td>PM-11</td>
+<td>كبيرة</td>
+<td>7.1، الخطوة 14</td>
+<td>لا يوجد إجراء للقبول، فيبقى الإرجاع ممكنًا بلا نهاية.</td>
+<td>قبول بنقرة واحدة (D5).</td>
+</tr>
+<tr>
+<td>PM-12</td>
+<td>صغيرة</td>
+<td>ST-01</td>
+<td>الحالة والقيمة على الصنف، وقد يُعرض مخزون تالف.</td>
+<td>نقلهما إلى الأرصدة، واستبعاد التالف والخردة.</td>
+</tr>
+<tr>
+<td>PM-13</td>
+<td>صغيرة</td>
+<td>ST-05</td>
+<td>قاعدة الملكية مكتوبة من جهة المستودع.</td>
+<td>مطابقة المخزون المملوك للشركة الطالبة فقط.</td>
+</tr>
+<tr>
+<td>PM-14</td>
+<td>صغيرة</td>
+<td>ST-17</td>
+<td>تُبنى التقارير الآن مع أن <bdi class="rid">D-40</bdi> يؤجلها.</td>
+<td>تصنيفها «إضافي».</td>
+</tr>
+<tr>
+<td>PM-15</td>
+<td>صغيرة</td>
+<td>PLT-03، <bdi class="rid">PLT-15</bdi></td>
+<td>صناديق البريد لكل شركة تخالف <bdi class="rid">D-89</bdi>.</td>
+<td>نقلها إلى إعدادات المنصة.</td>
+</tr>
+<tr>
+<td>PM-16</td>
+<td>صغيرة</td>
+<td>قابلية الاختبار</td>
+<td>معايير غامضة، والأقسام 9 و10 و12 و13 بلا معايير قبول.</td>
+<td>أرقام ومعايير نجاح أو إخفاق.</td>
+</tr>
+<tr>
+<td>PM-17</td>
+<td>صغيرة</td>
+<td>PLT-08، <bdi class="rid">PLT-09</bdi></td>
+<td>تزامن السحب مع التوقيع، وتوقيع موقّعَين في اللحظة نفسها.</td>
+<td>إعادة التحقق من الحالة عند قبول الرمز.</td>
+</tr>
+<tr>
+<td>PM-18</td>
+<td>صغيرة</td>
+<td>PR-11</td>
+<td>يستطيع المدير العام إرجاع بنود مفردة.</td>
+<td>الطلب كاملًا فقط (D9).</td>
+</tr>
+<tr>
+<td>PM-19</td>
+<td>صغيرة</td>
+<td>7.1</td>
+<td>حذف المسودة يخالف قاعدة «لا يُحذف شيء».</td>
+<td>يجوز حذف المسودات التي لم تُرسل ولم تُرقَّم فقط.</td>
+</tr>
+<tr>
+<td>PM-20</td>
+<td>صغيرة</td>
+<td>المخططات، أصحاب العلاقة، القالب</td>
+<td>ملاحظات قديمة، واختلاف في توقيت الترقيم، وغياب إرجاع المدير العام، وبريد واحد على الخريطة، وعدد صفحات ثابت، وعبارة «Requested by»، واختلاف تسمية الحالة، وتذييل الختم على المسودات، وغياب «نيابة عن» وسطر الاعتماد، وملاحظة في النموذج توحي بتعديل بعد التوقيع.</td>
+<td>تُصحَّح في الجولة نفسها.</td>
+</tr>
+<tr>
+<td>PM-21</td>
+<td>صغيرة</td>
+<td>17</td>
+<td>اعتماد الوثيقة بالإنجليزية وحدها يخالف CLAUDE.md.</td>
+<td>حُسم: أُضيفت العربية.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>الفجوات:</strong> سياسة التوقيع الإلكتروني (<bdi class="rid">D-02</bdi>) شرطًا للإطلاق، ومظهر التطبيق (<bdi class="rid">D-16</bdi>، <bdi class="rid">D-57</bdi>) والمظهر المطلوب من GodUI لم يصل بعد، وحقل معرّف Odoo وسجل الأحداث القابل لإعادة التمرير (<bdi class="rid">D-26</bdi>)، وقائمة الأطراف (<bdi class="rid">D-38</bdi>)، وقاعدة «لا هوية للمراس» على ملفات الشركات وهوية البريد (<bdi class="rid">D-41</bdi>)، ومصدر المسمى الوظيفي للموقّع (<bdi class="rid">D-45</bdi>)، والفاصل العمودي (<bdi class="rid">D-46</bdi>)، و«سجل النظام هو النسخة الرسمية» وطريقة إنشاء مفتاح الختم لكل شركة (<bdi class="rid">D-51</bdi>)، ودور المطّلع ولوحاته (<bdi class="rid">D-61</bdi>)، و«لا علامة عاجل» في قائمة خارج النطاق (<bdi class="rid">D-66</bdi>)، وإيقاف المشتريات لكل شركة (<bdi class="rid">D-80</bdi>)، والقيم الافتراضية للشركات الجديدة (<bdi class="rid">D-84</bdi>)، وعمود المالك في الاستيراد (<bdi class="rid">D-55</bdi>).</p></div>
+<footer><span class="en" lang="en">Project documents are written in HTML, in English and Arabic (D-20, D-27). Almiras design system.</span><span class="ar" lang="ar" dir="rtl">تُكتب وثائق المشروع بصيغة HTML بالعربية والإنجليزية (<bdi class="rid">D-20</bdi>، <bdi class="rid">D-27</bdi>)، وفق نظام التصميم الخاص بالمراس.</span></footer>
 </div></main>
 </div>
 <script>

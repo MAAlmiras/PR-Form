@@ -27,15 +27,25 @@ def esc(s: str) -> str:
     return _html.escape(s, quote=True)
 
 
+_RID = __import__("re").compile(r"(?<![-\w>])([A-Z]{1,4}-\d+[a-z]?)(?![-\w])")
+
+
+def rid(html: str) -> str:
+    """Keep codes like D-08 or PM-03 whole and isolated inside Arabic text (no break at the hyphen,
+    correct bracket order). Only for HTML text, never for SVG."""
+    return _RID.sub(r'<bdi class="rid">\1</bdi>', html)
+
+
 def L(en: str, ar: str, raw: bool = False) -> str:
     """Inline bilingual text. raw=True when the strings already contain markup."""
     e, a = (en, ar) if raw else (esc(en), esc(ar))
-    return f'<span class="en" lang="en">{e}</span><span class="ar" lang="ar" dir="rtl">{a}</span>'
+    return f'<span class="en" lang="en">{e}</span><span class="ar" lang="ar" dir="rtl">{rid(a)}</span>'
 
 
 def B(tag: str, en: str, ar: str, cls: str = "", raw: bool = False) -> str:
     """Block bilingual element: one element per language."""
     e, a = (en, ar) if raw else (esc(en), esc(ar))
+    a = rid(a)
     c = f" {cls}" if cls else ""
     return (f'<{tag} class="en{c}" lang="en">{e}</{tag}>'
             f'<{tag} class="ar{c}" lang="ar" dir="rtl">{a}</{tag}>')
@@ -68,6 +78,7 @@ h2{font-size:24px;line-height:1.2;margin:52px 0 10px}
 h2 .ar{line-height:1.45}
 h3{font-size:18px;line-height:1.25;margin:28px 0 8px}
 code{font-size:.9em;direction:ltr;unicode-bidi:isolate}
+bdi.rid{white-space:nowrap;direction:ltr;unicode-bidi:isolate}
 a{color:inherit}
 .band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1240px;margin:0 auto}
