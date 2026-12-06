@@ -238,22 +238,30 @@ DECIDED = [
      "خصائص المستودع في المرحلة الأولى: دفتر الحركات، وفصل دليل الأصناف عن الأرصدة، والحجز، وبطاقة الصنف، والجرد والتسويات، والصور والمرفقات على الإيصالات، والمرتجعات والتحويلات. وتكون المواد إما في المستودع الرئيسي أو في مستودع مؤقت بموقع المشروع. أما الحد الأدنى وملصقات QR وتحويل الوحدات فلاحقًا.", "Chat, 6 Dec", "المحادثة، 6 ديسمبر"),
     ("D-87", "The person who raises a request is called the applicant (مقدّم الطلب).",
      "يُسمّى من يرفع الطلب «مقدّم الطلب»، وبالإنجليزية applicant.", "Chat, 6 Dec", "المحادثة، 6 ديسمبر"),
+    ("D-88", "Assumptions A-01 to A-29 are confirmed, except A-02, A-03 and A-06, which are revised in D-89 to D-91.",
+     "تأكدت الافتراضات من A-01 إلى A-29، ما عدا A-02 وA-03 وA-06 التي عُدّلت في D-89 إلى D-91.", "Chat, 6 Dec", "المحادثة، 6 ديسمبر"),
+    ("D-89", "Each function sends from its own group-wide shared mailbox: procurement from pr@almiras.com, the store system from its own address (Q-57), and every later module from one of its own.",
+     "ترسل كل وظيفة من صندوق بريد مشترك خاص بها على مستوى المجموعة: المشتريات من pr@almiras.com، ونظام المستودع من عنوانه الخاص (Q-57)، وكل وحدة قادمة من عنوان خاص بها.", "Chat, 6 Dec", "المحادثة، 6 ديسمبر"),
+    ("D-90", "A person can be assigned to several companies but holds one role across them: a procurement manager is procurement manager in companies A, B and C, or in company A only. Roles per company may come later.",
+     "يمكن إسناد الشخص إلى عدة شركات بدور واحد فيها جميعًا: فمدير المشتريات مدير للمشتريات في الشركات (أ) و(ب) و(ج)، أو في الشركة (أ) وحدها. وقد تأتي الأدوار المختلفة لكل شركة لاحقًا.", "Chat, 6 Dec", "المحادثة، 6 ديسمبر"),
+    ("D-91", "Signers can be named per project, and each step can hold more than one signer. For now each step has one signer, but the design keeps room for several.",
+     "يمكن تحديد الموقّعين لكل مشروع، وأن تضم كل خطوة أكثر من موقّع. وحاليًا لكل خطوة موقّع واحد، مع ترك مجال في التصميم لأكثر من موقّع.", "Chat, 6 Dec", "المحادثة، 6 ديسمبر"),
 ]
 
 # (id, en, ar, if_wrong_en, if_wrong_ar)
 ASSUMPTIONS = [
     ("A-01", "All companies are in one Microsoft 365 tenant (one group tenant).", "كل الشركات ضمن مستأجر واحد في Microsoft 365 على مستوى المجموعة.",
      "We need multi-tenant sign-in and per-company mailboxes.", "سنحتاج إلى دخول متعدد المستأجرين وصندوق بريد لكل شركة."),
-    ("A-02", "One shared mailbox sends all emails for the group (for example pr@almiras.sa).", "صندوق بريد مشترك واحد يرسل كل رسائل المجموعة (مثل pr@almiras.sa).",
-     "Per-company sender addresses.", "عنوان إرسال مستقل لكل شركة."),
-    ("A-03", "A person can belong to more than one company, with a different role in each.", "يمكن أن ينتمي الشخص إلى أكثر من شركة، بدور مختلف في كل منها.",
-     "Simpler user model.", "نموذج مستخدمين أبسط."),
+    ("A-02", "Each function has its own shared mailbox for the whole group: procurement sends from pr@almiras.com, the store system from its own address, and later modules get theirs (D-89).", "لكل وظيفة صندوق بريد مشترك خاص بها على مستوى المجموعة: ترسل المشتريات من pr@almiras.com، ونظام المستودع من عنوانه الخاص، وتحصل الوحدات القادمة على عناوينها (D-89).",
+     "One mailbox for everything.", "صندوق واحد لكل شيء."),
+    ("A-03", "A person can belong to more than one company, and holds the same role in each company they are assigned to (D-90).", "يمكن أن ينتمي الشخص إلى أكثر من شركة، ويحمل الدور نفسه في كل شركة يُسند إليها (D-90).",
+     "A different role in each company.", "دور مختلف في كل شركة."),
     ("A-04", "Each company has its own store manager(s) and procurement team; they are not shared across the group.", "لكل شركة أمين مستودع وفريق مشتريات خاص بها، دون مشاركة بين شركات المجموعة.",
      "Shared group procurement changes routing.", "وجود مشتريات مركزية للمجموعة يغيّر مسار الطلبات."),
     ("A-05", "The email code is also required at login on a new device, then the device is trusted for 30 days. Every signature always needs a fresh code.", "يُطلب الرمز أيضًا عند الدخول من جهاز جديد، ثم يُعتمد الجهاز 30 يومًا. أما كل توقيع فيحتاج رمزًا جديدًا دائمًا.",
      "Codes only at signing.", "الرموز عند التوقيع فقط."),
-    ("A-06", "One signer per step. Any user holding the role in that company can act on the step (first come, first served).", "موقّع واحد في كل خطوة، ويحق لأي مستخدم يحمل الدور في الشركة أن يتولاها، ومن يسبق يتولاها.",
-     "Named signers per project, or several signers per step.", "موقّعون محددون لكل مشروع، أو أكثر من موقّع في الخطوة."),
+    ("A-06", "Signers can be named per project, and a step can have more than one signer. For now there is one per step; the design allows more (D-91).", "يمكن تحديد الموقّعين لكل مشروع، وأن يكون للخطوة أكثر من موقّع. حاليًا موقّع واحد لكل خطوة، ويسمح التصميم بأكثر (D-91).",
+     "Any holder of the role signs.", "يوقّع أي شاغل للدور."),
     ("A-07", "\"Qty\" on the form means the total needed; procurement buys Qty minus Available in store.", "الكمية في النموذج هي إجمالي الاحتياج، وتشتري المشتريات الفرق بين الكمية والمتوفر بالمخزن.",
      "Qty already means \"to buy\".", "الكمية تعني الكمية المطلوب شراؤها مباشرة."),
     ("A-08", "Interface in English and Arabic (right-to-left layout); the PDF stays bilingual as in the sample.", "واجهة بالعربية والإنجليزية مع اتجاه من اليمين لليسار، ويبقى ملف PDF ثنائي اللغة كما في النموذج.",
@@ -364,6 +372,8 @@ QUESTIONS = [
         ("Q-54", "General manager threshold (D-65): measured on what value? Requests carry no prices. Options: quantity times the inventory average price where known, or an estimated price the applicant enters per line.", "حد اعتماد المدير العام (D-65): على أي قيمة يُقاس؟ لا تحمل الطلبات أسعارًا. الخيارات: الكمية مضروبة في متوسط السعر من المخزون حيث يُعرف، أو سعر تقديري يدخله مقدّم الطلب لكل بند.", "now"),
         ("Q-55", "On-the-spot photo (D-77): of the person collecting, of the materials, or both?", "صورة التوقيع في الموقع (D-77): للمستلم أم للمواد أم لهما معًا؟", "prd"),
         ("Q-56", "Document code per company, used in numbers like LZ-PR-2026-0147: LZ for Lizam. Codes for the other seven companies? And English short names: Almiras, Elana, Leafan, Saj, Lidan, Sheen match the Almiras naming standard; what is the English short name for the engineering office?", "رمز المستندات لكل شركة، المستخدم في أرقام مثل LZ-PR-2026-0147: الرمز LZ للزام. فما رموز الشركات السبع الأخرى؟ والأسماء المختصرة بالإنجليزية: Almiras وElana وLeafan وSaj وLidan وSheen تطابق معيار التسمية في المراس، فما الاسم المختصر بالإنجليزية للمكتب الهندسي؟", "prd"),
+        ("Q-57", "Store system mailbox: I suggest store@almiras.com, and the same pattern for later modules (for example finance@, projects@). Agreed, or another address?", "بريد نظام المستودع: أقترح store@almiras.com، وعلى النمط نفسه للوحدات القادمة (مثل finance@ وprojects@). هل توافق أم تفضّل عنوانًا آخر؟", "prd"),
+        ("Q-58", "When a step has several signers (D-91): does any one of them sign for the step, or must all of them sign?", "عندما يكون للخطوة أكثر من موقّع (D-91): هل يكفي توقيع أحدهم، أم يجب أن يوقّعوا جميعًا؟", "prd"),
     ]),
     (("Request document", "مستند الطلب"), [
         ("Q-47", "Answered by D-49: bilingual letterhead, with the address.", "أُجيب في D-49: الترويسة ثنائية اللغة مع العنوان.", "done"),
@@ -418,3 +428,10 @@ COMPANIES = [
     (7, "Tadweer Alladain Industrial Company", "شركة تدوير اللدائن", "لدان", SUB),
     (8, "The Unknown Thing Company", "شركة الشيء المجهول", "شين", SUB),
 ]
+
+# assumption status shown on the board; everything not listed is confirmed by D-88
+ASSUMPTION_STATUS = {
+    "A-02": ("revised", "Revised: D-89", "عُدّل: D-89"),
+    "A-03": ("revised", "Revised: D-90", "عُدّل: D-90"),
+    "A-06": ("revised", "Revised: D-91", "عُدّل: D-91"),
+}

@@ -64,9 +64,12 @@ def build_concept() -> str:
     b.append(table([("ID", "الرقم"), ("Decision", "القرار"), ("Source", "المصدر")],
                    [[i, L(e, a), L(se, sa)] for i, e, a, se, sa in C.DECIDED], col_cls=["id", "", "refs"]))
 
-    b.append(f'<h2 id="assumptions">{L("Assumptions to confirm", "افتراضات تحتاج إلى تأكيد")}</h2>')
-    b.append(table([("ID", "الرقم"), ("Assumption", "الافتراض"), ("If wrong", "إن لم يصح")],
-                   [[i, L(e, a), L(we, wa)] for i, e, a, we, wa in C.ASSUMPTIONS], col_cls=["id", "", ""]))
+    b.append(f'<h2 id="assumptions">{L("Assumptions", "الافتراضات")}</h2>')
+    def a_status(i):
+        cls, en, ar = C.ASSUMPTION_STATUS.get(i, ("done", "Confirmed: D-88", "تأكد: D-88"))
+        return f'<span class="tag {cls}">{L(en, ar)}</span>'
+    b.append(table([("ID", "الرقم"), ("Assumption", "الافتراض"), ("If wrong", "إن لم يصح"), ("Status", "الحالة")],
+                   [[i, L(e, a), L(we, wa), a_status(i)] for i, e, a, we, wa in C.ASSUMPTIONS], col_cls=["id", "", "", ""]))
 
     b.append(f'<h2 id="questions">{L("Open questions", "أسئلة مفتوحة")}</h2>')
     b.append(B("p", 'Now: shapes the process maps. Before PRD: must be answered before the PRD is written. Later: can wait for UI or build. Answered: kept for the record.',
