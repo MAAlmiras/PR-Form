@@ -247,11 +247,24 @@ def build_stakeholders() -> str:
                 "\n".join(b), extra_head=extra)
 
 
+def build_prd() -> str:
+    body = (Path(__file__).resolve().parent / "prd_en.html").read_text()
+    notice = '<div class="ar panel" lang="ar" dir="rtl"><b>النسخة العربية:</b> تُضاف الترجمة العربية لهذه الوثيقة بعد اعتماد النسخة 1.0، حتى لا نترجم نصًا ما زال يتغير أثناء المراجعة. النص أدناه بالإنجليزية.</div>'
+    extra = "<style>.prd-body{direction:ltr;text-align:left}.prd-body h2{margin-top:44px}.prd-body ul,.prd-body ol{max-width:90ch}.prd-body p{max-width:90ch}</style>"
+    return page("prd.html", ("PRD: phase 1", "وثيقة المتطلبات: المرحلة الأولى"),
+                ("Product requirements for phase 1: the internal purchase request and the store management system. Draft for review by the product manager and the senior full-stack engineer.",
+                 "متطلبات المنتج للمرحلة الأولى: طلب الشراء الداخلي ونظام إدارة المستودع. مسودة للمراجعة من مدير المنتج والمهندس الأول."),
+                [("Status", "الحالة", L("Draft v0.1, for review", "مسودة 0.1 للمراجعة")), ("Updated", "آخر تحديث", L("6 Dec 2026", "6 ديسمبر 2026")),
+                 ("Owner", "المالك", L("Mohamed, with the product manager agent", "محمد مع وكيل مدير المنتج"))],
+                notice + f'<div class="prd-body" lang="en">{body}</div>', extra_head=extra)
+
+
 def main() -> None:
     (DOCS / "concept.html").write_text(build_concept())
+    (DOCS / "prd.html").write_text(build_prd())
     (DOCS / "stakeholders.html").write_text(build_stakeholders())
     (DOCS / "process-procurement.html").write_text(build_process())
-    print("Built docs/concept.html, docs/process-procurement.html, docs/stakeholders.html and docs/bpmn/*.bpmn")
+    print("Built docs/concept.html, docs/prd.html, docs/process-procurement.html, docs/stakeholders.html and docs/bpmn/*.bpmn")
 
 
 if __name__ == "__main__":

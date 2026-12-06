@@ -1,0 +1,265 @@
+<!-- PRD body (English). Wrapped by tools/docs/build_docs.py. Requirement IDs are stable: PLT (platform), PR (procurement), ST (store), INT (integration), DOC (documents), NFR (non-functional), SEC (security). -->
+
+<h2 id="summary">1. Summary</h2>
+<p>Phase 1 replaces the paper internal purchase request with a signed, traceable digital flow, and gives the store a system of its own so that nothing is bought while it sits on a shelf. An applicant raises a request on a phone, signs it with an email code, the store system matches every line to the inventory, the store manager confirms what is available and signs, available quantities are reserved and later issued against a signed material issue note, and the rest is emailed as a sealed PDF to the procurement manager. Phase 1 ends there (D-66).</p>
+<p>Phase 1 delivers three things on one platform at <code>erp.almiras.com</code>:</p>
+<ul>
+  <li><b>Platform foundation</b>: Microsoft 365 sign-in, companies and settings, users and roles, delegation, signing with email codes, PDF generation and sealing, verification page, notifications, audit trail, English and Arabic.</li>
+  <li><b>Procurement system</b>: the internal purchase request from draft to "with procurement", including returns, cancellations and general manager approval above a threshold.</li>
+  <li><b>Store system</b>: item catalogue, inventory ledger, Excel import, matching and reservations, goods received notes and material issue notes with on-the-spot signatures, stock counts, item card and basic reports. It also works on its own (D-80).</li>
+</ul>
+
+<h2 id="goals">2. Goals and success measures</h2>
+<div class="scroll"><table>
+<thead><tr><th>ID</th><th>Goal</th><th>Measure at go-live plus 3 months</th></tr></thead>
+<tbody>
+<tr><td class="id">G-1</td><td>Every purchase request is documented, signed and traceable.</td><td>100% of requests raised in the system; no paper forms in use.</td></tr>
+<tr><td class="id">G-2</td><td>Nothing is bought that the store already holds.</td><td>100% of request lines pass the store check; purchased quantity never exceeds requested minus confirmed available.</td></tr>
+<tr><td class="id">G-3</td><td>Requests reach procurement quickly.</td><td>Median time from applicant signature to "with procurement" under 1 working day when no general manager approval is needed.</td></tr>
+<tr><td class="id">G-4</td><td>The inventory is trustworthy.</td><td>Every stock change comes from a signed note or an approved adjustment; first stock count variance measured and below 5% of lines.</td></tr>
+<tr><td class="id">G-5</td><td>Field users find it easy.</td><td>An applicant completes a 5-line request on a phone in under 3 minutes; the store manager completes a stock check of 5 lines in under 2 minutes.</td></tr>
+</tbody></table></div>
+
+<h2 id="scope">3. Scope</h2>
+<h3>In scope for phase 1</h3>
+<ul>
+  <li>Everything in sections 6 to 9 of this document.</li>
+  <li>One company in live use first (Lizam Construction Company), with all eight group companies recorded (D-83).</li>
+  <li>One main store, with project site stores as delivery parties only (D-54, A-27).</li>
+</ul>
+<h3>Out of scope (later phases)</h3>
+<ul>
+  <li>Suppliers, requests for quotation, purchase orders, receipts against POs, supplier invoices, year-end output for accounting (phase 2, D-28).</li>
+  <li>Accounting, Odoo integration, project management, budgets, bills of quantities (phase 3, D-24, D-59).</li>
+  <li>Selling materials to buyers (D-79); minimum stock levels, QR labels, unit conversions (D-86).</li>
+  <li>WhatsApp or Teams notifications (D-73); reminders and escalation (Q-17); roles that differ per company (D-90).</li>
+  <li>Licensed Saudi seal certificates and personal certified signatures (D-51).</li>
+</ul>
+
+<h2 id="users">4. Users and roles</h2>
+<p>A user is created by the super admin from the Microsoft 365 directory, assigned one or more roles and one or more companies. A role applies in every company the user is assigned to (D-90). A user can hold several roles; for example the store manager can also be an applicant when the store needs something.</p>
+<div class="scroll"><table>
+<thead><tr><th>Role</th><th>Lands in</th><th>Can do</th><th>Refs</th></tr></thead>
+<tbody>
+<tr><td><b>Applicant</b></td><td>Procurement: my requests</td><td>Create, sign, correct, resubmit, withdraw and cancel own requests; add items and units to the lists; attach files; see request status and what to collect from the store.</td><td class="refs">D-13, D-64, D-67, D-87</td></tr>
+<tr><td><b>Store manager</b></td><td>Store: waiting for me</td><td>Stock check and signing; all store work: notes, counts, adjustments proposals, item card, reports.</td><td class="refs">D-52, D-62, D-82</td></tr>
+<tr><td><b>General manager</b></td><td>Procurement: approvals</td><td>Approve or return requests above the threshold.</td><td class="refs">D-65</td></tr>
+<tr><td><b>Procurement manager</b></td><td>Procurement: received requests</td><td>Receive signed requests, return the request or single lines. Does not sign (D-53).</td><td class="refs">D-53, D-63</td></tr>
+<tr><td><b>Viewer</b></td><td>Read-only dashboards</td><td>Read requests, stock and reports for assigned companies.</td><td class="refs">D-61</td></tr>
+<tr><td><b>Super admin</b></td><td>Administration</td><td>Everything: companies and settings, users and roles, lists, threshold, import, signature certificates and audit log.</td><td class="refs">D-12, D-43, D-58</td></tr>
+<tr><td><b>Delegate</b> (temporary)</td><td>As the delegator</td><td>Acts with the delegator's role until expiry; signs with own signature, shown "on behalf of".</td><td class="refs">D-60, A-26</td></tr>
+<tr><td><b>Counterpart</b> (no account)</td><td>Not applicable</td><td>Signs goods received and material issue notes on the store manager's phone.</td><td class="refs">D-39, D-77</td></tr>
+</tbody></table></div>
+
+<h2 id="overview">5. System overview</h2>
+<p>One app, one sign-in, three back-end parts and a document service (D-48, D-81). Each system owns its data and talks to the other through a documented interface and a log of events (A-22).</p>
+<div class="scroll"><table>
+<thead><tr><th>Part</th><th>Owns</th><th>Database</th></tr></thead>
+<tbody>
+<tr><td><b>Platform</b></td><td>Companies and settings, users, roles, delegations, signature profiles, signing evidence, notifications, audit log, verification tokens.</td><td>platform</td></tr>
+<tr><td><b>Procurement system</b></td><td>Purchase requests, revisions, lines, attachments metadata, approvals, returns, statuses.</td><td>procurement</td></tr>
+<tr><td><b>Store system</b></td><td>Item catalogue, units, locations, stock ledger, owners, reservations, goods received notes, material issue notes, counts, adjustments, import logs.</td><td>store</td></tr>
+<tr><td><b>Document service</b></td><td>PDF rendering from templates, sealing and timestamping. Stateless.</td><td>none (files in object storage)</td></tr>
+</tbody></table></div>
+
+<h2 id="platform">6. Platform requirements</h2>
+<div class="scroll"><table>
+<thead><tr><th>ID</th><th>Requirement</th><th>Acceptance criteria</th><th>Refs</th></tr></thead>
+<tbody>
+<tr><td class="id">PLT-01</td><td>Sign in with Microsoft 365 (Entra ID). Only users registered by the super admin get in.</td><td>An unregistered tenant user sees "no access, contact your administrator". Accounts outside the group tenant are rejected.</td><td class="refs">D-05, A-01</td></tr>
+<tr><td class="id">PLT-02</td><td>On a new device, sign-in also needs a 6-digit email code; the device is then trusted for 30 days.</td><td>Second sign-in on the same browser within 30 days asks no code; a new browser asks again.</td><td class="refs">A-05, D-70</td></tr>
+<tr><td class="id">PLT-03</td><td>Companies: the group entity and its subsidiaries, with settings: legal names (EN, AR), commercial registration, national address (EN, AR), logo, colours (primary, accent, tint, text accent), document font, header layout, document code, function mailboxes.</td><td>The eight companies are seeded; changing a logo or colour changes the next generated PDF only, never existing ones.</td><td class="refs">D-50, D-83, D-84</td></tr>
+<tr><td class="id">PLT-04</td><td>Users and roles: the super admin picks a person from the Microsoft 365 directory, assigns roles and companies, and can deactivate (never delete) users.</td><td>A deactivated user cannot sign in; their past signatures stay valid and visible.</td><td class="refs">D-58, D-90</td></tr>
+<tr><td class="id">PLT-05</td><td>Role-based landing and one consistent interface (GodUI on shadcn/ui) across modules; a user with several roles switches module from the header.</td><td>Store manager lands on "Store: waiting for me"; procurement manager on "Received requests".</td><td class="refs">D-57, D-81</td></tr>
+<tr><td class="id">PLT-06</td><td>Delegation: from settings, a user searches the Microsoft 365 directory, picks a colleague, sets start and expiry, and the colleague receives the user's roles for that period. The delegate is emailed; every action is recorded as "delegate on behalf of user". The user can end it early.</td><td>After expiry the delegate loses access within 1 minute; documents show "Name, on behalf of Name".</td><td class="refs">D-60, A-26</td></tr>
+<tr><td class="id">PLT-07</td><td>Signature profile: draw on screen, or upload a photo of a paper signature; the system removes the background, crops and previews. Signing is blocked without a saved signature.</td><td>A phone photo of a signature on white paper becomes a clean transparent image in under 3 seconds; the user can retake.</td><td class="refs">D-06, D-71</td></tr>
+<tr><td class="id">PLT-08</td><td>Signing service: the signer confirms a statement, receives a 6-digit code by email (valid 10 minutes, single use, bound to user, document revision and action), enters it; 5 wrong tries lock signing for 15 minutes. Evidence stored: content fingerprint, time, IP, device, signature image, delegation if any.</td><td>A code cannot be reused or used for another document; lockout and unlock behave as stated.</td><td class="refs">D-01, D-03, D-70</td></tr>
+<tr><td class="id">PLT-09</td><td>Signers per step: by role by default, or named per project; a step may name several signers and any one completes it, the others are informed.</td><td>With two named store signers, the first signature completes the step and the second sees it as done.</td><td class="refs">D-91, D-93</td></tr>
+<tr><td class="id">PLT-10</td><td>Notifications by email from the function mailboxes: procurement from pr@almiras.com, store from store@almiras.com; bilingual templates; every email links to the item in the app.</td><td>The list of events and templates in section 10 is implemented; no email exposes more than the recipient may see.</td><td class="refs">D-09, D-73, D-89, D-92</td></tr>
+<tr><td class="id">PLT-11</td><td>Verification page opened by the QR code with an unguessable token: public summary (company, document number, status, signer names and times, whether the file is unchanged); full document after sign-in for permitted users.</td><td>Guessing tokens is infeasible (at least 128 bits); a modified PDF uploaded or compared shows "does not match".</td><td class="refs">D-42, D-72</td></tr>
+<tr><td class="id">PLT-12</td><td>Audit trail: every create, change, signature, return, cancellation, delegation, import and setting change is recorded, append-only and tamper-evident. Super admin sees the signature certificate view per document (signers, times, verification, device, IP, IDs, history).</td><td>No user, including the super admin, can edit or delete audit entries.</td><td class="refs">D-43, A-10</td></tr>
+<tr><td class="id">PLT-13</td><td>English and Arabic interface with a per-user preference; full right-to-left layout in Arabic.</td><td>Every screen and email is available in both languages; mixed Arabic and Latin codes display in the right order.</td><td class="refs">A-08</td></tr>
+<tr><td class="id">PLT-14</td><td>Attachments: any file type allowed by the admin list, each with a required title and short note; size limit per file; malware scan before availability.</td><td>A file without a title cannot be saved; an infected file is rejected with a clear message.</td><td class="refs">D-68</td></tr>
+<tr><td class="id">PLT-15</td><td>Lists managed by the super admin: departments, projects (name and number, A-28), approval threshold, function mailboxes, allowed file types. Lists grown by users: items and units (moderated later by the super admin: merge duplicates).</td><td>Merging two units or items keeps history and updates references.</td><td class="refs">D-67, A-28</td></tr>
+</tbody></table></div>
+
+<h2 id="procurement">7. Procurement system requirements</h2>
+<h3>7.1 Request states</h3>
+<div class="scroll"><table>
+<thead><tr><th>State</th><th>Meaning</th><th>Next states</th></tr></thead>
+<tbody>
+<tr><td><b>Draft</b></td><td>Being written; can be offline.</td><td>Submitted, Deleted (drafts only)</td></tr>
+<tr><td><b>Store check</b></td><td>Signed by the applicant; waiting for the store manager.</td><td>Awaiting approval, With procurement, Fulfilled from store, Withdrawn</td></tr>
+<tr><td><b>Awaiting approval</b></td><td>Lines to buy exceed the threshold; with the general manager.</td><td>With procurement, Returned, Withdrawn</td></tr>
+<tr><td><b>With procurement</b></td><td>Sealed PDF emailed to the procurement manager. Phase 1 ends.</td><td>Returned (whole or lines), Cancelled</td></tr>
+<tr><td><b>Fulfilled from store</b></td><td>Every line came from stock; nothing to buy.</td><td>Closed when all reserved lines are issued</td></tr>
+<tr><td><b>Returned</b></td><td>Sent back to the applicant with a reason.</td><td>Store check (resubmitted as a new revision), Cancelled</td></tr>
+<tr><td><b>Withdrawn / Cancelled</b></td><td>Stopped by the applicant (or cancelled after a return). Kept, never deleted.</td><td>None</td></tr>
+</tbody></table></div>
+<p>Line states: <b>From store</b> (reserved, then issued), <b>To buy</b>, <b>Returned</b>. A line can be partly from store and partly to buy (A-12).</p>
+
+<h3>7.2 Requirements</h3>
+<div class="scroll"><table>
+<thead><tr><th>ID</th><th>Requirement</th><th>Acceptance criteria</th><th>Refs</th></tr></thead>
+<tbody>
+<tr><td class="id">PR-01</td><td>Create a request: company, requesting department (required), project (optional, from the list), required-by date, deliver to, notes; lines with item, unit, quantity, remarks; attachments.</td><td>A 5-line request can be created on a phone in under 3 minutes by a trained user; required fields are validated inline.</td><td class="refs">D-45, D-69</td></tr>
+<tr><td class="id">PR-02</td><td>Item entry: type-ahead search over the store catalogue (name, item number, Arabic and English); if not found, add a new item (name, unit, description), which enters the catalogue as "not stocked".</td><td>Search returns results in under 500 ms for a catalogue of 20,000 items; a new item is immediately searchable.</td><td class="refs">D-67, A-21</td></tr>
+<tr><td class="id">PR-03</td><td>Drafts save automatically, also offline on the phone; sending waits for a connection and the signature step.</td><td>A draft written in flight mode is still there after closing the app and is sent once online.</td><td class="refs">D-85</td></tr>
+<tr><td class="id">PR-04</td><td>Submit and sign with the signing service (PLT-08); the request gets its number <code>&lt;company code&gt;-PR-&lt;year&gt;-&lt;4 digits&gt;</code>, restarting each year.</td><td>Numbers are unique and gap-free per company and year.</td><td class="refs">A-09</td></tr>
+<tr><td class="id">PR-05</td><td>Store check hand-off: the lines go to the store system for matching (INT-01) and the store manager is emailed.</td><td>The request appears in "Store: waiting for me" within 10 seconds of signing.</td><td class="refs">D-32, D-33</td></tr>
+<tr><td class="id">PR-06</td><td>Split after the store manager signs: confirmed quantities become "from store" and are reserved; the rest becomes "to buy". The applicant is emailed what to collect and what will be bought.</td><td>For 10 requested and 3 confirmed, 3 are reserved and 7 go to buy.</td><td class="refs">D-30, D-62, A-12, A-13, D-78</td></tr>
+<tr><td class="id">PR-07</td><td>If every line is from store, the request becomes "Fulfilled from store" and never reaches procurement.</td><td>No email goes to procurement for a fully available request.</td><td class="refs">D-30</td></tr>
+<tr><td class="id">PR-08</td><td>Approval threshold: when the estimated value of lines to buy exceeds the company threshold, the request goes to the general manager first. Default estimate (until Q-54 is decided): quantity to buy times the item's average unit price where known; lines with no price are flagged to the general manager.</td><td>Below the threshold, the request goes straight to procurement; at or above, to the general manager.</td><td class="refs">D-65, Q-54</td></tr>
+<tr><td class="id">PR-09</td><td>General manager approval: from the email link, approve with an email code, or return with a reason.</td><td>Approval is recorded with evidence; a return sends the request to the applicant (PR-11).</td><td class="refs">D-65, Q-59</td></tr>
+<tr><td class="id">PR-10</td><td>Send to procurement: the document service renders and seals the PDF (two signatures: applicant and store manager), and it is emailed to the company's procurement manager(s) with a link.</td><td>The PDF matches the sample layout; the email arrives from pr@almiras.com with the PDF attached.</td><td class="refs">D-44, D-51, D-66</td></tr>
+<tr><td class="id">PR-11</td><td>Return by procurement or the general manager: whole request or selected lines, with a reason. Returned lines come back to the applicant as a new revision; the rest stay with procurement.</td><td>Returning 2 of 5 lines leaves 3 with procurement and creates a revision with the 2 returned lines.</td><td class="refs">D-63, A-29</td></tr>
+<tr><td class="id">PR-12</td><td>Correct and resubmit: a new revision, all earlier signatures voided (kept in history), the cycle restarts at the store check.</td><td>Revision numbers increase; the PDF shows the current revision.</td><td class="refs">D-08</td></tr>
+<tr><td class="id">PR-13</td><td>Withdraw or cancel at any time with a reason; reservations are released; if procurement already has it, procurement is emailed.</td><td>The request stays visible with its final status; reserved stock returns to available.</td><td class="refs">D-64</td></tr>
+<tr><td class="id">PR-14</td><td>PDF export at any stage; not-final stages carry a status watermark.</td><td>A draft PDF says "Draft"; the final one carries no watermark and is sealed.</td><td class="refs">D-10</td></tr>
+<tr><td class="id">PR-15</td><td>Lists: my requests, waiting for me, all requests by department and project, overdue (past required-by date), with filters and export to Excel.</td><td>Export opens in Excel with Arabic text intact.</td><td class="refs">D-74</td></tr>
+</tbody></table></div>
+
+<h2 id="store">8. Store system requirements</h2>
+<div class="scroll"><table>
+<thead><tr><th>ID</th><th>Requirement</th><th>Acceptance criteria</th><th>Refs</th></tr></thead>
+<tbody>
+<tr><td class="id">ST-01</td><td>Item catalogue: internal ID, item number, name (EN, AR), description, unit, condition, notes, unit value (SAR), status (stocked, not stocked), aliases for matching. Separate from stock balances.</td><td>An item can exist with zero stock; one item can sit in several locations.</td><td class="refs">D-36, D-86, A-21</td></tr>
+<tr><td class="id">ST-02</td><td>Units: a list grown by users; condition values: new, used, damaged, scrap.</td><td>Adding a unit from a request makes it available to everyone.</td><td class="refs">D-67, D-79</td></tr>
+<tr><td class="id">ST-03</td><td>Locations: the main store with zones or shelves; project site stores appear only as parties on notes in phase 1.</td><td>Stock can be moved between zones of the main store.</td><td class="refs">D-54, A-24, A-27</td></tr>
+<tr><td class="id">ST-04</td><td>Stock ledger: every receipt, issue, transfer, adjustment and opening balance is a ledger line; balances are computed from it. Every line records the owner (the company or another subsidiary).</td><td>The balance of any item at any past date can be reproduced from the ledger.</td><td class="refs">D-55, A-14, D-86</td></tr>
+<tr><td class="id">ST-05</td><td>Ownership: stock owned by another subsidiary is flagged, excluded from the company's value, year-end figures and reports, and never offered when matching requests; it leaves only to its owner or with the owner's approval.</td><td>Matching never proposes another subsidiary's stock.</td><td class="refs">D-55, A-25</td></tr>
+<tr><td class="id">ST-06</td><td>Valuation: unit value in SAR; receipts update the weighted average cost for the year (working assumption, to confirm with accounting).</td><td>Average cost after two receipts is computed correctly to 4 decimals.</td><td class="refs">D-75, Q-40</td></tr>
+<tr><td class="id">ST-07</td><td>Excel import (super admin): upload, column mapping saved for reuse, row checks, preview; a repeat import shows differences per field and the admin chooses add, keep old or take new; quantities enter as opening-balance movements; import log kept.</td><td>Importing the same file twice with no changes reports "no differences".</td><td class="refs">D-35, D-76</td></tr>
+<tr><td class="id">ST-08</td><td>Stock check screen: requests waiting; per line the suggested match with confidence, on hand, reserved, available; search and link by name or item number; confirm a quantity up to available; sign (PLT-08).</td><td>The confirmed quantity cannot exceed available; unmatched lines can be confirmed as 0.</td><td class="refs">D-32, D-52, D-62</td></tr>
+<tr><td class="id">ST-09</td><td>Reservations: created when the store manager signs; released on issue, cancellation, return or after an expiry the super admin sets (default 14 days, Q-60).</td><td>Two requests can never be promised the same unit.</td><td class="refs">A-13, Q-60</td></tr>
+<tr><td class="id">ST-10</td><td>Goods received note (إيصال استلام مواد): created on its own (supplier delivery, return from a project, subsidiary materials); from, to (general parties), date, lines (item, description, quantity, unit, zone, remarks and inspection), owner; photos and attachments.</td><td>Posting increases stock for the chosen owner and zone.</td><td class="refs">D-37, D-38, D-47, D-55</td></tr>
+<tr><td class="id">ST-11</td><td>Material issue note (إيصال صرف مواد): from a reservation (purchase request) or on its own; posting decreases stock and releases the reservation.</td><td>Issuing less than reserved keeps the remainder reserved until released.</td><td class="refs">D-47, D-78</td></tr>
+<tr><td class="id">ST-12</td><td>On-the-spot signing for notes: the store manager types the counterpart's name, the counterpart signs with a finger and a photo is taken; the store manager signs as preparer (PLT-08). Incoming: preparer is also receiver.</td><td>A note cannot post without the counterpart's name, signature and photo.</td><td class="refs">D-39, D-77, A-16, Q-55, Q-61</td></tr>
+<tr><td class="id">ST-13</td><td>Note numbering per company and type: <code>LZ-GRN-2026-0001</code>, <code>LZ-MIN-2026-0001</code>; signed PDF per note.</td><td>Gap-free per company, type and year.</td><td class="refs">D-47, A-19</td></tr>
+<tr><td class="id">ST-14</td><td>Returns and transfers: a return from a project is a goods received note from that project; a transfer to a site store is a material issue note to that project.</td><td>Both appear on the item card.</td><td class="refs">D-86</td></tr>
+<tr><td class="id">ST-15</td><td>Stock count and adjustments: count sheet by zone, counted quantities, variances, adjustment posted after approval (Q-62).</td><td>Variances post as adjustment lines with a reason.</td><td class="refs">D-86, Q-62</td></tr>
+<tr><td class="id">ST-16</td><td>Item card: all movements, balance and value over time, by owner.</td><td>Matches the ledger for any date range.</td><td class="refs">D-86</td></tr>
+<tr><td class="id">ST-17</td><td>Reports scaffolding: stock by item, location and owner at a date; movements by period; export to Excel.</td><td>Reports exclude other owners' stock from company totals.</td><td class="refs">D-40, D-55</td></tr>
+<tr><td class="id">ST-18</td><td>Standalone use: the store system works without procurement (notes, counts, reports).</td><td>All store screens work for a company with procurement switched off.</td><td class="refs">D-80</td></tr>
+</tbody></table></div>
+
+<h2 id="integration">9. Integration between the systems</h2>
+<p>Synchronous calls for reads and commands, plus an event log (outbox) for state changes. Every command is idempotent with a request key; failed deliveries retry with back-off and alert after 5 failures (A-22).</p>
+<div class="scroll"><table>
+<thead><tr><th>ID</th><th>Interaction</th><th>Direction</th></tr></thead>
+<tbody>
+<tr><td class="id">INT-01</td><td>Search catalogue; create "not stocked" item; create unit.</td><td>Procurement to store</td></tr>
+<tr><td class="id">INT-02</td><td>Submit lines for stock check (request, revision, lines).</td><td>Procurement to store</td></tr>
+<tr><td class="id">INT-03</td><td>Stock check signed: per line confirmed quantity, linked item, reservation ID.</td><td>Store to procurement (event)</td></tr>
+<tr><td class="id">INT-04</td><td>Release reservations (cancel, return, withdraw).</td><td>Procurement to store</td></tr>
+<tr><td class="id">INT-05</td><td>Material issued for a request line.</td><td>Store to procurement (event)</td></tr>
+<tr><td class="id">INT-06</td><td>Average unit price for lines to buy (threshold estimate).</td><td>Procurement to store</td></tr>
+</tbody></table></div>
+
+<h2 id="documents">10. Documents and notifications</h2>
+<div class="scroll"><table>
+<thead><tr><th>ID</th><th>Requirement</th><th>Refs</th></tr></thead>
+<tbody>
+<tr><td class="id">DOC-01</td><td>Purchase request PDF as in the approved sample: bilingual letterhead (legal names, commercial registration, address, logo), title band, detail grid (request number and revision, date, required by, status, department, project, project number, deliver to), six-column item table, attachments list, notes, two signature boxes, QR verification footer, page numbers; runs to more pages without limit; company colours and font.</td><td class="refs">D-41, D-44, D-49, D-50, D-68, D-69, D-84</td></tr>
+<tr><td class="id">DOC-02</td><td>Goods received note and material issue note PDFs in the same family (layout to design in the UI stage): parties, lines, owner, zone, inspection remarks, photos list, three signature boxes (prepared, checked, received).</td><td class="refs">D-37, A-16</td></tr>
+<tr><td class="id">DOC-03</td><td>Every final PDF is sealed with the company key and an independent timestamp; file names follow the Almiras standard, e.g. <code>Lizam - Purchase Request LZ-PR-2026-0147 - Rev02.pdf</code>.</td><td class="refs">D-51, A-19</td></tr>
+<tr><td class="id">DOC-04</td><td>Email events: code for signing or sign-in; request waiting for store check; what to collect from the store; request awaiting general manager approval; request returned (with reason); request sent to procurement (with PDF); request withdrawn or cancelled; delegation granted, ending, ended; note signed (copy to counterpart owner where relevant).</td><td class="refs">D-73, PLT-10</td></tr>
+</tbody></table></div>
+
+<h2 id="data">11. Data model outline and Odoo mapping</h2>
+<p>Every business row carries a company. Signed revisions are immutable; changes create new revisions. Quantities and money use decimals. Times are stored in UTC and shown in Asia/Riyadh. Nothing is hard-deleted (A-10).</p>
+<div class="scroll"><table>
+<thead><tr><th>Entity</th><th>System</th><th>Odoo counterpart (phase 3)</th></tr></thead>
+<tbody>
+<tr><td>Company, settings</td><td>Platform</td><td>res.company</td></tr>
+<tr><td>User, role assignment, delegation</td><td>Platform</td><td>res.users, res.groups</td></tr>
+<tr><td>Department, project</td><td>Platform</td><td>hr.department, account.analytic.account</td></tr>
+<tr><td>Signature profile, signature evidence, audit entry</td><td>Platform</td><td>(kept in our platform; mail.message for history)</td></tr>
+<tr><td>Purchase request, revision, line, attachment, approval, return</td><td>Procurement</td><td>purchase.request (OCA module as reference), ir.attachment</td></tr>
+<tr><td>Item, unit</td><td>Store</td><td>product.template / product.product, uom.uom</td></tr>
+<tr><td>Location, zone</td><td>Store</td><td>stock.location</td></tr>
+<tr><td>Stock ledger line</td><td>Store</td><td>stock.move / stock.move.line</td></tr>
+<tr><td>Balance by item, location, owner</td><td>Store</td><td>stock.quant (owner_id matches D-55)</td></tr>
+<tr><td>Goods received note, material issue note</td><td>Store</td><td>stock.picking (incoming, outgoing)</td></tr>
+<tr><td>Reservation</td><td>Store</td><td>stock reservation on stock.move</td></tr>
+<tr><td>Stock count, adjustment</td><td>Store</td><td>stock.quant inventory mode</td></tr>
+</tbody></table></div>
+
+<h2 id="nfr">12. Non-functional requirements</h2>
+<div class="scroll"><table>
+<thead><tr><th>ID</th><th>Requirement</th></tr></thead>
+<tbody>
+<tr><td class="id">NFR-01</td><td><b>Mobile-first:</b> every applicant and store manager task works on a phone (360 px wide) with one hand; touch targets at least 44 px.</td></tr>
+<tr><td class="id">NFR-02</td><td><b>Performance:</b> screens interactive in under 2 seconds on 4G; search under 500 ms; PDF ready within 10 seconds of the final signature.</td></tr>
+<tr><td class="id">NFR-03</td><td><b>Scale:</b> designed for 8 companies, 100 users, 500 requests and 2,000 notes a month, 20,000 items, with headroom of 10 times (D-85).</td></tr>
+<tr><td class="id">NFR-04</td><td><b>Availability:</b> 99.5% monthly during working hours (Sunday to Thursday, 7:00 to 19:00 Riyadh); planned maintenance outside them.</td></tr>
+<tr><td class="id">NFR-05</td><td><b>Backups:</b> daily database backups and object storage versioning; restore tested every quarter; recovery point 24 hours, recovery time 8 hours.</td></tr>
+<tr><td class="id">NFR-06</td><td><b>Retention:</b> records and signed documents kept at least 10 years; nothing hard-deleted.</td></tr>
+<tr><td class="id">NFR-07</td><td><b>Accessibility:</b> WCAG 2.2 AA.</td></tr>
+<tr><td class="id">NFR-08</td><td><b>Languages:</b> English and Arabic, right-to-left, Arabic written natively.</td></tr>
+<tr><td class="id">NFR-09</td><td><b>Portability:</b> containers, PostgreSQL, S3-compatible storage; runs on Railway now and AWS later without code changes (D-15).</td></tr>
+<tr><td class="id">NFR-10</td><td><b>Observability:</b> structured logs, error tracking, health checks, alerts on failed emails, failed integrations and failed seals.</td></tr>
+</tbody></table></div>
+
+<h2 id="security">13. Security and privacy</h2>
+<div class="scroll"><table>
+<thead><tr><th>ID</th><th>Requirement</th></tr></thead>
+<tbody>
+<tr><td class="id">SEC-01</td><td>OWASP ASVS 4 Level 2 as the baseline; security review before go-live.</td></tr>
+<tr><td class="id">SEC-02</td><td>Every query scoped by company and role; access checks on the server for every request and file.</td></tr>
+<tr><td class="id">SEC-03</td><td>Email codes: random, hashed at rest, single use, bound to user, document revision and action; rate limited per user and IP.</td></tr>
+<tr><td class="id">SEC-04</td><td>Microsoft Graph mail permission limited to the function mailboxes only (RBAC for Applications).</td></tr>
+<tr><td class="id">SEC-05</td><td>Seal keys and secrets in the hosting provider's secret store; never in code or logs; rotation documented.</td></tr>
+<tr><td class="id">SEC-06</td><td>Files in private storage, served through short-lived signed links; photo location metadata stripped.</td></tr>
+<tr><td class="id">SEC-07</td><td>Audit log append-only and tamper-evident (hash chained).</td></tr>
+<tr><td class="id">SEC-08</td><td>Personal data (names, emails, signatures, photos of people, IP addresses) listed with purpose and retention, in line with the Saudi PDPL.</td></tr>
+</tbody></table></div>
+
+<h2 id="architecture">14. Proposed architecture and technology</h2>
+<p>For review by the senior full-stack engineer before the implementation plan.</p>
+<ul>
+  <li><b>Front end:</b> one web app (Next.js, React, TypeScript) with GodUI on shadcn/ui and Tailwind; installable as a progressive web app for offline drafts (IndexedDB); next-intl for English and Arabic with right-to-left.</li>
+  <li><b>Back end:</b> TypeScript services for platform, procurement and store (NestJS or Fastify), each with its own PostgreSQL database (one Postgres server at first, separate databases and users); Drizzle or Prisma for data access; pg-boss for jobs and the event outbox.</li>
+  <li><b>Document service:</b> Python (Playwright rendering, pyHanko sealing with RFC 3161 timestamps), as proven in the sample.</li>
+  <li><b>Identity and mail:</b> Microsoft Entra ID (OpenID Connect) for sign-in; Microsoft Graph for directory search and sending from function mailboxes.</li>
+  <li><b>Storage:</b> S3-compatible object storage for attachments, signatures, photos and PDFs (Railway buckets now, Amazon S3 later).</li>
+  <li><b>Repository:</b> one monorepo (pnpm workspaces), shared types and UI package, GitHub Actions for tests and builds; Railway services per part.</li>
+  <li><b>Testing:</b> unit tests (Vitest), integration tests against real Postgres, contract tests between procurement and store, end-to-end tests (Playwright) for the critical paths on phone and desktop sizes.</li>
+</ul>
+
+<h2 id="open">15. Open questions with working defaults</h2>
+<p>Work continues on these defaults until Mohamed decides.</p>
+<div class="scroll"><table>
+<thead><tr><th>ID</th><th>Question</th><th>Working default</th></tr></thead>
+<tbody>
+<tr><td class="id">Q-05</td><td>Department or cost centre in place of project for non-project requests?</td><td>Department always, project optional (D-45).</td></tr>
+<tr><td class="id">Q-17</td><td>Reminders and escalation.</td><td>None in phase 1.</td></tr>
+<tr><td class="id">Q-28</td><td>Who drafts the e-signature policy?</td><td>We draft, legal reviews.</td></tr>
+<tr><td class="id">Q-40</td><td>Valuation method.</td><td>Weighted average cost for the year (D-75).</td></tr>
+<tr><td class="id">Q-54</td><td>What does the approval threshold measure?</td><td>Quantity to buy times average unit price where known (PR-08).</td></tr>
+<tr><td class="id">Q-55</td><td>What does the on-the-spot photo show?</td><td>The materials with the counterpart in frame.</td></tr>
+<tr><td class="id">Q-56</td><td>Document codes for the other seven companies; engineering office's English short name.</td><td>Codes proposed by us for approval.</td></tr>
+<tr><td class="id">Q-59</td><td>Does the general manager's approval appear on the PDF?</td><td>Yes, as an "Approved by" line under the two signatures.</td></tr>
+<tr><td class="id">Q-60</td><td>How long does a reservation last before release?</td><td>14 days, set by the super admin.</td></tr>
+<tr><td class="id">Q-61</td><td>Does the store manager need an email code to sign a goods received or material issue note?</td><td>Yes, same signing service (D-03).</td></tr>
+<tr><td class="id">Q-62</td><td>Who approves stock count adjustments?</td><td>The super admin.</td></tr>
+</tbody></table></div>
+
+<h2 id="risks">16. Risks</h2>
+<div class="scroll"><table>
+<thead><tr><th>Risk</th><th>Mitigation</th></tr></thead>
+<tbody>
+<tr><td>Inventory data in Excel is incomplete or inconsistent.</td><td>Import checks and preview (ST-07); first stock count soon after go-live (ST-15).</td></tr>
+<tr><td>Item list fills with duplicates as applicants add items.</td><td>Search before adding, duplicate warnings, merge tool for the super admin (PLT-15).</td></tr>
+<tr><td>Email delivery delays block signing.</td><td>Code resend after 30 seconds; monitoring of mail failures (NFR-10).</td></tr>
+<tr><td>Two systems drift out of sync.</td><td>Idempotent commands, outbox, retries, nightly reconciliation of reservations (section 9).</td></tr>
+<tr><td>Weak signal on site.</td><td>Offline drafts (PR-03); light pages; sending retries.</td></tr>
+</tbody></table></div>
+
+<h2 id="next">17. Next steps</h2>
+<ol>
+  <li>Reviews of this draft by the product manager and the senior full-stack engineer agents; findings reported to Mohamed.</li>
+  <li>Mohamed approves the PRD (version 1.0); the Arabic version is added then.</li>
+  <li>UI/UX stage: screens and journeys in GodUI, reviewed by the UI/UX reviewer.</li>
+  <li>Implementation plan in phases with dependencies, reviewed by the senior engineer and the cybersecurity auditor, added to this PRD.</li>
+</ol>

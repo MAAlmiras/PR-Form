@@ -248,6 +248,8 @@ DECIDED = [
      "يمكن تحديد الموقّعين لكل مشروع، وأن تضم كل خطوة أكثر من موقّع. وحاليًا لكل خطوة موقّع واحد، مع ترك مجال في التصميم لأكثر من موقّع.", "Chat, 6 Dec", "المحادثة، 6 ديسمبر"),
     ("D-92", "The store system sends from store@almiras.com. Later modules follow the same pattern, for example finance@almiras.com and projects@almiras.com. (Answers Q-57.)",
      "يرسل نظام المستودع من store@almiras.com، وتسير الوحدات القادمة على النمط نفسه، مثل finance@almiras.com وprojects@almiras.com. (جواب Q-57.)", "Chat, 6 Dec", "المحادثة، 6 ديسمبر"),
+    ("D-93", "When a step has several named signers, any one of them completes it; the others are informed. This is the default for now. (Answers Q-58.)",
+     "إذا كان للخطوة أكثر من موقّع محدد، يكفي توقيع أحدهم لإتمامها ويُبلَّغ الباقون، وهذا هو الإعداد الافتراضي حاليًا. (جواب Q-58.)", "Chat, 6 Dec", "المحادثة، 6 ديسمبر"),
 ]
 
 # (id, en, ar, if_wrong_en, if_wrong_ar)
@@ -375,7 +377,11 @@ QUESTIONS = [
         ("Q-55", "On-the-spot photo (D-77): of the person collecting, of the materials, or both?", "صورة التوقيع في الموقع (D-77): للمستلم أم للمواد أم لهما معًا؟", "prd"),
         ("Q-56", "Document code per company, used in numbers like LZ-PR-2026-0147: LZ for Lizam. Codes for the other seven companies? And English short names: Almiras, Elana, Leafan, Saj, Lidan, Sheen match the Almiras naming standard; what is the English short name for the engineering office?", "رمز المستندات لكل شركة، المستخدم في أرقام مثل LZ-PR-2026-0147: الرمز LZ للزام. فما رموز الشركات السبع الأخرى؟ والأسماء المختصرة بالإنجليزية: Almiras وElana وLeafan وSaj وLidan وSheen تطابق معيار التسمية في المراس، فما الاسم المختصر بالإنجليزية للمكتب الهندسي؟", "prd"),
         ("Q-57", "Answered by D-92: store@almiras.com, and the same pattern for later modules.", "أُجيب في D-92: store@almiras.com، وعلى النمط نفسه للوحدات القادمة.", "done"),
-        ("Q-58", "When a step has several signers (D-91): does any one of them sign for the step, or must all of them sign?", "عندما يكون للخطوة أكثر من موقّع (D-91): هل يكفي توقيع أحدهم، أم يجب أن يوقّعوا جميعًا؟", "prd"),
+        ("Q-58", "Answered by D-93: any one of the named signers completes the step.", "أُجيب في D-93: يكفي توقيع أحد الموقّعين المحددين لإتمام الخطوة.", "done"),
+        ("Q-59", "Does the general manager's approval appear on the request PDF? Default: yes, as an \"Approved by\" line under the two signatures.", "هل يظهر اعتماد المدير العام في ملف الطلب؟ الافتراض: نعم، في سطر «اعتمده» تحت التوقيعين.", "prd"),
+        ("Q-60", "How long does a stock reservation last if nobody collects? Default: 14 days, set by the super admin, then released.", "كم يبقى حجز المخزون إذا لم يحضر أحد للاستلام؟ الافتراض: 14 يومًا يضبطها المشرف العام، ثم يُفك الحجز.", "prd"),
+        ("Q-61", "Does the store manager sign goods received and material issue notes with an email code too? Default: yes, same as other signatures.", "هل يوقّع أمين المستودع إيصالات الاستلام والصرف برمز البريد أيضًا؟ الافتراض: نعم، كبقية التواقيع.", "prd"),
+        ("Q-62", "Who approves stock count adjustments? Default: the super admin.", "من يعتمد تسويات الجرد؟ الافتراض: المشرف العام.", "prd"),
     ]),
     (("Request document", "مستند الطلب"), [
         ("Q-47", "Answered by D-49: bilingual letterhead, with the address.", "أُجيب في D-49: الترويسة ثنائية اللغة مع العنوان.", "done"),
