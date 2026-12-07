@@ -250,8 +250,8 @@ IMPORT_STEPS = [
 STILL_TO_MODEL = [
     ("Phase 2: suppliers, quotations, purchase orders, receipts against POs, supplier invoices and the year-end output for accounting.",
      "المرحلة الثانية: الموردون وعروض الأسعار وأوامر الشراء والاستلام مقابلها وفواتير الموردين ومخرجات نهاية السنة للمحاسبة."),
-    ("Stock count and adjustments, returns from projects, transfers between the main store and a project's site store (D-86).",
-     "جرد المخزون والتسويات، والمرتجعات من المشاريع، والتحويل بين المستودع الرئيسي ومستودع الموقع المؤقت (D-86)."),
+    ("Returns from projects and transfers between the main store and a project's site store (D-86). Stock counts and adjustments come in phase 2 (D-107).",
+     "المرتجعات من المشاريع، والتحويل بين المستودع الرئيسي ومستودع الموقع المؤقت (D-86). أما الجرد والتسويات ففي المرحلة الثانية (D-107)."),
     ("Delegation (D-60) in detail. The general manager's approval comes in phase 2 (D-96).", "التفويض (D-60) بالتفصيل. أما اعتماد المدير العام ففي المرحلة الثانية (D-96)."),
     ("Selling materials to a buyer: outside phase 1 (D-79).", "بيع المواد لمشترٍ: خارج المرحلة الأولى (D-79)."),
 ]

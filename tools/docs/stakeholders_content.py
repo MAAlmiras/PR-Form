@@ -133,7 +133,7 @@ PEOPLE = [
      ("Inspects the materials, signs the note with a finger on the store's phone and has a photo taken; has no account", "يفحص المواد ويوقّع الإيصال بإصبعه على جوال المستودع وتُلتقط له صورة، ولا يملك حسابًا"),
      ("Signing takes seconds, on the spot", "توقيع سريع في المكان نفسه"), "now", "D-39, D-77"),
     (("Super admin", "المشرف العام"), ("The technical admin", "المسؤول التقني"),
-     ("Records the group and its companies, users and roles, company settings and the approval threshold; loads the inventory from Excel; sees everything", "يسجّل المجموعة وشركاتها والمستخدمين والأدوار وإعدادات الشركات وحد الاعتماد، ويحمّل المخزون من Excel، ويطّلع على كل شيء"),
+     ("Records the group and its companies, users and roles, company settings and the platform mailboxes; reassigns a waiting step when someone is absent; loads the inventory from Excel; sees everything", "يسجّل المجموعة وشركاتها والمستخدمين والأدوار وإعدادات الشركات وصناديق بريد المنصة، ويعيد إسناد الخطوة المنتظرة عند غياب صاحبها، ويحمّل المخزون من Excel، ويطّلع على كل شيء"),
      ("Control, easy setup, clean data", "تحكم كامل وإعداد سهل وبيانات نظيفة"), "now", "D-12, D-50, D-58, D-65, D-76, D-83"),
     (("Viewers", "المطّلعون"), ("Finance, accounting and upper management", "المالية والمحاسبة والإدارة العليا"),
      ("Read-only view of requests, stock and reports", "اطلاع على الطلبات والمخزون والتقارير دون تعديل"),

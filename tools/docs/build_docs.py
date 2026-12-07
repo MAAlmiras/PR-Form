@@ -18,6 +18,7 @@ import process_content as P
 import stakeholders_content as S
 import reviews_content as RV
 import plan_content as PL
+import review_plan_content as RP
 from render_bpmn import render
 from shared import B, L, ROOT, esc, page, rid, table
 
@@ -286,15 +287,18 @@ def build_plan() -> str:
     b.append(f'<h2 id="principles">{L("How we build", "طريقة البناء")}</h2>')
     b.append('<div class="panel"><ul>' + "".join(f"<li>{rich(e, a)}</li>" for e, a in PL.PRINCIPLES) + "</ul></div>")
     b.append(f'<h2 id="overview">{L("Build phases at a glance", "مراحل البناء في لمحة")}</h2>')
-    b.append(table([("Phase", "المرحلة"), ("Name", "الاسم"), ("Goal", "الهدف"), ("Depends on", "تعتمد على")],
-                   [[f"<b>{p['id']}</b>", f"<b>{L(*p['title'])}</b>", L(*p["goal"]), L(*p["depends"])] for p in PL.PHASES],
-                   col_cls=["id", "", "", ""]))
+    b.append(table([("Phase", "المرحلة"), ("Release", "الإطلاق"), ("Name", "الاسم"), ("Goal", "الهدف"), ("Depends on", "تعتمد على")],
+                   [[f"<b>{p['id']}</b>", p["release"], f"<b>{L(*p['title'])}</b>", L(*p["goal"]), L(*p["depends"])] for p in PL.PHASES],
+                   col_cls=["id", "id", "", "", ""]))
+    b.append(B("p", "R1: the store system goes live at Lizam on its own (D-80). R2: purchase requests join it.",
+               "R1: يُطلق نظام المستودع في لزام منفردًا (D-80). R2: تنضم إليه طلبات الشراء.", "lead"))
     for p in PL.PHASES:
         b.append(f'<h2 id="phase-{p["id"]}">{p["id"]}. {L(*p["title"])}</h2>')
         b.append(B("p", *p["goal"], cls="lead"))
         def ul(items):
             return "<ul>" + "".join(f"<li>{rich(e, a)}</li>" for e, a in items) + "</ul>"
         rows = [
+            [L("Release", "الإطلاق"), p["release"]],
             [L("Depends on", "تعتمد على"), L(*p["depends"])],
             [L("Scope", "النطاق"), ul(p["scope"])],
             [L("PRD requirements", "متطلبات الوثيقة"), f'<span class="ids">{rid(esc(p["prd"]))}</span>'],
@@ -309,6 +313,8 @@ def build_plan() -> str:
                    [[f"<b>{L(*g)}</b>", L(*w), L(*c)] for g, w, c in PL.GATES]))
     b.append(f'<h2 id="done">{L("Definition of done for every phase", "تعريف الإنجاز لكل مرحلة")}</h2>')
     b.append('<div class="panel"><ul>' + "".join(f"<li>{L(e, a)}</li>" for e, a in PL.DONE) + "</ul></div>")
+    b.append(f'<h2 id="readiness">{L("Go-live readiness (1F and 1I)", "جاهزية الإطلاق (1F و1I)")}</h2>')
+    b.append('<div class="panel"><ul>' + "".join(f"<li>{L(e, a)}</li>" for e, a in PL.READINESS) + "</ul></div>")
     b.append(f'<h2 id="layout">{L("Repository layout", "هيكل المستودع البرمجي")}</h2>')
     b.append(f'<pre class="code" dir="ltr">{esc(PL.LAYOUT)}</pre>')
     b.append(f'<h2 id="env">{L("Environment variables", "متغيرات البيئة")}</h2>')
@@ -325,11 +331,30 @@ pre.code{background:var(--surface-sand);border-radius:14px;padding:16px 20px;ove
 @media(max-width:600px){table.phase td.k{width:auto;white-space:normal}}
 </style>"""
     return page("plan-phase1.html", ("Implementation plan: phase 1", "خطة التنفيذ: المرحلة الأولى"),
-                ("Phase 1 split into small build phases, each with scope, PRD requirements, exit criteria, tests and a demo. Backend and foundation first; screens after the GodUI theme and the UI/UX gate.",
-                 "تقسيم المرحلة الأولى إلى مراحل بناء صغيرة، لكل منها نطاقها ومتطلباتها من الوثيقة وشروط إنجازها واختباراتها وعرضها. نبدأ بالنظام الخلفي والأساس، وتأتي الشاشات بعد مظهر GodUI وبوابة الواجهات."),
+                ("Phase 1 split into nine small build phases and two releases (store first, then requests), each phase with scope, PRD requirements, exit criteria, tests and a demo.",
+                 "تقسيم المرحلة الأولى إلى تسع مراحل بناء صغيرة وإطلاقين (المستودع أولًا ثم الطلبات)، ولكل مرحلة نطاقها ومتطلباتها من الوثيقة وشروط إنجازها واختباراتها وعرضها."),
                 [("Status", "الحالة", L(*PL.STATUS)), ("Updated", "آخر تحديث", L(*PL.UPDATED)),
                  ("Owner", "المالك", L("Mohamed, with the agent team", "محمد مع فريق الوكلاء"))],
                 "\n".join(b), extra_head=extra)
+
+
+def build_plan_review() -> str:
+    import markdown
+    md = lambda s: markdown.markdown(s, extensions=["tables"])
+    en = (md(RP.TRIAGE) + md(RP.DECISIONS)
+          + '<h2>Senior full-stack engineer report</h2>' + md(RP.ENGINEER)
+          + '<h2>Cybersecurity auditor report</h2>' + md(RP.SECURITY)
+          + '<h2>Product manager report</h2>' + md(RP.PRODUCT))
+    ar = (md(RP.TRIAGE_AR) + md(RP.DECISIONS_AR)
+          + '<h2>تقرير المهندس الأول</h2>' + md(RP.ENGINEER_AR)
+          + '<h2>تقرير مدقق الأمن السيبراني</h2>' + md(RP.SECURITY_AR)
+          + '<h2>تقرير مدير المنتج</h2>' + md(RP.PRODUCT_AR))
+    extra = "<style>.prd-body table{display:block;overflow-x:auto}.prd-body h2{margin-top:44px}</style>"
+    return page("review-plan-gate.html", RP.TITLE,
+                ("Senior full-stack engineer, cybersecurity auditor and product manager reviews of PRD v0.2 and the phase 1 plan, what was applied, and the questions for Mohamed.",
+                 "مراجعة المهندس الأول ومدقق الأمن السيبراني ومدير المنتج للنسخة 0.2 من وثيقة المتطلبات ولخطة المرحلة الأولى، وما طُبّق منها، والأسئلة الموجهة إلى محمد."),
+                [("Status", "الحالة", L("Findings applied, 12 questions open", "طُبّقت الملاحظات، و12 سؤالًا مفتوحًا")), ("Date", "التاريخ", L(*RP.DATE))],
+                f'<div class="en prd-body" lang="en">{en}</div><div class="ar prd-body" lang="ar" dir="rtl">{rid(ar)}</div>', extra_head=extra)
 
 
 def main() -> None:
@@ -337,6 +362,7 @@ def main() -> None:
     (DOCS / "prd.html").write_text(build_prd())
     (DOCS / "review-prd-v0.1.html").write_text(build_review())
     (DOCS / "plan-phase1.html").write_text(build_plan())
+    (DOCS / "review-plan-gate.html").write_text(build_plan_review())
     (DOCS / "stakeholders.html").write_text(build_stakeholders())
     (DOCS / "process-procurement.html").write_text(build_process())
     print("Built docs/concept.html, docs/prd.html, docs/plan-phase1.html, docs/process-procurement.html, docs/stakeholders.html and docs/bpmn/*.bpmn")

@@ -1,7 +1,7 @@
 """Concept board content, English and Arabic. Edit here, then run build_docs.py."""
 from __future__ import annotations
 
-UPDATED = ("6 Dec 2026", "6 ديسمبر 2026")
+UPDATED = ("7 Dec 2026", "7 ديسمبر 2026")
 
 STAGES = [
     (("1. Concept (now)", "١. المفهوم (المرحلة الحالية)"),
@@ -308,7 +308,7 @@ ASSUMPTIONS = [
      "The whole line goes to purchase.", "يذهب البند كاملًا إلى الشراء."),
     ("A-13", "When the store manager confirms availability, that quantity is reserved for the request until it is issued, so two requests cannot be promised the same stock.", "عند تأكيد التوفر تُحجز الكمية للطلب حتى صرفها، فلا تُوعد طلبات مختلفة بالمخزون نفسه.",
      "Stock is only checked, not held.", "يُكتفى بفحص المخزون دون حجزه."),
-    ("A-14", "After the first import, quantities change only through signed movement notes and approved adjustments. Every movement is kept as a ledger line, which makes period reports and audits possible.", "بعد الاستيراد الأول لا تتغير الكميات إلا بمستندات حركة موقّعة أو تسويات معتمدة، وتُحفظ كل حركة سطرًا في الدفتر، فتصبح تقارير الفترات والتدقيق ممكنة.",
+    ("A-14", "After the first import, quantities change only through signed movement notes (adjustments come in phase 2, D-107). Every movement is kept as a ledger line, which makes period reports and audits possible.", "بعد الاستيراد الأول لا تتغير الكميات إلا بمستندات حركة موقّعة (والتسويات في المرحلة الثانية، D-107)، وتُحفظ كل حركة سطرًا في الدفتر، فتصبح تقارير الفترات والتدقيق ممكنة.",
      "Excel stays the master and is re-imported.", "يبقى Excel هو المرجع ويُعاد استيراده."),
     ("A-15", "Confirmed by D-75: the value is a unit price in Saudi riyals.", "تأكد في D-75: القيمة سعر للوحدة بالريال السعودي.",
      "It is a total value, or another currency.", "يمثل القيمة الإجمالية، أو بعملة أخرى."),
@@ -330,7 +330,7 @@ ASSUMPTIONS = [
      "Needed now on the purchase request.", "مطلوب الآن في طلب الشراء."),
     ("A-24", "With one store, \"location\" means a place inside it, such as a zone, rack or shelf.", "ما دام المستودع واحدًا، فالموقع يعني مكانًا داخله، كالمنطقة أو الرف.",
      "Location means something else.", "للموقع معنى آخر."),
-    ("A-25", "Stock owned by another subsidiary is never offered when matching a request. It only leaves the store back to its owner, or with the owner's approval.", "لا يُعرض المخزون المملوك لشركة تابعة أخرى عند مطابقة الطلبات، ولا يخرج من المستودع إلا إلى مالكه أو بموافقته.",
+    ("A-25", "Stock owned by another subsidiary is never offered when matching a request. It only leaves the store back to its owner.", "لا يُعرض المخزون المملوك لشركة تابعة أخرى عند مطابقة الطلبات، ولا يخرج من المستودع إلا إلى مالكه.",
      "It can be issued to any request.", "يمكن صرفه لأي طلب."),
     ("A-26", "A delegate signs with their own signature and email code, and documents show \"signed by the delegate on behalf of the user\".", "يوقّع المفوَّض بتوقيعه ورمز بريده، وتُظهر المستندات أنه وقّع نيابة عن صاحب الصلاحية.",
      "The delegate signs with the user's name and signature.", "يوقّع المفوَّض باسم صاحب الصلاحية وتوقيعه."),
@@ -363,7 +363,7 @@ QUESTIONS = [
         ("Q-14", "Answered by D-65: general manager approval above a threshold set by the super admin.", "أُجيب في D-65: اعتماد المدير العام فوق حد يضبطه المشرف العام.", "done"),
         ("Q-15", "Answered by D-66: nothing in phase 1; our work ends when procurement receives the request.", "أُجيب في D-66: لا شيء في المرحلة الأولى، وينتهي عملنا عند وصول الطلب إلى المشتريات.", "done"),
         ("Q-16", "Answered by D-66: no urgent flag for now.", "أُجيب في D-66: لا حاجة لعلامة «عاجل» حاليًا.", "done"),
-        ("Q-17", "Reminders and escalation: kept open. In phase 1 the request ends with an email to the procurement manager, who does not need to open the system.", "التذكير والتصعيد: يبقى مفتوحًا. ففي المرحلة الأولى ينتهي الطلب ببريد إلى مدير المشتريات، ولا يحتاج إلى فتح النظام.", "later"),
+        ("Q-17", "Reminders and escalation: kept open. In phase 1 the request ends when the procurement manager accepts it (D-98); only the reservation reminder exists (D-95).", "التذكير والتصعيد: يبقى مفتوحًا. ففي المرحلة الأولى ينتهي الطلب بقبول مدير المشتريات له (D-98)، ولا يوجد إلا تذكير الحجز (D-95).", "later"),
     ]),
     (("Items and the form", "الأصناف والنموذج"), [
         ("Q-18", "Answered by D-67: an existing list that applicants grow with new items.", "أُجيب في D-67: قائمة قائمة فعلًا ويزيدها مقدّمو الطلبات بأصناف جديدة.", "done"),
