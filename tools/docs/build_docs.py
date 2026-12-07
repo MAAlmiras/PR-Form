@@ -159,8 +159,8 @@ def build_process() -> str:
     files = " · ".join(f'<a href="bpmn/{n}.{lg}.bpmn"><code>{n}.{lg}.bpmn</code></a>' for n in names.values() for lg in ("en", "ar"))
     b = []
     b.append(f'<h2>{L("1. Internal purchase request", "١. طلب الشراء الداخلي")}</h2>')
-    b.append(B("p", "From \"materials needed\" to the signed request reaching the procurement manager, where phase 1 ends. Each line is issued from the store, bought, or both. The store manager confirms and passes the request on; only the general manager (above the threshold) and procurement can return it.",
-               "من لحظة الحاجة إلى المواد حتى يصل الطلب الموقّع إلى مدير المشتريات، وعندها تنتهي المرحلة الأولى. ويُصرف كل بند من المستودع أو يُشترى أو الاثنان معًا. ويؤكد أمين المستودع المتوفر ويمرر الطلب، ولا يُرجعه إلا المدير العام (فيما يتجاوز الحد) والمشتريات.", "lead"))
+    b.append(B("p", "From \"materials needed\" to the procurement manager accepting the signed request, where phase 1 ends. Each line is issued from the store, bought, or both. The store manager confirms and passes the request on; only procurement can return it, whole or line by line.",
+               "من لحظة الحاجة إلى المواد حتى يقبل مدير المشتريات الطلب الموقّع، وعندها تنتهي المرحلة الأولى. ويُصرف كل بند من المستودع أو يُشترى أو الاثنان معًا. ويؤكد أمين المستودع المتوفر ويمرر الطلب، ولا يُرجعه إلا المشتريات، كاملًا أو بندًا بندًا.", "lead"))
     b.append(figure("pr", svgs, ("Internal purchase request, BPMN 2.0", "طلب الشراء الداخلي، مخطط BPMN 2.0")))
     b.append(steps_table(P.PR_STEPS))
     b.append(f'<h2>{L("2. Sign with email code", "٢. التوقيع برمز البريد")}</h2>')

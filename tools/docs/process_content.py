@@ -19,8 +19,7 @@ PROC = ("Procurement manager", "مدير المشتريات")
 # --- 1. Internal purchase request -----------------------------------------------------
 def purchase_request() -> Process:
     p = Process("Process_PR", ("Internal purchase request", "طلب الشراء الداخلي"), [
-        ("Lane_Req", APPLICANT, 1), ("Lane_Sys", SYS, 1), ("Lane_Store", STORE, 1),
-        ("Lane_GM", GM, 1), ("Lane_Proc", PROC, 1)])
+        ("Lane_Req", APPLICANT, 1), ("Lane_Sys", SYS, 1), ("Lane_Store", STORE, 1), ("Lane_Proc", PROC, 1)])
     n = p.node
     sign = {"calledElement": "Process_Sign"}
     n("S1", "startEvent", ("Materials needed", "الحاجة إلى مواد"), "Lane_Req", 0)
@@ -33,35 +32,28 @@ def purchase_request() -> Process:
     n("G5", "inclusiveGateway", ("7. For each line", "٧. لكل بند"), "Lane_Sys", 7)
     n("P2", "callActivity", ("8. Issue when the collector arrives", "٨. الصرف عند حضور المستلم"), "Lane_Store", 8, attrs={"calledElement": "Process_Move"})
     n("E2", "endEvent", ("In-stock items issued", "صُرفت المواد المتوفرة"), "Lane_Store", 9)
-    n("G6", "exclusiveGateway", ("9. Above approval threshold?", "٩. هل يتجاوز حد الاعتماد؟"), "Lane_Sys", 9)
-    n("T7", "userTask", ("10. Approve request", "١٠. اعتماد الطلب"), "Lane_GM", 10)
-    n("G7", "exclusiveGateway", ("11. Approved?", "١١. هل اعتُمد؟"), "Lane_GM", 11)
-    n("T8", "sendTask", ("12. Email signed PDF to procurement manager", "١٢. إرسال الطلب الموقّع بالبريد إلى مدير المشتريات"), "Lane_Sys", 12)
-    n("T9", "userTask", ("13. Review request", "١٣. مراجعة الطلب"), "Lane_Proc", 13)
-    n("G8", "exclusiveGateway", ("14. Accept?", "١٤. هل يُقبل؟"), "Lane_Proc", 14)
-    n("E1", "endEvent", ("With procurement: phase 1 ends", "لدى المشتريات: نهاية المرحلة الأولى"), "Lane_Proc", 15)
-    n("TR", "userTask", ("R. Correct, change or cancel", "ر. تصحيح أو تعديل أو إلغاء"), "Lane_Req", 11, ret=True)
+    n("T8", "sendTask", ("9. Email signed PDF to procurement manager", "٩. إرسال الطلب الموقّع بالبريد إلى مدير المشتريات"), "Lane_Sys", 9)
+    n("T9", "userTask", ("10. Review request", "١٠. مراجعة الطلب"), "Lane_Proc", 10)
+    n("G8", "exclusiveGateway", ("11. Accept?", "١١. هل يُقبل؟"), "Lane_Proc", 11)
+    n("E1", "endEvent", ("Accepted: phase 1 ends", "قُبل الطلب: نهاية المرحلة الأولى"), "Lane_Proc", 12)
+    n("TR", "userTask", ("R. Correct, change or cancel", "ر. تصحيح أو تعديل أو إلغاء"), "Lane_Req", 10, ret=True)
 
     f = p.flow
     f("F1", "S1", "T1"); f("F2", "T1", "T2")
     f("F3", "T2", "T3", route="vh"); f("F4", "T3", "T4", route="vh"); f("F5", "T4", "T5")
     f("F6", "T5", "T6", route="vh"); f("F7", "T6", "G5")
     f("F8", "G5", "P2", ("In stock", "متوفر"), route="vh"); f("F9", "P2", "E2")
-    f("F10", "G5", "G6", ("To buy", "للشراء"))
-    f("F11", "G6", "T7", ("Yes", "نعم"), route="hv"); f("F12", "T7", "G7")
-    f("F13", "G6", "T8", ("No", "لا"))
-    f("F14", "G7", "T8", ("Yes", "نعم"), route="hv")
+    f("F10", "G5", "T8", ("To buy", "للشراء"))
     f("F15", "T8", "T9", route="hv"); f("F16", "T9", "G8")
     f("F17", "G8", "E1", ("Yes", "نعم"))
-    f("F18", "G7", "TR", ("No: return", "لا: إرجاع"), ret=True)
     f("F19", "G8", "TR", ("No: return request or lines", "لا: إرجاع الطلب أو بنود منه"), route="vh", ret=True)
     f("F20", "TR", "T2", ("Resubmit", "إعادة الإرسال"), ret=True)
 
     p.note("N1", ("Items from the list or added new; files with title and note", "أصناف من القائمة أو جديدة، وملفات بعنوان وملاحظة"), "T1", dx=-40, dy=95, w=190, h=58)
     p.note("N3", ("Up to what is on hand; that quantity is issued, the rest bought (D-62)", "في حدود الرصيد، فيُصرف المتوفر ويُشترى الباقي، انظر D-62"), "T4", dx=-90, dy=95, w=190, h=58)
-    p.note("N5", ("A line can go both ways (A-12)", "قد يسلك البند المسارين، انظر A-12"), "G5", dx=20, dy=-100, w=170, h=44)
-    p.note("N6", ("Threshold set by the super admin (D-65, Q-54)", "حد يضبطه المشرف العام، انظر D-65 وQ-54"), "G6", dx=-80, dy=105, w=170, h=44)
-    p.note("N7", ("The applicant can also withdraw or cancel at any time; the request is kept (D-64)", "يستطيع مقدّم الطلب سحب طلبه أو إلغاءه في أي وقت، ويبقى محفوظًا، انظر D-64"), "TR", dx=-200, dy=95, w=210, h=58)
+    p.note("N5", ("A line can go both ways (A-12)", "قد يسلك البند المسارين، انظر A-12"), "G5", dx=-190, dy=-100, w=170, h=44)
+    p.note("N8", ("Reserved 14 days, reminder on day 10 (D-95)", "حجز 14 يومًا مع تذكير في اليوم العاشر، انظر D-95"), "P2", dx=-80, dy=95, w=180, h=44)
+    p.note("N7", ("Returned lines come back as the next revision (D-94); the applicant can also withdraw or cancel (D-64)", "تعود البنود المُرجَعة نسخةً تالية (D-94)، ويستطيع مقدّم الطلب السحب أو الإلغاء (D-64)"), "TR", dx=-60, dy=95, w=210, h=58)
     return p
 
 
@@ -170,27 +162,21 @@ PR_STEPS = [
     ("5", "Sign stock check", "توقيع فحص المخزون", "Store manager", "أمين المستودع",
      "Signs with the saved signature and an email code (diagram 2).", "يوقّع بتوقيعه المحفوظ وبرمز البريد (المخطط ٢).", "D-52"),
     ("6", "Split lines, reserve stock, notify applicant", "فرز البنود وحجز المتوفر وإبلاغ مقدّم الطلب", "Systems", "الأنظمة",
-     "Available quantities go to the store and are reserved; shortfalls go to purchase. The applicant is told what to collect from the store and what will be bought.",
-     "تذهب الكميات المتوفرة إلى المستودع وتُحجز، ويذهب النقص إلى الشراء. ويُبلَّغ مقدّم الطلب بما يستلمه من المستودع وما سيُشترى.", "D-30, A-12, A-13, D-78"),
+     "Available quantities go to the store and are reserved for 14 days (reminder on day 10); shortfalls go to purchase. The applicant is told what to collect from the store and what will be bought.",
+     "تذهب الكميات المتوفرة إلى المستودع وتُحجز 14 يومًا مع تذكير في اليوم العاشر، ويذهب النقص إلى الشراء. ويُبلَّغ مقدّم الطلب بما يستلمه من المستودع وما سيُشترى.", "D-30, A-12, A-13, D-78, D-95"),
     ("7", "For each line", "لكل بند", "Systems", "الأنظمة",
      "Inclusive gateway: one or both paths. If every line is in stock, nothing reaches procurement.", "بوابة شاملة: مسار واحد أو المساران. وإذا توفرت البنود كلها لا يصل شيء إلى المشتريات.", "D-30"),
     ("8", "Issue when the collector arrives", "الصرف عند حضور المستلم", "Store manager", "أمين المستودع",
      "The applicant sends someone to collect. The store manager issues the reserved materials with a material issue note (diagram 3).",
      "يرسل مقدّم الطلب من يستلم المواد، فيصرف أمين المستودع الكميات المحجوزة بإيصال صرف مواد (المخطط ٣).", "D-78, D-47"),
-    ("9", "Above approval threshold?", "هل يتجاوز حد الاعتماد؟", "Systems", "الأنظمة",
-     "Compares the lines to buy with the threshold the super admin set. What the threshold measures is still open.", "يقارن بنود الشراء بالحد الذي ضبطه المشرف العام، وما زال مقياس الحد مفتوحًا.", "D-65, Q-54"),
-    ("10", "Approve request", "اعتماد الطلب", "General manager", "المدير العام",
-     "Receives the request by email and approves it, or returns it to the applicant.", "يصله الطلب بالبريد فيعتمده أو يعيده إلى مقدّمه.", "D-65"),
-    ("11", "Approved?", "هل اعتُمد؟", "General manager", "المدير العام",
-     "Decision. No: back to the applicant. Yes: on to procurement.", "نقطة قرار: إن لم يُعتمد يعود إلى مقدّمه، وإن اعتُمد ينتقل إلى المشتريات.", "D-65"),
-    ("12", "Email signed PDF to procurement manager", "إرسال الطلب الموقّع إلى مدير المشتريات", "Systems", "الأنظمة",
-     "Seals the PDF with the applicant's and store manager's signatures and emails it to the procurement manager.", "يختم ملف PDF الموقّع من مقدّم الطلب وأمين المستودع، ويرسله بالبريد إلى مدير المشتريات.", "D-44, D-51, D-66"),
-    ("13", "Review request", "مراجعة الطلب", "Procurement manager", "مدير المشتريات",
+    ("9", "Email signed PDF to procurement manager", "إرسال الطلب الموقّع إلى مدير المشتريات", "Systems", "الأنظمة",
+     "Seals the PDF with the applicant's and store manager's signatures, listing only lines to buy, and emails it to the procurement manager.", "يختم ملف PDF الموقّع من مقدّم الطلب وأمين المستودع، ولا يضم إلا بنود الشراء، ويرسله بالبريد إلى مدير المشتريات.", "D-44, D-51, D-66, D-100"),
+    ("10", "Review request", "مراجعة الطلب", "Procurement manager", "مدير المشتريات",
      "Reads the request from the email or the system. Does not sign it.", "يقرأ الطلب من البريد أو من النظام دون أن يوقّع عليه.", "D-53"),
-    ("14", "Accept?", "هل يُقبل؟", "Procurement manager", "مدير المشتريات",
-     "Yes: the purchase starts outside phase 1. No: returns the whole request or single lines to the applicant.", "إن قُبل يبدأ الشراء خارج نطاق المرحلة الأولى، وإن لم يُقبل يعيد الطلب كاملًا أو بنودًا منه إلى مقدّمه.", "D-63, D-66, A-29"),
+    ("11", "Accept?", "هل يُقبل؟", "Procurement manager", "مدير المشتريات",
+     "Yes: one tap accepts and closes the request in phase 1; the purchase starts in phase 2. No: returns the whole request or single lines to the applicant.", "إن قُبل بنقرة واحدة يُغلق الطلب في المرحلة الأولى ويبدأ الشراء في المرحلة الثانية، وإن لم يُقبل يعيد الطلب كاملًا أو بنودًا منه إلى مقدّمه.", "D-63, D-94, D-98"),
     ("R", "Correct, change or cancel", "تصحيح أو تعديل أو إلغاء", "Applicant", "مقدّم الطلب",
-     "Fixes and resubmits, which starts the cycle again with fresh signatures, or cancels. Withdrawn and cancelled requests are kept with their status.", "يصحح الطلب ويعيد إرساله فتبدأ الدورة من أولها بتواقيع جديدة، أو يلغيه. وتبقى الطلبات المسحوبة والملغاة محفوظة بحالتها.", "D-08, D-64"),
+     "Fixes and resubmits the returned lines as the next revision, which starts the cycle again with fresh signatures, or cancels. Withdrawn and cancelled requests are kept with their status.", "يصحح البنود المُرجَعة ويعيد إرسالها في النسخة التالية فتبدأ الدورة من أولها بتواقيع جديدة، أو يلغيها. وتبقى الطلبات المسحوبة والملغاة محفوظة بحالتها.", "D-08, D-64, D-94"),
 ]
 
 SIGN_STEPS = [
@@ -266,6 +252,6 @@ STILL_TO_MODEL = [
      "المرحلة الثانية: الموردون وعروض الأسعار وأوامر الشراء والاستلام مقابلها وفواتير الموردين ومخرجات نهاية السنة للمحاسبة."),
     ("Stock count and adjustments, returns from projects, transfers between the main store and a project's site store (D-86).",
      "جرد المخزون والتسويات، والمرتجعات من المشاريع، والتحويل بين المستودع الرئيسي ومستودع الموقع المؤقت (D-86)."),
-    ("Delegation (D-60) and the general manager's approval in detail (D-65).", "التفويض (D-60)، واعتماد المدير العام بالتفصيل (D-65)."),
+    ("Delegation (D-60) in detail. The general manager's approval comes in phase 2 (D-96).", "التفويض (D-60) بالتفصيل. أما اعتماد المدير العام ففي المرحلة الثانية (D-96)."),
     ("Selling materials to a buyer: outside phase 1 (D-79).", "بيع المواد لمشترٍ: خارج المرحلة الأولى (D-79)."),
 ]
