@@ -5,11 +5,11 @@ UPDATED = ("7 Dec 2026", "7 ديسمبر 2026")
 STATUS = ("Draft v0.2, plan gate findings applied", "مسودة 0.2، طُبّقت نتائج بوابة الخطة")
 
 INTRO = (
-    "Phase 1 is built in small build phases and released to Lizam in two slices: the store first (R1), then purchase requests (R2). Microsoft 365 is connected last, once the system is built and running (D-108, phase 1J). "
+    "Phase 1 is built in small build phases and released to Lizam in two slices: the store first (R1), then purchase requests (R2). Microsoft 365 is connected right after staging is live on Railway (D-108, D-109, phase 1J), before the remaining build phases. "
     "Each build phase ends with something that runs on staging, its own tests and a short demo. "
     "Work that needs nothing from outside the team starts at once; screens use GodUI components on shadcn/ui with the Almiras design system as Tailwind tokens (D-57). "
     "Requirement IDs refer to PRD v0.2.",
-    "تُبنى المرحلة الأولى في مراحل بناء صغيرة، وتُطلق للزام على دفعتين: المستودع أولًا (R1)، ثم طلبات الشراء (R2). ويُربط النظام بـ Microsoft 365 أخيرًا، حين يكتمل ويعمل (D-108، المرحلة 1J). "
+    "تُبنى المرحلة الأولى في مراحل بناء صغيرة، وتُطلق للزام على دفعتين: المستودع أولًا (R1)، ثم طلبات الشراء (R2). ويُربط النظام بـ Microsoft 365 بعد أن تعمل بيئة الاختبار على Railway مباشرة (D-108، D-109، المرحلة 1J)، قبل بقية مراحل البناء. "
     "تنتهي كل مرحلة بناء بشيء يعمل على بيئة الاختبار، مع اختباراته وعرض قصير. "
     "ويبدأ فورًا كل عمل لا يحتاج شيئًا من خارج الفريق، وتستخدم الشاشات مكونات GodUI فوق shadcn/ui بنظام تصميم المراس متغيراتٍ في Tailwind ‏(D-57). "
     "وتشير أرقام المتطلبات إلى النسخة 0.2 من وثيقة المتطلبات.",
@@ -18,8 +18,8 @@ INTRO = (
 PRINCIPLES = [
     ("<b>Store first, then requests (working default PG-1).</b> The store system works on its own (D-80), so Lizam gets a clean, trusted inventory in R1 before purchase requests depend on it in R2.",
      "<b>المستودع أولًا ثم الطلبات (افتراض عمل PG-1).</b> يعمل نظام المستودع منفردًا (D-80)، فتحصل لزام على مخزون نظيف موثوق في R1 قبل أن تعتمد عليه طلبات الشراء في R2."),
-    ("<b>Microsoft 365 last (D-108).</b> Nothing waits for IT: the system runs on stand-ins (dev sign-in, in-app mail outbox) behind the same interfaces as the real Entra and Graph code, which is written and tested during the build. Both stand-ins are marked <b>replace before go-live</b>, and production refuses to start with them.",
-     "<b>Microsoft 365 أخيرًا (D-108).</b> لا ينتظر شيء تقنية المعلومات: يعمل النظام ببدائل مؤقتة (دخول تجريبي، وصندوق بريد صادر داخل التطبيق) لها واجهات شيفرة Entra وGraph الفعلية نفسها، وتلك الشيفرة تُكتب وتُختبر أثناء البناء. وكلا البديلين موسوم بعبارة <b>يُستبدل قبل الإطلاق</b>، وترفض بيئة الإنتاج أن تبدأ بأي منهما."),
+    ("<b>Microsoft 365 right after staging (D-108, D-109).</b> The real Entra and Graph code is already written and tested. Staging starts on stand-ins (dev sign-in, in-app mail outbox) behind the same interfaces, and switches to Microsoft 365 as soon as IT completes the checklist in 1J. Both stand-ins are marked <b>replace before go-live</b>, and production refuses to start with them.",
+     "<b>Microsoft 365 بعد بيئة الاختبار مباشرة (D-108، D-109).</b> شيفرة Entra وGraph الفعلية مكتوبة ومختبرة. وتبدأ بيئة الاختبار ببديلين مؤقتين (دخول تجريبي، وصندوق بريد صادر داخل التطبيق) لهما الواجهات نفسها، ثم تنتقل إلى Microsoft 365 حالما تُتم تقنية المعلومات قائمة المرحلة 1J. وكلا البديلين موسوم بعبارة <b>يُستبدل قبل الإطلاق</b>، وترفض بيئة الإنتاج أن تبدأ بأي منهما."),
     ("<b>Portable hosting (D-15, D-108).</b> Railway now, AWS later: one Docker image, plain PostgreSQL, S3-compatible storage, every setting in environment variables, no Railway-only features.",
      "<b>استضافة قابلة للنقل (D-15، D-108).</b> Railway الآن وAWS لاحقًا: صورة Docker واحدة، وPostgreSQL عادية، وتخزين متوافق مع S3، وكل الإعدادات في متغيرات البيئة، ولا ميزات خاصة بـ Railway."),
     ("<b>Screens with the API.</b> Phone screens for each flow are built in the same phase as its API, so the G-5 timings are proven early. GodUI is used where it has a component, plain shadcn/ui otherwise, all skinned with the Almiras tokens set up in 1A (D-57).",
@@ -85,9 +85,9 @@ PHASES = [
     {
         "id": "1B", "release": "R1",
         "title": ("Staging on Railway, with stand-ins for Microsoft 365", "بيئة الاختبار على Railway ببدائل مؤقتة عن Microsoft 365"),
-        "goal": ("The system runs on a Railway staging environment from the same portable image that will later run on AWS. Until Microsoft 365 is connected (1J), it signs in and sends email through stand-ins behind the same interfaces (D-108).",
+        "goal": ("The system runs on a Railway staging environment from the same portable image that will later run on AWS. Until Microsoft 365 is connected right after (1J, D-109), it signs in and sends email through stand-ins behind the same interfaces (D-108).",
                  "يعمل النظام على بيئة اختبار في Railway من الصورة نفسها القابلة للنقل التي تعمل لاحقًا على AWS. وحتى يُربط بـ Microsoft 365 ‏(1J) يعمل الدخول والبريد ببدائل مؤقتة لها الواجهات نفسها (D-108)."),
-        "depends": ("1A, and Mohamed's go-ahead to create the Railway project (see the Railway set-up below).", "1A، وموافقة محمد على إنشاء مشروع Railway (انظر إعداد Railway أدناه)."),
+        "depends": ("1A, and Mohamed's go-ahead to create the Railway project (D-109; see the Railway set-up below).", "1A، وموافقة محمد على إنشاء مشروع Railway ‏(D-109، وانظر إعداد Railway أدناه)."),
         "scope": [
             ("<b>Replace before go-live:</b> dev sign-in (AUTH_PROVIDER=dev) behind the same session and role model as the Entra sign-in: registered users only, a shared staging passphrase, and the same new-device email code. Built 7 Dec 2026.",
              "<b>يُستبدل قبل الإطلاق:</b> الدخول التجريبي (AUTH_PROVIDER=dev) بنموذج الجلسات والأدوار نفسه الذي يستخدمه الدخول عبر Entra: للمستخدمين المسجّلين فقط، وبعبارة مرور مشتركة لبيئة الاختبار، وبرمز البريد نفسه للجهاز الجديد. بُني في 7 ديسمبر 2026."),
@@ -114,6 +114,40 @@ PHASES = [
         "demo": ("Mohamed signs in on staging from his phone in Arabic, using the stand-ins.", "يدخل محمد إلى بيئة الاختبار من جواله بالعربية، بالبدائل المؤقتة."),
         "needs": [
             ("Go-ahead to create the Railway project as described below (nothing is created on Railway without it).", "الموافقة على إنشاء مشروع Railway كما هو موصوف أدناه (لا يُنشأ شيء على Railway دونها)."),
+        ],
+    },
+    {
+        "id": "1J", "release": "R1, R2",
+        "title": ("Connect Microsoft 365", "الربط مع Microsoft 365"),
+        "goal": ("Right after staging is live on Railway, switch sign-in and email from the stand-ins to the group's Microsoft 365 tenant (D-109). The code is already written and tested; this phase is configuration, linking users and checks.",
+                 "بعد أن تعمل بيئة الاختبار على Railway مباشرة، يُنقل الدخول والبريد من البدائل المؤقتة إلى حساب Microsoft 365 للمجموعة (D-109). الشيفرة مكتوبة ومختبرة، وهذه المرحلة إعداد، وربط للمستخدمين، وفحوص."),
+        "depends": ("1B (staging live on Railway), and IT completing steps 1 to 4. Runs before 1C; the build phases after it run on Microsoft 365 (D-109).", "1B (بيئة الاختبار تعمل على Railway)، وإتمام تقنية المعلومات للخطوات من 1 إلى 4. وتسبق 1C، فتعمل مراحل البناء بعدها على Microsoft 365 ‏(D-109)."),
+        "scope": [
+            ("1. IT creates the sign-in app registration in Entra ID: single tenant, redirect URIs https://staging-address/auth/callback and https://erp.almiras.com/auth/callback, ID token with email, preferred_username and amr. Gives us the tenant ID and client ID; the client credential goes straight into Railway's secret store.",
+             "1. تُنشئ تقنية المعلومات تسجيل تطبيق الدخول في Entra ID: لمستأجر واحد، وروابط العودة https://عنوان-بيئة-الاختبار/auth/callback وhttps://erp.almiras.com/auth/callback، ورمز هوية يحمل email وpreferred_username وamr. وتعطينا معرّف المستأجر ومعرّف التطبيق، ويدخل سر التطبيق مباشرة في خزنة Railway."),
+            ("2. IT creates a Conditional Access policy that requires MFA for this app (PG-8).",
+             "2. تُنشئ تقنية المعلومات سياسة وصول مشروط تفرض التحقق متعدد العوامل على هذا التطبيق (PG-8)."),
+            ("3. IT creates the shared mailboxes erp@, pr@ and store@almiras.com, with no delegates.",
+             "3. تُنشئ تقنية المعلومات صناديق البريد المشتركة erp@ وpr@ وstore@almiras.com، دون مفوَّضين."),
+            ("4. IT creates a second app registration for mail with a certificate (no secret), and grants Mail.Send only through Exchange Online RBAC for Applications, scoped to those three mailboxes. Mail.Send is never consented in Entra.",
+             "4. تُنشئ تقنية المعلومات تسجيل تطبيق ثانيًا للبريد بشهادة (دون سر)، وتمنحه صلاحية Mail.Send عبر RBAC for Applications في Exchange Online فقط، محصورة في الصناديق الثلاثة. ولا تُمنح Mail.Send بموافقة في Entra أبدًا."),
+            ("5. We run the cut-over once (cli/cutover-m365: ends every session and trusted device from the dev sign-in and deletes the test mail), set ENTRA_* and GRAPH_* on staging, switch AUTH_PROVIDER=entra and MAIL_TRANSPORT=graph, and remove DEV_SIGNIN_SECRET. The server refuses to start on Microsoft 365 until the cut-over has run (D108-SEC-03).",
+             "5. نشغّل أمر الانتقال مرة واحدة (cli/cutover-m365: ينهي كل جلسة وكل جهاز معتمد من الدخول التجريبي، ويحذف البريد التجريبي)، ثم نضبط متغيرات ENTRA_* وGRAPH_* على بيئة الاختبار، ونحوّل AUTH_PROVIDER إلى entra وMAIL_TRANSPORT إلى graph، ونحذف DEV_SIGNIN_SECRET. ولا يبدأ الخادم على Microsoft 365 قبل تشغيل أمر الانتقال (D108-SEC-03)."),
+            ("6. The super admin links each registered user to their Microsoft 365 account through directory search, built in this phase: it sets the tenant ID and object ID, shows the account's UPN next to the stored email and requires them to match, is audited, and the user confirms with a code to the stored email on first sign-in. Never linked automatically by email (D108-SEC-04).",
+             "6. يربط المشرف العام كل مستخدم مسجّل بحسابه في Microsoft 365 عبر البحث في الدليل، وتُبنى أداته في هذه المرحلة: تضبط معرّف المستأجر ومعرّف الحساب، وتعرض اسم الدخول (UPN) بجانب البريد المحفوظ وتشترط تطابقهما، ويُسجَّل الربط في التدقيق، ويؤكد المستخدم برمز يصل إلى بريده المحفوظ عند أول دخول. ولا ربط تلقائي بالبريد أبدًا (D108-SEC-04)."),
+            ("7. Checks: real tokens carry amr with mfa; a send from a mailbox outside the scope is refused; no copy in Sent Items; disabled accounts lose access overnight. From the 1A review: move the sign-in app to a certificate (private_key_jwt).",
+             "7. الفحوص: الرموز الفعلية تحمل amr بقيمة mfa، ويُرفض الإرسال من صندوق خارج النطاق، ولا نسخة في «العناصر المرسلة»، ويفقد الحساب الموقوف صلاحيته خلال الليل. ومن مراجعة 1A: نقل تطبيق الدخول إلى شهادة (private_key_jwt)."),
+        ],
+        "prd": "PLT-01, PLT-02, PLT-04 (directory), PLT-10, SEC-04",
+        "exit": [
+            ("Mohamed signs in on staging with his Microsoft 365 account; an unregistered colleague is refused.", "يدخل محمد إلى بيئة الاختبار بحساب Microsoft 365، ويُرفض زميل غير مسجّل."),
+            ("The device code arrives from erp@ and no copy stays in its Sent Items.", "يصل رمز الجهاز من erp@ ولا تبقى منه نسخة في «العناصر المرسلة»."),
+            ("Production starts only with AUTH_PROVIDER=entra and MAIL_TRANSPORT=graph.", "لا تبدأ بيئة الإنتاج إلا بـ AUTH_PROVIDER=entra وMAIL_TRANSPORT=graph."),
+        ],
+        "tests": [("The Entra and Graph tests already in CI, plus the checks in step 7 on staging.", "اختبارات Entra وGraph الموجودة في التكامل المستمر، وفحوص الخطوة 7 على بيئة الاختبار.")],
+        "demo": ("The same staging app, now signing in with Microsoft 365 and sending real email from the function mailboxes.", "تطبيق بيئة الاختبار نفسه، يدخل الآن عبر Microsoft 365 ويرسل بريدًا فعليًا من صناديق الوظائف."),
+        "needs": [
+            ("IT time for steps 1 to 4 now; back from IT: the tenant ID, the sign-in client ID and the mail client ID (not secret, can be sent in chat). The client secret, certificate and private key go straight into Railway variables, never into chat or the repository.", "وقت تقنية المعلومات للخطوات من 1 إلى 4 الآن، ونحتاج منها: معرّف المستأجر، ومعرّف تطبيق الدخول، ومعرّف تطبيق البريد (ليست سرية، ويمكن إرسالها في المحادثة). أما سر التطبيق والشهادة والمفتاح الخاص فتدخل مباشرة في متغيرات Railway، ولا تدخل المحادثة ولا المستودع."),
         ],
     },
     {
@@ -206,7 +240,7 @@ PHASES = [
         "id": "1F", "release": "R1",
         "title": ("Store go-live (R1, Lizam)", "إطلاق المستودع (R1، لزام)"),
         "goal": ("Lizam's store works in the system for real.", "يعمل مستودع لزام في النظام فعليًا."),
-        "depends": ("1A to 1E, and Microsoft 365 connected (1J; PG-13).", "المراحل من 1A إلى 1E، والربط مع Microsoft 365 ‏(1J، وانظر PG-13)."),
+        "depends": ("1A to 1E, and Microsoft 365 connected (1J).", "المراحل من 1A إلى 1E، والربط مع Microsoft 365 ‏(1J)."),
         "scope": [
             ("Production at erp.almiras.com with its own secrets and seal keys.", "بيئة الإنتاج بعنوان erp.almiras.com بأسرارها ومفاتيح ختمها."),
             ("Security review of R1; fixes for every critical and high finding.", "مراجعة أمنية لـ R1، ومعالجة كل ملاحظة حرجة أو عالية."),
@@ -281,7 +315,7 @@ PHASES = [
         "id": "1I", "release": "R2",
         "title": ("Collection, offline and request go-live (R2)", "الاستلام والعمل دون اتصال وإطلاق الطلبات (R2)"),
         "goal": ("Reserved materials are collected, requests close, site applicants work offline, and purchase requests go live at Lizam.", "تُستلم المواد المحجوزة، وتُغلق الطلبات، ويعمل مقدّمو الطلبات في المواقع دون اتصال، وتُطلق طلبات الشراء في لزام."),
-        "depends": ("1E and 1H; Microsoft 365 connected (1J) before the R2 go-live.", "1E و1H، والربط مع Microsoft 365 ‏(1J) قبل إطلاق R2."),
+        "depends": ("1E and 1H.", "1E و1H."),
         "scope": [
             ("Material issue notes from reservations; closing requests (T-11).", "إيصالات الصرف من الحجوزات، وإغلاق الطلبات (T-11)."),
             ("Reservation clock: day-10 reminder, day-14 Not collected, three choices with at most two re-reservations, automatic release 7 days later, store manager release with reason.", "مدة الحجز: تذكير في اليوم العاشر، و«لم يُستلم» في اليوم الرابع عشر، وثلاثة خيارات مع إعادة الحجز مرتين على الأكثر، والإفراج التلقائي بعد سبعة أيام، والإفراج بقرار أمين المستودع مع السبب."),
@@ -300,40 +334,6 @@ PHASES = [
         "demo": ("A site applicant writes a request offline, signs it back in signal, and collects the reserved materials the next day.", "يكتب مقدّم طلب في الموقع طلبه دون اتصال، ويوقّعه حين تعود التغطية، ويستلم المواد المحجوزة في اليوم التالي."),
         "needs": [
             ("Cutover rule for paper requests in progress and the starting number (PG-11).", "قاعدة الانتقال للطلبات الورقية الجارية ورقم البداية (PG-11)."),
-        ],
-    },
-    {
-        "id": "1J", "release": "R1, R2",
-        "title": ("Connect Microsoft 365", "الربط مع Microsoft 365"),
-        "goal": ("Once the system is built and running, switch sign-in and email from the stand-ins to the group's Microsoft 365 tenant (D-108). The code is already written and tested; this phase is configuration, linking users and checks.",
-                 "حين يكتمل النظام ويعمل، يُنقل الدخول والبريد من البدائل المؤقتة إلى حساب Microsoft 365 للمجموعة (D-108). الشيفرة مكتوبة ومختبرة، وهذه المرحلة إعداد، وربط للمستخدمين، وفحوص."),
-        "depends": ("The system built and running on staging (1A to 1I). Each go-live (1F, and R2 in 1I) needs it done first; see PG-13.", "اكتمال النظام وعمله على بيئة الاختبار (من 1A إلى 1I). ويسبق كلَّ إطلاق (1F، وR2 في 1I)، انظر PG-13."),
-        "scope": [
-            ("1. IT creates the sign-in app registration in Entra ID: single tenant, redirect URIs https://staging-address/auth/callback and https://erp.almiras.com/auth/callback, ID token with email, preferred_username and amr. Gives us the tenant ID and client ID; the client credential goes straight into Railway's secret store.",
-             "1. تُنشئ تقنية المعلومات تسجيل تطبيق الدخول في Entra ID: لمستأجر واحد، وروابط العودة https://عنوان-بيئة-الاختبار/auth/callback وhttps://erp.almiras.com/auth/callback، ورمز هوية يحمل email وpreferred_username وamr. وتعطينا معرّف المستأجر ومعرّف التطبيق، ويدخل سر التطبيق مباشرة في خزنة Railway."),
-            ("2. IT creates a Conditional Access policy that requires MFA for this app (PG-8).",
-             "2. تُنشئ تقنية المعلومات سياسة وصول مشروط تفرض التحقق متعدد العوامل على هذا التطبيق (PG-8)."),
-            ("3. IT creates the shared mailboxes erp@, pr@ and store@almiras.com, with no delegates.",
-             "3. تُنشئ تقنية المعلومات صناديق البريد المشتركة erp@ وpr@ وstore@almiras.com، دون مفوَّضين."),
-            ("4. IT creates a second app registration for mail with a certificate (no secret), and grants Mail.Send only through Exchange Online RBAC for Applications, scoped to those three mailboxes. Mail.Send is never consented in Entra.",
-             "4. تُنشئ تقنية المعلومات تسجيل تطبيق ثانيًا للبريد بشهادة (دون سر)، وتمنحه صلاحية Mail.Send عبر RBAC for Applications في Exchange Online فقط، محصورة في الصناديق الثلاثة. ولا تُمنح Mail.Send بموافقة في Entra أبدًا."),
-            ("5. We run the cut-over once (cli/cutover-m365: ends every session and trusted device from the dev sign-in and deletes the test mail), set ENTRA_* and GRAPH_* on staging, switch AUTH_PROVIDER=entra and MAIL_TRANSPORT=graph, and remove DEV_SIGNIN_SECRET. The server refuses to start on Microsoft 365 until the cut-over has run (D108-SEC-03).",
-             "5. نشغّل أمر الانتقال مرة واحدة (cli/cutover-m365: ينهي كل جلسة وكل جهاز معتمد من الدخول التجريبي، ويحذف البريد التجريبي)، ثم نضبط متغيرات ENTRA_* وGRAPH_* على بيئة الاختبار، ونحوّل AUTH_PROVIDER إلى entra وMAIL_TRANSPORT إلى graph، ونحذف DEV_SIGNIN_SECRET. ولا يبدأ الخادم على Microsoft 365 قبل تشغيل أمر الانتقال (D108-SEC-03)."),
-            ("6. The super admin links each registered user to their Microsoft 365 account through directory search, built in this phase: it sets the tenant ID and object ID, shows the account's UPN next to the stored email and requires them to match, is audited, and the user confirms with a code to the stored email on first sign-in. Never linked automatically by email (D108-SEC-04).",
-             "6. يربط المشرف العام كل مستخدم مسجّل بحسابه في Microsoft 365 عبر البحث في الدليل، وتُبنى أداته في هذه المرحلة: تضبط معرّف المستأجر ومعرّف الحساب، وتعرض اسم الدخول (UPN) بجانب البريد المحفوظ وتشترط تطابقهما، ويُسجَّل الربط في التدقيق، ويؤكد المستخدم برمز يصل إلى بريده المحفوظ عند أول دخول. ولا ربط تلقائي بالبريد أبدًا (D108-SEC-04)."),
-            ("7. Checks: real tokens carry amr with mfa; a send from a mailbox outside the scope is refused; no copy in Sent Items; disabled accounts lose access overnight. From the 1A review: move the sign-in app to a certificate (private_key_jwt).",
-             "7. الفحوص: الرموز الفعلية تحمل amr بقيمة mfa، ويُرفض الإرسال من صندوق خارج النطاق، ولا نسخة في «العناصر المرسلة»، ويفقد الحساب الموقوف صلاحيته خلال الليل. ومن مراجعة 1A: نقل تطبيق الدخول إلى شهادة (private_key_jwt)."),
-        ],
-        "prd": "PLT-01, PLT-02, PLT-04 (directory), PLT-10, SEC-04",
-        "exit": [
-            ("Mohamed signs in on staging with his Microsoft 365 account; an unregistered colleague is refused.", "يدخل محمد إلى بيئة الاختبار بحساب Microsoft 365، ويُرفض زميل غير مسجّل."),
-            ("The device code arrives from erp@ and no copy stays in its Sent Items.", "يصل رمز الجهاز من erp@ ولا تبقى منه نسخة في «العناصر المرسلة»."),
-            ("Production starts only with AUTH_PROVIDER=entra and MAIL_TRANSPORT=graph.", "لا تبدأ بيئة الإنتاج إلا بـ AUTH_PROVIDER=entra وMAIL_TRANSPORT=graph."),
-        ],
-        "tests": [("The Entra and Graph tests already in CI, plus the checks in step 7 on staging.", "اختبارات Entra وGraph الموجودة في التكامل المستمر، وفحوص الخطوة 7 على بيئة الاختبار.")],
-        "demo": ("The same staging app, now signing in with Microsoft 365 and sending real email from the function mailboxes.", "تطبيق بيئة الاختبار نفسه، يدخل الآن عبر Microsoft 365 ويرسل بريدًا فعليًا من صناديق الوظائف."),
-        "needs": [
-            ("At that point only: IT time for steps 1 to 4, and the tenant ID and client IDs.", "في حينه فقط: وقت تقنية المعلومات للخطوات من 1 إلى 4، ومعرّف المستأجر ومعرّفا التطبيقين."),
         ],
     },
 ]
@@ -430,6 +430,8 @@ RAILWAY = [
      "<b>النشر.</b> تتابع الخدمتان الفرع <code>claude/phase1-build</code> (ثم <code>main</code> لاحقًا). وتُولَّد الأسرار بالأمر <code>openssl rand -base64 48</code> وتُكتب في Railway وحدها، ولا تدخل المستودع ولا المحادثة. وتبقى متغيرات MIGRATION_* على خدمة الترحيل وحدها، ولا توضع أبدًا في المتغيرات المشتركة. وتبقى بيئات طلبات الدمج في Railway معطلة، لأنها تنسخ بيئة الاختبار ودخولها التجريبي (D108-SEC-06)."),
     ("<b>First user.</b> Run <code>node app/api/dist/src/cli/create-user.js - mohamed@almiras.com \"Mohamed\"</code> once in the web service to register Mohamed as super admin by email (linked to Microsoft 365 in 1J).",
      "<b>أول مستخدم.</b> يُشغَّل <code>node app/api/dist/src/cli/create-user.js - mohamed@almiras.com \"Mohamed\"</code> مرة واحدة في خدمة الواجهة لتسجيل محمد مشرفًا عامًا ببريده (ويُربط بحسابه في Microsoft 365 في 1J)."),
+    ("<b>Files.</b> One S3-compatible Railway bucket for staging working files, used from 1C; its keys are scoped to that bucket. Sealed files and backups go to the off-platform bucket instead (1C).",
+     "<b>الملفات.</b> حاوية تخزين واحدة متوافقة مع S3 في Railway لملفات العمل في بيئة الاختبار، تُستخدم من 1C، ومفاتيحها محصورة فيها. أما الملفات المختومة والنسخ الاحتياطية فتذهب إلى الحاوية الخارجية (1C)."),
     ("<b>Before go-live.</b> Pin the Docker base image by digest (D108-SEC-09); add a retention job for the test mail table (D108-SEC-08).",
      "<b>قبل الإطلاق.</b> تثبيت صورة Docker الأساسية بمعرّفها (D108-SEC-09)، وإضافة مهمة حذف دوري لجدول البريد التجريبي (D108-SEC-08)."),
     ("<b>Moving to AWS later.</b> The same image runs on ECS or App Runner, the database on RDS for PostgreSQL 16, files on S3; only the environment variables change.",

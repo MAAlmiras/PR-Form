@@ -90,7 +90,7 @@ footer{color:var(--ink-muted);font-size:14px;margin-top:48px}
   </div>
   <h1><span class="en" lang="en">Plan gate review</span><span class="ar" lang="ar" dir="rtl">مراجعة بوابة الخطة</span></h1>
   <p class="en" lang="en">Senior full-stack engineer, cybersecurity auditor and product manager reviews of PRD v0.2 and the phase 1 plan, what was applied, and the questions for Mohamed.</p><p class="ar" lang="ar" dir="rtl">مراجعة المهندس الأول ومدقق الأمن السيبراني ومدير المنتج للنسخة 0.2 من وثيقة المتطلبات ولخطة المرحلة الأولى، وما طُبّق منها، والأسئلة الموجهة إلى محمد.</p>
-  <div class="meta"><span><span class="en" lang="en">Status</span><span class="ar" lang="ar" dir="rtl">الحالة</span> <b><span class="en" lang="en">Findings applied, 12 questions open</span><span class="ar" lang="ar" dir="rtl">طُبّقت الملاحظات، و12 سؤالًا مفتوحًا</span></b></span><span><span class="en" lang="en">Date</span><span class="ar" lang="ar" dir="rtl">التاريخ</span> <b><span class="en" lang="en">7 Dec 2026</span><span class="ar" lang="ar" dir="rtl">7 ديسمبر 2026</span></b></span></div>
+  <div class="meta"><span><span class="en" lang="en">Status</span><span class="ar" lang="ar" dir="rtl">الحالة</span> <b><span class="en" lang="en">Findings applied, 11 questions open</span><span class="ar" lang="ar" dir="rtl">طُبّقت الملاحظات، و11 سؤالًا مفتوحًا</span></b></span><span><span class="en" lang="en">Date</span><span class="ar" lang="ar" dir="rtl">التاريخ</span> <b><span class="en" lang="en">7 Dec 2026</span><span class="ar" lang="ar" dir="rtl">7 ديسمبر 2026</span></b></span></div>
   
   <nav class="docnav" aria-label="Project documents"><a href="concept.html"><span class="en" lang="en">Concept board</span><span class="ar" lang="ar" dir="rtl">لوحة المفهوم</span></a><a href="prd.html"><span class="en" lang="en">PRD: phase 1</span><span class="ar" lang="ar" dir="rtl">وثيقة المتطلبات: المرحلة الأولى</span></a><a href="review-prd-v0.1.html"><span class="en" lang="en">PRD review</span><span class="ar" lang="ar" dir="rtl">مراجعة الوثيقة</span></a><a href="plan-phase1.html"><span class="en" lang="en">Implementation plan</span><span class="ar" lang="ar" dir="rtl">خطة التنفيذ</span></a><a href="review-plan-gate.html" aria-current=page><span class="en" lang="en">Plan gate review</span><span class="ar" lang="ar" dir="rtl">مراجعة بوابة الخطة</span></a><a href="review-build-1a.html"><span class="en" lang="en">Build 1A review</span><span class="ar" lang="ar" dir="rtl">مراجعة البناء 1A</span></a><a href="process-procurement.html"><span class="en" lang="en">Process maps</span><span class="ar" lang="ar" dir="rtl">مخططات الإجراءات</span></a><a href="stakeholders.html"><span class="en" lang="en">Stakeholders</span><span class="ar" lang="ar" dir="rtl">أصحاب العلاقة</span></a></nav>
 </div></header>
@@ -238,8 +238,8 @@ written in as <strong>working defaults</strong> and listed below as PG-1 to PG-1
 </tr>
 <tr>
 <td>PG-13</td>
-<td>Microsoft 365 is connected last (D-108), but the store goes live first (PG-1). Does the store go-live wait until everything is built, or do we connect Microsoft 365 just before the store go-live?</td>
-<td>Connect Microsoft 365 just before the store go-live (R1), once the store part is built and running on staging; requests follow on the same connection.</td>
+<td>When is Microsoft 365 connected?</td>
+<td>Answered by D-109 on 7 Dec: right after staging is live on Railway, before the remaining build phases. No answer needed.</td>
 </tr>
 </tbody>
 </table>
@@ -876,8 +876,8 @@ written in as <strong>working defaults</strong> and listed below as PG-1 to PG-1
 </tr>
 <tr>
 <td>PG-13</td>
-<td>يأتي الربط مع Microsoft 365 أخيرًا (<bdi class="rid">D-108</bdi>)، أما إطلاق المستودع فأولًا (<bdi class="rid">PG-1</bdi>). هل ينتظر إطلاق المستودع اكتمال النظام كله، أم نربط Microsoft 365 قبيل إطلاق المستودع؟</td>
-<td>نربط Microsoft 365 قبيل إطلاق المستودع (R1)، بعد أن يكتمل جزء المستودع ويعمل على بيئة الاختبار، ثم تلحق الطلبات على الربط نفسه.</td>
+<td>متى يُربط النظام بـ Microsoft 365؟</td>
+<td>أجاب عنه <bdi class="rid">D-109</bdi> في 7 ديسمبر: بعد أن تعمل بيئة الاختبار على Railway مباشرة، قبل بقية مراحل البناء. لا حاجة إلى جواب.</td>
 </tr>
 </tbody>
 </table>

@@ -359,7 +359,7 @@ def build_plan_review() -> str:
     return page("review-plan-gate.html", RP.TITLE,
                 ("Senior full-stack engineer, cybersecurity auditor and product manager reviews of PRD v0.2 and the phase 1 plan, what was applied, and the questions for Mohamed.",
                  "مراجعة المهندس الأول ومدقق الأمن السيبراني ومدير المنتج للنسخة 0.2 من وثيقة المتطلبات ولخطة المرحلة الأولى، وما طُبّق منها، والأسئلة الموجهة إلى محمد."),
-                [("Status", "الحالة", L("Findings applied, 12 questions open", "طُبّقت الملاحظات، و12 سؤالًا مفتوحًا")), ("Date", "التاريخ", L(*RP.DATE))],
+                [("Status", "الحالة", L("Findings applied, 11 questions open", "طُبّقت الملاحظات، و11 سؤالًا مفتوحًا")), ("Date", "التاريخ", L(*RP.DATE))],
                 f'<div class="en prd-body" lang="en">{en}</div><div class="ar prd-body" lang="ar" dir="rtl">{rid(ar)}</div>', extra_head=extra)
 
 
