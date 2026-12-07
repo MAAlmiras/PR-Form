@@ -278,6 +278,8 @@ DECIDED = [
      "إيصالات المستودع: يفتح رمز بريد واحد نافذة توقيع مدتها ربع ساعة، يوقّع خلالها أمين المستودع عدة إيصالات استلام وصرف متتالية. (جواب Q-61.)", "Chat, 7 Dec", "المحادثة، 7 ديسمبر"),
     ("D-107", "Stock counts and stock adjustments move to phase 2, including who approves adjustments. (Answers Q-62; revises D-86.)",
      "ينتقل الجرد وتسويات المخزون إلى المرحلة الثانية، ومعهما تحديد من يعتمد التسويات. (جواب Q-62، ويعدّل D-86.)", "Chat, 7 Dec", "المحادثة، 7 ديسمبر"),
+    ("D-108", "Microsoft 365 setup (Entra app registration, mailboxes, Graph permissions) comes later. Until then the build uses stand-ins behind the same interfaces: a development sign-in and an email outbox you can read in the app. Hosting starts on Railway (D-15) and is kept portable for the later move to AWS: Docker images, plain Postgres, S3-compatible storage, settings in environment variables, and no Railway-only features.",
+     "إعداد Microsoft 365 (تسجيل التطبيق في Entra، وصناديق البريد، وصلاحيات Graph) يأتي لاحقًا. وحتى ذلك الحين نستخدم بدائل مؤقتة بالواجهات نفسها: دخول تجريبي للتطوير، وصندوق صادر للبريد يُقرأ من داخل التطبيق. وتبدأ الاستضافة على Railway (D-15)، ونبنيها قابلة للنقل إلى AWS لاحقًا: حاويات Docker، وPostgres عادية، وتخزين متوافق مع S3، والإعدادات في متغيرات البيئة، ودون الاعتماد على أي ميزة خاصة بـ Railway.", "Chat, 7 Dec", "المحادثة، 7 ديسمبر"),
 ]
 
 # (id, en, ar, if_wrong_en, if_wrong_ar)
