@@ -1,0 +1,80 @@
+/** Builds the Fastify app: one API holding the platform, procurement and store modules (PRD section 14). */
+import cookie from "@fastify/cookie";
+import helmet from "@fastify/helmet";
+import Fastify, { type FastifyError, type FastifyInstance } from "fastify";
+import { sql } from "kysely";
+import type { Config } from "./config.js";
+import type { Databases } from "./shared/db.js";
+import type { MailTransport } from "./shared/mail.js";
+import { registerAdminRoutes } from "./modules/platform/admin.js";
+import { type PlatformDeps, registerAuthHooks, registerAuthRoutes } from "./modules/platform/auth.js";
+
+export interface AppDeps {
+  config: Config;
+  dbs: Databases;
+  mail: MailTransport;
+  now?: () => Date;
+}
+
+/** Never log query strings (OIDC codes), cookies or tokens (SEC2, log redaction). */
+const serializers = {
+  req(req: { method: string; url: string; id: string }) {
+    return { method: req.method, path: req.url.split("?")[0], id: req.id };
+  },
+};
+
+export async function buildApp(d: AppDeps): Promise<FastifyInstance> {
+  const app = Fastify({
+    logger:
+      d.config.LOG_LEVEL === "silent"
+        ? false
+        : { level: d.config.LOG_LEVEL, serializers, redact: { paths: ["req.headers.cookie", "req.headers.authorization", 'req.headers["x-csrf-token"]', 'res.headers["set-cookie"]'], remove: true } },
+    trustProxy: d.config.TRUST_PROXY,
+    bodyLimit: 1_048_576,
+    genReqId: () => crypto.randomUUID(),
+  });
+
+  await app.register(helmet, {
+    contentSecurityPolicy: {
+      directives: {
+        defaultSrc: ["'self'"],
+        scriptSrc: ["'self'"],
+        styleSrc: ["'self'"],
+        imgSrc: ["'self'", "data:", "blob:"],
+        connectSrc: ["'self'"],
+        frameAncestors: ["'none'"],
+        formAction: ["'self'", "https://login.microsoftonline.com"],
+        objectSrc: ["'none'"],
+        baseUri: ["'none'"],
+      },
+    },
+    referrerPolicy: { policy: "no-referrer" },
+    crossOriginResourcePolicy: { policy: "same-origin" },
+    strictTransportSecurity: { maxAge: 31_536_000, includeSubDomains: true },
+  });
+  await app.register(cookie);
+
+  const deps: PlatformDeps = { config: d.config, dbs: d.dbs, mail: d.mail, now: d.now ?? (() => new Date()) };
+
+  app.get("/health", async () => ({ status: "ok" }));
+  app.get("/ready", async (_req, reply) => {
+    try {
+      await Promise.all([sql`select 1`.execute(d.dbs.platform), sql`select 1`.execute(d.dbs.procurement), sql`select 1`.execute(d.dbs.store)]);
+      return { status: "ready" };
+    } catch {
+      return reply.code(503).send({ status: "not_ready" });
+    }
+  });
+
+  registerAuthHooks(app, deps);
+  registerAuthRoutes(app, deps);
+  registerAdminRoutes(app, deps);
+
+  app.setErrorHandler((err: FastifyError, req, reply) => {
+    req.log.error({ err: { message: err.message, code: err.code } }, "request failed");
+    const status = err.statusCode && err.statusCode < 500 ? err.statusCode : 500;
+    return reply.code(status).send({ error: status === 500 ? "internal" : "bad_request", message: status === 500 ? "Something went wrong." : err.message });
+  });
+
+  return app;
+}

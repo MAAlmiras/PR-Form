@@ -4,3 +4,9 @@ prototype/pdf/sample.html
 __pycache__/
 node_modules/
 .venv/
+dist/
+.env
+.env.*
+!.env.example
+app/api/.dev-mail/
+coverage/

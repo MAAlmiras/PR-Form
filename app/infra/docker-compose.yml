@@ -1,0 +1,27 @@
+# Local stack for development. Not used in staging or production (Railway).
+# Copy app/infra/.env.example to app/infra/.env and fill in local-only passwords first.
+name: almiras-erp
+services:
+  postgres:
+    image: postgres:16.10
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set in app/infra/.env}
+    ports: ["127.0.0.1:5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres"]
+      interval: 5s
+  minio:   # S3-compatible storage, used from build phase 1C
+    image: minio/minio:RELEASE.2025-09-07T16-13-09Z
+    command: server /data --console-address :9001
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:?set in app/infra/.env}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?set in app/infra/.env}
+    ports: ["127.0.0.1:9000:9000", "127.0.0.1:9001:9001"]
+    volumes: [miniodata:/data]
+  clamav:  # malware scanner, used from build phase 1C
+    image: clamav/clamav:1.4.3
+    ports: ["127.0.0.1:3310:3310"]
+volumes:
+  pgdata:
+  miniodata:
