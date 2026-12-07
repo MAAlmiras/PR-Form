@@ -15,7 +15,8 @@
     "test": "vitest run",
     "migrate:dist": "node dist/src/cli/migrate.js",
     "bootstrap-db:dist": "node dist/src/cli/bootstrap-db.js",
-    "create-user:dist": "node dist/src/cli/create-user.js"
+    "create-user:dist": "node dist/src/cli/create-user.js",
+    "cutover-m365:dist": "node dist/src/cli/cutover-m365.js"
   },
   "dependencies": {
     "@almiras/contracts": "workspace:*",

@@ -68,6 +68,7 @@ describe("landing after sign-in (PLT-05)", () => {
 
 describe("configuration", () => {
   const base = {
+    APP_ENV: "local",
     APP_BASE_URL: "https://erp.almiras.com",
     DATABASE_URL_PLATFORM: "x", DATABASE_URL_PROCUREMENT: "x", DATABASE_URL_STORE: "x",
     SESSION_SECRETS: "a".repeat(32), DEVICE_SECRETS: "b".repeat(32), CODE_PEPPERS: "c".repeat(32),

@@ -1,7 +1,8 @@
 /**
  * Email transports (D-108): memory (tests), dev-file (local, app/api/.dev-mail/, git-ignored), outbox
  * (staging stand-in, readable in the app) and Microsoft Graph (graph-mail.ts, production).
- * Codes are sent directly, never through the outbox, so no code is ever stored in plain text (SEC2-05).
+ * Codes are sent directly, never through the event outbox. The in-app mail outbox (staging stand-in) does
+ * store codes in clear, which is why production refuses it and the cut-over deletes its rows (D108-SEC-08).
  */
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";

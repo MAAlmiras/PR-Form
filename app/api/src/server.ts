@@ -5,11 +5,13 @@ import { closeDatabases, type EventTables, openDatabases } from "./shared/db.js"
 import type { Kysely } from "kysely";
 import { dispatchOutbox } from "./shared/events.js";
 import { mailTransportFor } from "./shared/mail-factory.js";
+import { startupGuards } from "./modules/platform/startup-guards.js";
 
 const config = loadConfig();
 const dbs = openDatabases({ platform: config.DATABASE_URL_PLATFORM, procurement: config.DATABASE_URL_PROCUREMENT, store: config.DATABASE_URL_STORE });
 const mail = mailTransportFor(config, dbs, join(process.cwd(), ".dev-mail"));
 
+await startupGuards(config, dbs.platform);
 const app = await buildApp({ config, dbs, mail });
 
 // Outbox delivery: one loop per database, never overlapping itself (B1A-ENG-01).

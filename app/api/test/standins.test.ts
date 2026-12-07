@@ -13,6 +13,8 @@ import { buildApp } from "../src/app.js";
 import { loadConfig } from "../src/config.js";
 import { GraphMailTransport } from "../src/shared/graph-mail.js";
 import { mailTransportFor } from "../src/shared/mail-factory.js";
+import { cutoverToMicrosoft365 } from "../src/modules/platform/cutover.js";
+import { startupGuards } from "../src/modules/platform/startup-guards.js";
 import { registerUser } from "../src/modules/platform/users.js";
 import { APP_URL, clock, createTestDb, type TestDb, testConfig } from "./helpers.js";
 
@@ -69,7 +71,8 @@ describe("dev sign-in (D-108)", () => {
     const other = await app.inject({ method: "POST", url: "/auth/dev/sign-in", payload: { email: "applicant@example.test", passphrase: PASS }, headers: { origin: "https://evil.test" } });
     expect(other.statusCode).toBe(403);
     const reasons = (await t.dbs.platform.selectFrom("audit_log").select("details").where("action", "=", "auth.dev_signin.denied").execute()).map((r) => (r.details as { reason: string }).reason);
-    expect(reasons).toEqual(expect.arrayContaining(["bad_passphrase", "user_not_registered"]));
+    // Wrong passphrases go to the app log only (D108-SEC-05); attempts with the right one are audited.
+    expect(reasons).toEqual(["user_not_registered"]);
   });
 
   it("goes through the same device check; the code is read in the in-app mailbox", async () => {
@@ -135,10 +138,23 @@ describe("the stand-ins cannot run in production (D-108)", () => {
     expect(() => loadConfig({ ...base, AUTH_PROVIDER: "dev", DEV_SIGNIN_SECRET: PASS, MAIL_TRANSPORT: "outbox" })).toThrow(/APP_ENV/);
   });
 
+  const staging = { ...base, APP_BASE_URL: "https://staging-erp.up.railway.app" };
   it("staging may run on the stand-ins, with a passphrase", () => {
-    expect(loadConfig({ ...base, APP_ENV: "staging", AUTH_PROVIDER: "dev", DEV_SIGNIN_SECRET: PASS, MAIL_TRANSPORT: "outbox" }).AUTH_PROVIDER).toBe("dev");
-    expect(() => loadConfig({ ...base, APP_ENV: "staging", AUTH_PROVIDER: "dev", MAIL_TRANSPORT: "outbox" })).toThrow(/DEV_SIGNIN_SECRET/);
-    expect(() => loadConfig({ ...base, APP_ENV: "staging", AUTH_PROVIDER: "dev", DEV_SIGNIN_SECRET: "short", MAIL_TRANSPORT: "outbox" })).toThrow();
+    expect(loadConfig({ ...staging, APP_ENV: "staging", AUTH_PROVIDER: "dev", DEV_SIGNIN_SECRET: PASS, MAIL_TRANSPORT: "outbox" }).AUTH_PROVIDER).toBe("dev");
+    expect(() => loadConfig({ ...staging, APP_ENV: "staging", AUTH_PROVIDER: "dev", MAIL_TRANSPORT: "outbox" })).toThrow(/DEV_SIGNIN_SECRET/);
+    expect(() => loadConfig({ ...staging, APP_ENV: "staging", AUTH_PROVIDER: "dev", DEV_SIGNIN_SECRET: "short", MAIL_TRANSPORT: "outbox" })).toThrow();
+  });
+
+  it("the bypasses found in the security check are closed (D108-SEC-01)", () => {
+    const dev = { AUTH_PROVIDER: "dev", DEV_SIGNIN_SECRET: PASS, MAIL_TRANSPORT: "outbox" };
+    // The production address never runs anything but production.
+    expect(() => loadConfig({ ...base, APP_ENV: "staging", ...dev })).toThrow(/production address/);
+    expect(() => loadConfig({ ...base, NODE_ENV: "development", ...dev })).toThrow(/APP_ENV/);
+    expect(() => loadConfig({ ...base, NODE_ENV: "development", APP_ENV: "local", ...dev })).toThrow(/production address/);
+    expect(() => loadConfig({ ...base, NODE_ENV: "test", APP_ENV: "test", ...dev })).toThrow(/production address/);
+    // A mock sign-in provider is accepted only locally or in tests, never in a built image.
+    expect(() => loadConfig({ ...staging, NODE_ENV: "test", APP_ENV: "staging", ...entra, ...graph, OIDC_ISSUER_OVERRIDE: "http://evil" })).toThrow(/OIDC_ISSUER_OVERRIDE/);
+    expect(() => loadConfig({ ...staging, NODE_ENV: "production", APP_ENV: "test", ...entra, ...graph, OIDC_ISSUER_OVERRIDE: "http://evil" })).toThrow();
   });
 });
 
@@ -184,11 +200,54 @@ describe("Microsoft Graph sendMail adapter (SEC-04)", () => {
     expect(body.message.toRecipients[0].emailAddress.address).toBe("user@almiras.com");
   });
 
+  it("concurrent sends share one token request; throttling is retried; unknown senders are refused", async () => {
+    let tokens = 0;
+    let first = true;
+    const f = (async (url: string | URL) => {
+      if (String(url).includes("/token")) {
+        tokens++;
+        await new Promise((r) => setTimeout(r, 10));
+        return new Response(JSON.stringify({ access_token: "tok", expires_in: 3600 }), { status: 200 });
+      }
+      if (first) {
+        first = false;
+        return new Response(null, { status: 429, headers: { "retry-after": "1" } });
+      }
+      return new Response(null, { status: 202 });
+    }) as typeof fetch;
+    const waits: number[] = [];
+    const m = new GraphMailTransport({ tenantId: "t", clientId: "c", certPem, keyPem, fetch: f, allowedSenders: async () => ["erp@almiras.com"], sleep: async (ms) => { waits.push(ms); } });
+    await Promise.all([1, 2, 3].map(() => m.send({ from: "erp@almiras.com", to: "u@almiras.com", subject: "s", text: "t" })));
+    expect(tokens).toBe(1);
+    expect(waits).toEqual([1000]);
+    await expect(m.send({ from: "ceo@almiras.com", to: "u@almiras.com", subject: "s", text: "t" })).rejects.toThrow(/function mailboxes/);
+  });
+
   it("a failed send throws without the message body in the error", async () => {
     const g = fakeGraph(403);
     const m = new GraphMailTransport({ tenantId: "t", clientId: "c", certPem, keyPem, fetch: g.f });
     const err = await m.send({ from: "erp@almiras.com", to: "u@almiras.com", subject: "Code", text: "SECRET-654321", sensitive: true }).catch((e: Error) => e);
     expect(String(err)).toMatch(/403/);
     expect(String(err)).not.toMatch(/654321/);
+  });
+});
+
+describe("start-up guards and the cut-over (D108-SEC-01, D108-SEC-03)", () => {
+  const cfg = (extra: Record<string, string>) =>
+    testConfig(t, { APP_BASE_URL: "https://staging-erp.up.railway.app", ...extra });
+  const graphVars = { MAIL_TRANSPORT: "graph", GRAPH_TENANT_ID: "t", GRAPH_CLIENT_ID: "c", GRAPH_CLIENT_CERT_PEM: "x", GRAPH_CLIENT_KEY_PEM: "x" };
+
+  it("Microsoft 365 sign-in refuses to start while dev sessions or test mail remain; the cut-over clears them", async () => {
+    await expect(startupGuards(cfg({ MAIL_TRANSPORT: "outbox" }), t.dbs.platform)).rejects.toThrow(/dev sign-in are still live/);
+    await expect(startupGuards(cfg({ AUTH_PROVIDER: "dev", DEV_SIGNIN_SECRET: PASS, ...graphVars }), t.dbs.platform)).rejects.toThrow(/test mail is still stored/);
+    const r = await cutoverToMicrosoft365(t.urls.platform.owner);
+    expect(r.messages).toBeGreaterThan(0);
+    await expect(startupGuards(cfg(graphVars), t.dbs.platform)).resolves.toBeUndefined();
+  });
+
+  it("once a production server has started on a database, a stand-in can never start on it", async () => {
+    const prod = testConfig(t, { APP_ENV: "production", APP_BASE_URL: "https://erp.almiras.com", ...graphVars });
+    await startupGuards(prod, t.dbs.platform);
+    await expect(startupGuards(cfg({ AUTH_PROVIDER: "dev", DEV_SIGNIN_SECRET: PASS, MAIL_TRANSPORT: "outbox" }), t.dbs.platform)).rejects.toThrow(/production database/);
   });
 });

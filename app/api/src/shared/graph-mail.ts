@@ -21,12 +21,17 @@ export interface GraphMailOptions {
   now?: () => number;
   authorityHost?: string;
   graphHost?: string;
+  /** Mailboxes this app may send from (the function mailboxes); anything else is refused before Graph. */
+  allowedSenders?: () => Promise<string[]>;
+  /** Waits between retries after throttling; injected in tests. */
+  sleep?: (ms: number) => Promise<void>;
 }
 
 const b64url = (b: Buffer | string) => Buffer.from(b).toString("base64url");
 
 export class GraphMailTransport implements MailTransport {
   private token: { value: string; expiresAt: number } | null = null;
+  private pending: Promise<string> | null = null;
   private readonly f: typeof fetch;
   private readonly now: () => number;
   private readonly certDer: Buffer;
@@ -56,8 +61,16 @@ export class GraphMailTransport implements MailTransport {
     return `${input}.${b64url(sig)}`;
   }
 
-  private async accessToken(): Promise<string> {
-    if (this.token && this.token.expiresAt - 60_000 > this.now()) return this.token.value;
+  /** One token request at a time, shared by concurrent sends (D108-SEC-07). */
+  private accessToken(): Promise<string> {
+    if (this.token && this.token.expiresAt - 60_000 > this.now()) return Promise.resolve(this.token.value);
+    this.pending ??= this.fetchToken().finally(() => {
+      this.pending = null;
+    });
+    return this.pending;
+  }
+
+  private async fetchToken(): Promise<string> {
     const body = new URLSearchParams({
       client_id: this.o.clientId,
       scope: "https://graph.microsoft.com/.default",
@@ -67,14 +80,34 @@ export class GraphMailTransport implements MailTransport {
     });
     const r = await this.f(this.tokenUrl, { method: "POST", headers: { "content-type": "application/x-www-form-urlencoded" }, body, signal: AbortSignal.timeout(15_000) });
     if (!r.ok) throw new Error(`Graph token request failed: ${r.status}`);
-    const j = (await r.json()) as { access_token: string; expires_in: number };
+    const j = (await r.json()) as { access_token?: unknown; expires_in?: unknown };
+    if (typeof j.access_token !== "string" || typeof j.expires_in !== "number" || j.expires_in <= 0) throw new Error("Graph token response is malformed");
     this.token = { value: j.access_token, expiresAt: this.now() + j.expires_in * 1000 };
     return j.access_token;
   }
 
   async send(msg: MailMessage): Promise<void> {
+    if (this.o.allowedSenders) {
+      const allowed = (await this.o.allowedSenders()).map((x) => x.toLowerCase());
+      if (!allowed.includes(msg.from.toLowerCase())) throw new Error("Sender is not one of the function mailboxes");
+    }
+    for (let attempt = 1; ; attempt++) {
+      const r = await this.post(msg);
+      if (r.status === 429 && attempt < 3) {
+        const wait = Math.min(Number(r.headers.get("retry-after") ?? "2") || 2, 10) * 1000;
+        await (this.o.sleep ?? ((ms) => new Promise((res) => setTimeout(res, ms))))(wait);
+        continue;
+      }
+      if (r.status === 401) this.token = null;
+      // Never include the message body in errors or logs: it may hold a code.
+      if (r.status !== 202) throw new Error(`Graph sendMail failed: ${r.status}${r.headers.get("retry-after") ? ` (retry after ${r.headers.get("retry-after")}s)` : ""}`);
+      return;
+    }
+  }
+
+  private async post(msg: MailMessage): Promise<Response> {
     const token = await this.accessToken();
-    const r = await this.f(`${this.graph}/v1.0/users/${encodeURIComponent(msg.from)}/sendMail`, {
+    return this.f(`${this.graph}/v1.0/users/${encodeURIComponent(msg.from)}/sendMail`, {
       method: "POST",
       headers: { authorization: `Bearer ${token}`, "content-type": "application/json" },
       body: JSON.stringify({
@@ -83,8 +116,5 @@ export class GraphMailTransport implements MailTransport {
       }),
       signal: AbortSignal.timeout(15_000),
     });
-    if (r.status === 401) this.token = null;
-    // Never include the message body in errors or logs: it may hold a code.
-    if (r.status !== 202) throw new Error(`Graph sendMail failed: ${r.status}${r.headers.get("retry-after") ? ` (retry after ${r.headers.get("retry-after")}s)` : ""}`);
   }
 }

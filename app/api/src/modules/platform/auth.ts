@@ -329,7 +329,11 @@ function registerDevSignIn(
       return reply.code(403).send({ error: "no_access", message: "No access. Contact your administrator." });
     };
     if (!body.success) return reply.code(400).send({ error: "invalid", message: "Email and passphrase are needed." });
-    if (!safeEqual(sha256(body.data.passphrase), secretHash)) return deny("bad_passphrase");
+    if (!safeEqual(sha256(body.data.passphrase), secretHash)) {
+      // App log only: anyone can call this, and the audit chain must not be floodable (D108-SEC-05).
+      req.log.warn({ reason: "bad_passphrase" }, "auth.dev_signin.denied");
+      return reply.code(403).send({ error: "no_access", message: "No access. Contact your administrator." });
+    }
     const email = body.data.email.toLowerCase();
     if (!config.ALLOWED_EMAIL_DOMAINS.includes(email.split("@")[1] ?? "")) return deny("email_domain");
     const user = await dbs.platform.selectFrom("app_user").select(["id", "active"]).where("email", "=", email).executeTakeFirst();

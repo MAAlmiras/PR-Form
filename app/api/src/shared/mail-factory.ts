@@ -12,6 +12,10 @@ export function mailTransportFor(config: Config, dbs: Databases, devDir: string)
         clientId: config.GRAPH_CLIENT_ID!,
         certPem: config.GRAPH_CLIENT_CERT_PEM!,
         keyPem: config.GRAPH_CLIENT_KEY_PEM!,
+        allowedSenders: async () => {
+          const row = await dbs.platform.selectFrom("platform_setting").select("value").where("key", "=", "mailboxes").orderBy("version", "desc").limit(1).executeTakeFirstOrThrow();
+          return Object.values(row.value as Record<string, string>);
+        },
       });
     case "outbox":
       return new OutboxTransport(dbs.platform);

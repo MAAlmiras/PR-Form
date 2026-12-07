@@ -13,8 +13,8 @@ const bool = z.enum(["true", "false"]).transform((v) => v === "true");
 
 const Schema = z.object({
   NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
-  /** Where this runs. Staging and production get the same guards (SEC-12, B1A-SEC-06). */
-  APP_ENV: z.enum(["local", "test", "staging", "production"]).default("local"),
+  /** Where this runs; required, never defaulted (D108-SEC-01). Staging and production get the same guards. */
+  APP_ENV: z.enum(["local", "test", "staging", "production"]),
   APP_BASE_URL: z.url(),
   PORT: z.coerce.number().int().default(3000),
   /** Number of proxy hops to trust for the client IP (Railway: 1). Never "trust everything" (B1A-SEC-05). */
@@ -65,6 +65,9 @@ const Schema = z.object({
 
 export type Config = z.infer<typeof Schema>;
 
+/** Addresses that are production, whatever the other variables say. */
+export const PRODUCTION_HOSTS = ["erp.almiras.com"];
+
 export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
   const parsed = Schema.safeParse(env);
   if (!parsed.success) {
@@ -85,6 +88,15 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
   if (c.MAIL_TRANSPORT === "graph") {
     for (const k of ["GRAPH_TENANT_ID", "GRAPH_CLIENT_ID", "GRAPH_CLIENT_CERT_PEM", "GRAPH_CLIENT_KEY_PEM"] as const) if (!c[k]) fail(`${k} is required with MAIL_TRANSPORT=graph`);
   }
+
+  // The stand-ins and the mock provider are refused on the production address, whatever APP_ENV or
+  // NODE_ENV say, so one wrong variable cannot switch them on (D108-SEC-01).
+  const host = new URL(c.APP_BASE_URL).hostname.toLowerCase();
+  if (PRODUCTION_HOSTS.includes(host)) {
+    if (c.APP_ENV !== "production") fail(`${host} is the production address; APP_ENV must be production`);
+  }
+  if (c.OIDC_ISSUER_OVERRIDE && !(c.APP_ENV === "local" || c.APP_ENV === "test")) fail("OIDC_ISSUER_OVERRIDE is allowed only locally and in tests");
+  if (c.OIDC_ISSUER_OVERRIDE && c.NODE_ENV === "production") fail("OIDC_ISSUER_OVERRIDE is not allowed in a production build");
 
   if (c.APP_ENV === "production") {
     // The stand-ins can never run in production (D-108).
