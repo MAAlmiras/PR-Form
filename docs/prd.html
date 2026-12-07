@@ -89,239 +89,287 @@ footer{color:var(--ink-muted);font-size:14px;margin-top:48px}
     <div class="switch" role="group" aria-label="Language"><label for="lang-en">English</label><label for="lang-ar" lang="ar">العربية</label></div>
   </div>
   <h1><span class="en" lang="en">PRD: phase 1</span><span class="ar" lang="ar" dir="rtl">وثيقة المتطلبات: المرحلة الأولى</span></h1>
-  <p class="en" lang="en">Product requirements for phase 1: the internal purchase request and the store management system. Draft for review by the product manager and the senior full-stack engineer.</p><p class="ar" lang="ar" dir="rtl">متطلبات المنتج للمرحلة الأولى: طلب الشراء الداخلي ونظام إدارة المستودع. مسودة للمراجعة من مدير المنتج والمهندس الأول.</p>
-  <div class="meta"><span><span class="en" lang="en">Status</span><span class="ar" lang="ar" dir="rtl">الحالة</span> <b><span class="en" lang="en">Draft v0.1, reviewed</span><span class="ar" lang="ar" dir="rtl">مسودة 0.1، رُوجعت</span></b></span><span><span class="en" lang="en">Updated</span><span class="ar" lang="ar" dir="rtl">آخر تحديث</span> <b><span class="en" lang="en">6 Dec 2026</span><span class="ar" lang="ar" dir="rtl">6 ديسمبر 2026</span></b></span><span><span class="en" lang="en">Owner</span><span class="ar" lang="ar" dir="rtl">المالك</span> <b><span class="en" lang="en">Mohamed, with the product manager agent</span><span class="ar" lang="ar" dir="rtl">محمد مع وكيل مدير المنتج</span></b></span></div>
+  <p class="en" lang="en">Product requirements for phase 1: the internal purchase request and the store management system. Version 0.2 folds in every decision up to D-107 and the accepted v0.1 review findings.</p><p class="ar" lang="ar" dir="rtl">متطلبات المنتج للمرحلة الأولى: طلب الشراء الداخلي ونظام إدارة المستودع. تضم النسخة 0.2 كل القرارات حتى <bdi class="rid">D-107</bdi> وما قُبل من مراجعة النسخة 0.1.</p>
+  <div class="meta"><span><span class="en" lang="en">Status</span><span class="ar" lang="ar" dir="rtl">الحالة</span> <b><span class="en" lang="en">Draft v0.2</span><span class="ar" lang="ar" dir="rtl">مسودة 0.2</span></b></span><span><span class="en" lang="en">Updated</span><span class="ar" lang="ar" dir="rtl">آخر تحديث</span> <b><span class="en" lang="en">7 Dec 2026</span><span class="ar" lang="ar" dir="rtl">7 ديسمبر 2026</span></b></span><span><span class="en" lang="en">Owner</span><span class="ar" lang="ar" dir="rtl">المالك</span> <b><span class="en" lang="en">Mohamed, with the product manager agent</span><span class="ar" lang="ar" dir="rtl">محمد مع وكيل مدير المنتج</span></b></span></div>
   
-  <nav class="docnav" aria-label="Project documents"><a href="concept.html"><span class="en" lang="en">Concept board</span><span class="ar" lang="ar" dir="rtl">لوحة المفهوم</span></a><a href="prd.html" aria-current=page><span class="en" lang="en">PRD: phase 1</span><span class="ar" lang="ar" dir="rtl">وثيقة المتطلبات: المرحلة الأولى</span></a><a href="review-prd-v0.1.html"><span class="en" lang="en">PRD review</span><span class="ar" lang="ar" dir="rtl">مراجعة الوثيقة</span></a><a href="process-procurement.html"><span class="en" lang="en">Process maps</span><span class="ar" lang="ar" dir="rtl">مخططات الإجراءات</span></a><a href="stakeholders.html"><span class="en" lang="en">Stakeholders</span><span class="ar" lang="ar" dir="rtl">أصحاب العلاقة</span></a></nav>
+  <nav class="docnav" aria-label="Project documents"><a href="concept.html"><span class="en" lang="en">Concept board</span><span class="ar" lang="ar" dir="rtl">لوحة المفهوم</span></a><a href="prd.html" aria-current=page><span class="en" lang="en">PRD: phase 1</span><span class="ar" lang="ar" dir="rtl">وثيقة المتطلبات: المرحلة الأولى</span></a><a href="review-prd-v0.1.html"><span class="en" lang="en">PRD review</span><span class="ar" lang="ar" dir="rtl">مراجعة الوثيقة</span></a><a href="plan-phase1.html"><span class="en" lang="en">Implementation plan</span><span class="ar" lang="ar" dir="rtl">خطة التنفيذ</span></a><a href="process-procurement.html"><span class="en" lang="en">Process maps</span><span class="ar" lang="ar" dir="rtl">مخططات الإجراءات</span></a><a href="stakeholders.html"><span class="en" lang="en">Stakeholders</span><span class="ar" lang="ar" dir="rtl">أصحاب العلاقة</span></a></nav>
 </div></header>
 <main class="band"><div class="wrap">
-<div class="en prd-body" lang="en"><!-- PRD body (English). Wrapped by tools/docs/build_docs.py. Requirement IDs are stable: PLT (platform), PR (procurement), ST (store), INT (integration), DOC (documents), NFR (non-functional), SEC (security). -->
+<div class="en prd-body" lang="en"><!-- PRD body (English). Wrapped by tools/docs/build_docs.py. Requirement IDs are stable: PLT (platform), PR (procurement), ST (store), INT (integration), DOC (documents), NFR (non-functional), SEC (security). v0.2 folds in D-94 to D-107 and the accepted PRD v0.1 review findings. -->
 
 <h2 id="summary">1. Summary</h2>
-<p>Phase 1 replaces the paper internal purchase request with a signed, traceable digital flow, and gives the store a system of its own so that nothing is bought while it sits on a shelf. An applicant raises a request on a phone, signs it with an email code, the store system matches every line to the inventory, the store manager confirms what is available and signs, available quantities are reserved and later issued against a signed material issue note, and the rest is emailed as a sealed PDF to the procurement manager. Phase 1 ends there (D-66).</p>
+<p>Phase 1 replaces the paper internal purchase request with a signed, traceable digital flow, and gives the store a system of its own so that nothing is bought while it sits on a shelf. An applicant raises a request on a phone and signs it with an email code. The store system matches every line to the inventory, the store manager confirms what is available and signs, and the confirmed quantities are reserved for 14 days until someone collects them against a signed material issue note. Lines with something left to buy go to the procurement manager as a sealed PDF by email. The procurement manager accepts the request with one tap, or returns it, whole or line by line. Acceptance ends phase 1 (D-66, D-98).</p>
 <p>Phase 1 delivers three things on one platform at <code>erp.almiras.com</code>:</p>
 <ul>
-  <li><b>Platform foundation</b>: Microsoft 365 sign-in, companies and settings, users and roles, delegation, signing with email codes, PDF generation and sealing, verification page, notifications, audit trail, English and Arabic.</li>
-  <li><b>Procurement system</b>: the internal purchase request from draft to "with procurement", including returns, cancellations and general manager approval above a threshold.</li>
-  <li><b>Store system</b>: item catalogue, inventory ledger, Excel import, matching and reservations, goods received notes and material issue notes with on-the-spot signatures, stock counts, item card and basic reports. It also works on its own (D-80).</li>
+  <li><b>Platform foundation</b>: Microsoft 365 sign-in, companies and settings, users and roles, delegation and reassignment, signing with email codes, PDF generation and sealing, verification page, email notifications, audit trail, English and Arabic.</li>
+  <li><b>Procurement system</b>: the internal purchase request from draft to accepted, with returns (whole or partial), withdrawal and cancellation.</li>
+  <li><b>Store system</b>: item catalogue, stock ledger, one-time Excel import, matching and reservations, goods received notes and material issue notes with on-the-spot signatures, item card and basic reports. It also works on its own (D-80).</li>
 </ul>
+<p><b>What changed since v0.1.</b> The general manager approval and its value threshold move to phase 2 (D-96). Stock counts and adjustments move to phase 2 (D-107). Request status and line status are now separate, with a full transition table (section 7). Partial returns, reservation expiry, procurement acceptance, reassignment of a waiting step, embedded attachments, the content of the procurement PDF, received-item cost, mailboxes, company codes and the 15-minute signing window for store notes are settled (D-94 to D-106). The architecture follows the accepted review: one TypeScript API with separate databases per module (section 14). Every requirement now carries a priority.</p>
+
+<h2 id="priority">Priorities</h2>
+<p>Every requirement carries a priority. <b>Must</b>: phase 1 cannot go live without it. <b>Should</b>: planned for phase 1; can slip to a later build phase without blocking go-live. <b>Could</b>: built only if time allows. <b>P2</b>: moved to phase 2, ID kept so references stay valid. The build order is in the implementation plan (<code>docs/plan-phase1.html</code>).</p>
 
 <h2 id="goals">2. Goals and success measures</h2>
 <div class="scroll"><table>
 <thead><tr><th>ID</th><th>Goal</th><th>Measure at go-live plus 3 months</th></tr></thead>
 <tbody>
 <tr><td class="id">G-1</td><td>Every purchase request is documented, signed and traceable.</td><td>100% of requests raised in the system; no paper forms in use.</td></tr>
-<tr><td class="id">G-2</td><td>Nothing is bought that the store already holds.</td><td>100% of request lines pass the store check; purchased quantity never exceeds requested minus confirmed available.</td></tr>
-<tr><td class="id">G-3</td><td>Requests reach procurement quickly.</td><td>Median time from applicant signature to "with procurement" under 1 working day when no general manager approval is needed.</td></tr>
-<tr><td class="id">G-4</td><td>The inventory is trustworthy.</td><td>Every stock change comes from a signed note or an approved adjustment; first stock count variance measured and below 5% of lines.</td></tr>
+<tr><td class="id">G-2</td><td>Nothing is bought that the store already holds.</td><td>100% of request lines pass the store check; the quantity sent to buy never exceeds requested minus confirmed available.</td></tr>
+<tr><td class="id">G-3</td><td>Requests reach procurement quickly.</td><td>Median time from applicant signature to "With procurement" under 1 working day.</td></tr>
+<tr><td class="id">G-4</td><td>The inventory is trustworthy.</td><td>After the opening import, every stock change comes from a posted, signed note; the item card balance matches the ledger for 100% of items.</td></tr>
 <tr><td class="id">G-5</td><td>Field users find it easy.</td><td>An applicant completes a 5-line request on a phone in under 3 minutes; the store manager completes a stock check of 5 lines in under 2 minutes.</td></tr>
 </tbody></table></div>
 
 <h2 id="scope">3. Scope</h2>
 <h3>In scope for phase 1</h3>
 <ul>
-  <li>Everything in sections 6 to 9 of this document.</li>
-  <li>One company in live use first (Lizam Construction Company), with all eight group companies recorded (D-83).</li>
-  <li>One main store, with project site stores as delivery parties only (D-54, A-27).</li>
+  <li>Everything in sections 6 to 10 not marked P2.</li>
+  <li>One company in live use first (Lizam Construction Company, code LZ), with all eight group companies recorded with their codes (D-83, D-105).</li>
+  <li>One main store, with project site stores as parties on notes only (D-54, A-27).</li>
 </ul>
 <h3>Out of scope (later phases)</h3>
 <ul>
+  <li>General manager approval and the value threshold (phase 2, D-96; Q-54, Q-59).</li>
+  <li>Stock counts and stock adjustments, including who approves them (phase 2, D-107; Q-62).</li>
   <li>Suppliers, requests for quotation, purchase orders, receipts against POs, supplier invoices, year-end output for accounting (phase 2, D-28).</li>
   <li>Accounting, Odoo integration, project management, budgets, bills of quantities (phase 3, D-24, D-59).</li>
-  <li>Selling materials to buyers (D-79); minimum stock levels, QR labels, unit conversions (D-86).</li>
-  <li>WhatsApp or Teams notifications (D-73); reminders and escalation (Q-17); roles that differ per company (D-90).</li>
+  <li>Selling materials (D-79); minimum stock levels, QR labels, unit conversions (D-86).</li>
+  <li>WhatsApp or Teams notifications (D-73); an urgent flag (D-66); reminders and escalation on waiting steps (Q-17); roles that differ per company (D-90).</li>
   <li>Licensed Saudi seal certificates and personal certified signatures (D-51).</li>
 </ul>
 
 <h2 id="users">4. Users and roles</h2>
-<p>A user is created by the super admin from the Microsoft 365 directory, assigned one or more roles and one or more companies. A role applies in every company the user is assigned to (D-90). A user can hold several roles; for example the store manager can also be an applicant when the store needs something.</p>
+<p>The super admin creates a user from the Microsoft 365 directory and assigns one or more roles and one or more companies. A role applies in every company the user is assigned to (D-90). A user can hold several roles; the store manager can also be an applicant when the store needs something. One person never completes two steps of the same request revision (D-97).</p>
 <div class="scroll"><table>
 <thead><tr><th>Role</th><th>Lands in</th><th>Can do</th><th>Refs</th></tr></thead>
 <tbody>
-<tr><td><b>Applicant</b></td><td>Procurement: my requests</td><td>Create, sign, correct, resubmit, withdraw and cancel own requests; add items and units to the lists; attach files; see request status and what to collect from the store.</td><td class="refs">D-13, D-64, D-67, D-87</td></tr>
-<tr><td><b>Store manager</b></td><td>Store: waiting for me</td><td>Stock check and signing; all store work: notes, counts, adjustments proposals, item card, reports.</td><td class="refs">D-52, D-62, D-82</td></tr>
-<tr><td><b>General manager</b></td><td>Procurement: approvals</td><td>Approve or return requests above the threshold.</td><td class="refs">D-65</td></tr>
-<tr><td><b>Procurement manager</b></td><td>Procurement: received requests</td><td>Receive signed requests, return the request or single lines. Does not sign (D-53).</td><td class="refs">D-53, D-63</td></tr>
-<tr><td><b>Viewer</b></td><td>Read-only dashboards</td><td>Read requests, stock and reports for assigned companies.</td><td class="refs">D-61</td></tr>
-<tr><td><b>Super admin</b></td><td>Administration</td><td>Everything: companies and settings, users and roles, lists, threshold, import, signature certificates and audit log.</td><td class="refs">D-12, D-43, D-58</td></tr>
+<tr><td><b>Applicant</b></td><td>Procurement: my requests</td><td>Create, sign, correct, resubmit, withdraw and cancel own requests; add items and units; attach files; see status and what to collect; choose what happens to an uncollected reservation.</td><td class="refs">D-13, D-64, D-67, D-87, D-95</td></tr>
+<tr><td><b>Store manager</b></td><td>Store: waiting for me</td><td>Stock check and signing; goods received notes, material issue notes, item card, reports.</td><td class="refs">D-52, D-62, D-82</td></tr>
+<tr><td><b>Procurement manager</b></td><td>Procurement: received requests</td><td>Receive sealed requests; accept with one tap; return the whole request or single lines with a reason. Does not sign (D-53).</td><td class="refs">D-53, D-63, D-98</td></tr>
+<tr><td><b>Viewer</b></td><td>Read-only lists</td><td>Read requests, stock and reports for assigned companies.</td><td class="refs">D-61</td></tr>
+<tr><td><b>Super admin</b></td><td>Administration</td><td>Companies and settings, platform mailboxes, users and roles, lists, import, reassignment of waiting steps, signature certificates and audit log.</td><td class="refs">D-12, D-43, D-58, D-101</td></tr>
 <tr><td><b>Delegate</b> (temporary)</td><td>As the delegator</td><td>Acts with the delegator's role until expiry; signs with own signature, shown "on behalf of".</td><td class="refs">D-60, A-26</td></tr>
-<tr><td><b>Counterpart</b> (no account)</td><td>Not applicable</td><td>Signs goods received and material issue notes on the store manager's phone.</td><td class="refs">D-39, D-77</td></tr>
+<tr><td><b>Counterpart</b> (no account)</td><td>Not applicable</td><td>Signs goods received and material issue notes on the store manager's phone; appears in the photo with the materials.</td><td class="refs">D-39, D-77, D-104</td></tr>
 </tbody></table></div>
 
 <h2 id="overview">5. System overview</h2>
-<p>One app, one sign-in, three back-end parts and a document service (D-48, D-81). Each system owns its data and talks to the other through a documented interface and a log of events (A-22).</p>
+<p>One app, one sign-in (D-81). Behind it runs one API with three modules, each owning its own database (D-48), plus two small satellite services. A module never reads or writes another module's database; it calls the other module's interface or reacts to its events (A-22).</p>
 <div class="scroll"><table>
 <thead><tr><th>Part</th><th>Owns</th><th>Database</th></tr></thead>
 <tbody>
-<tr><td><b>Platform</b></td><td>Companies and settings, users, roles, delegations, signature profiles, signing evidence, notifications, audit log, verification tokens.</td><td>platform</td></tr>
-<tr><td><b>Procurement system</b></td><td>Purchase requests, revisions, lines, attachments metadata, approvals, returns, statuses.</td><td>procurement</td></tr>
-<tr><td><b>Store system</b></td><td>Item catalogue, units, locations, stock ledger, owners, reservations, goods received notes, material issue notes, counts, adjustments, import logs.</td><td>store</td></tr>
-<tr><td><b>Document service</b></td><td>PDF rendering from templates, sealing and timestamping. Stateless.</td><td>none (files in object storage)</td></tr>
+<tr><td><b>Platform module</b></td><td>Companies and settings, platform mailboxes, users, roles, delegations, signature profiles, signing evidence, email codes and sessions, notifications, audit log, verification tokens, file records.</td><td>platform</td></tr>
+<tr><td><b>Procurement module</b></td><td>Purchase requests, revisions, lines and their quantities, attachments metadata, returns, acceptances, statuses.</td><td>procurement</td></tr>
+<tr><td><b>Store module</b></td><td>Item catalogue, units, locations, parties, stock ledger and balances, reservations, goods received notes, material issue notes, import runs.</td><td>store</td></tr>
+<tr><td><b>Document service</b> (Python)</td><td>PDF rendering from templates, embedding attachments, sealing and timestamping. Stateless.</td><td>none (files in object storage)</td></tr>
+<tr><td><b>Malware scanner</b> (ClamAV)</td><td>Scans every uploaded file before it becomes available.</td><td>none</td></tr>
 </tbody></table></div>
 
 <h2 id="platform">6. Platform requirements</h2>
 <div class="scroll"><table>
-<thead><tr><th>ID</th><th>Requirement</th><th>Acceptance criteria</th><th>Refs</th></tr></thead>
+<thead><tr><th>ID</th><th>Pri</th><th>Requirement</th><th>Acceptance criteria</th><th>Refs</th></tr></thead>
 <tbody>
-<tr><td class="id">PLT-01</td><td>Sign in with Microsoft 365 (Entra ID). Only users registered by the super admin get in.</td><td>An unregistered tenant user sees "no access, contact your administrator". Accounts outside the group tenant are rejected.</td><td class="refs">D-05, A-01</td></tr>
-<tr><td class="id">PLT-02</td><td>On a new device, sign-in also needs a 6-digit email code; the device is then trusted for 30 days.</td><td>Second sign-in on the same browser within 30 days asks no code; a new browser asks again.</td><td class="refs">A-05, D-70</td></tr>
-<tr><td class="id">PLT-03</td><td>Companies: the group entity and its subsidiaries, with settings: legal names (EN, AR), commercial registration, national address (EN, AR), logo, colours (primary, accent, tint, text accent), document font, header layout, document code, function mailboxes.</td><td>The eight companies are seeded; changing a logo or colour changes the next generated PDF only, never existing ones.</td><td class="refs">D-50, D-83, D-84</td></tr>
-<tr><td class="id">PLT-04</td><td>Users and roles: the super admin picks a person from the Microsoft 365 directory, assigns roles and companies, and can deactivate (never delete) users.</td><td>A deactivated user cannot sign in; their past signatures stay valid and visible.</td><td class="refs">D-58, D-90</td></tr>
-<tr><td class="id">PLT-05</td><td>Role-based landing and one consistent interface (GodUI on shadcn/ui) across modules; a user with several roles switches module from the header.</td><td>Store manager lands on "Store: waiting for me"; procurement manager on "Received requests".</td><td class="refs">D-57, D-81</td></tr>
-<tr><td class="id">PLT-06</td><td>Delegation: from settings, a user searches the Microsoft 365 directory, picks a colleague, sets start and expiry, and the colleague receives the user's roles for that period. The delegate is emailed; every action is recorded as "delegate on behalf of user". The user can end it early.</td><td>After expiry the delegate loses access within 1 minute; documents show "Name, on behalf of Name".</td><td class="refs">D-60, A-26</td></tr>
-<tr><td class="id">PLT-07</td><td>Signature profile: draw on screen, or upload a photo of a paper signature; the system removes the background, crops and previews. Signing is blocked without a saved signature.</td><td>A phone photo of a signature on white paper becomes a clean transparent image in under 3 seconds; the user can retake.</td><td class="refs">D-06, D-71</td></tr>
-<tr><td class="id">PLT-08</td><td>Signing service: the signer confirms a statement, receives a 6-digit code by email (valid 10 minutes, single use, bound to user, document revision and action), enters it; 5 wrong tries lock signing for 15 minutes. Evidence stored: content fingerprint, time, IP, device, signature image, delegation if any.</td><td>A code cannot be reused or used for another document; lockout and unlock behave as stated.</td><td class="refs">D-01, D-03, D-70</td></tr>
-<tr><td class="id">PLT-09</td><td>Signers per step: by role by default, or named per project; a step may name several signers and any one completes it, the others are informed.</td><td>With two named store signers, the first signature completes the step and the second sees it as done.</td><td class="refs">D-91, D-93</td></tr>
-<tr><td class="id">PLT-10</td><td>Notifications by email from the function mailboxes: procurement from pr@almiras.com, store from store@almiras.com; bilingual templates; every email links to the item in the app.</td><td>The list of events and templates in section 10 is implemented; no email exposes more than the recipient may see.</td><td class="refs">D-09, D-73, D-89, D-92</td></tr>
-<tr><td class="id">PLT-11</td><td>Verification page opened by the QR code with an unguessable token: public summary (company, document number, status, signer names and times, whether the file is unchanged); full document after sign-in for permitted users.</td><td>Guessing tokens is infeasible (at least 128 bits); a modified PDF uploaded or compared shows "does not match".</td><td class="refs">D-42, D-72</td></tr>
-<tr><td class="id">PLT-12</td><td>Audit trail: every create, change, signature, return, cancellation, delegation, import and setting change is recorded, append-only and tamper-evident. Super admin sees the signature certificate view per document (signers, times, verification, device, IP, IDs, history).</td><td>No user, including the super admin, can edit or delete audit entries.</td><td class="refs">D-43, A-10</td></tr>
-<tr><td class="id">PLT-13</td><td>English and Arabic interface with a per-user preference; full right-to-left layout in Arabic.</td><td>Every screen and email is available in both languages; mixed Arabic and Latin codes display in the right order.</td><td class="refs">A-08</td></tr>
-<tr><td class="id">PLT-14</td><td>Attachments: any file type allowed by the admin list, each with a required title and short note; size limit per file; malware scan before availability.</td><td>A file without a title cannot be saved; an infected file is rejected with a clear message.</td><td class="refs">D-68</td></tr>
-<tr><td class="id">PLT-15</td><td>Lists managed by the super admin: departments, projects (name and number, A-28), approval threshold, function mailboxes, allowed file types. Lists grown by users: items and units (moderated later by the super admin: merge duplicates).</td><td>Merging two units or items keeps history and updates references.</td><td class="refs">D-67, A-28</td></tr>
+<tr><td class="id">PLT-01</td><td>Must</td><td>Sign in with Microsoft 365 (Entra ID, OpenID Connect with PKCE). Only users registered by the super admin get in.</td><td>An unregistered tenant user sees "no access, contact your administrator". Accounts outside the group tenant are rejected.</td><td class="refs">D-05, A-01</td></tr>
+<tr><td class="id">PLT-02</td><td>Must</td><td>On a new device, sign-in also needs a 6-digit email code from erp@almiras.com; the device is then trusted for 30 days.</td><td>Second sign-in on the same browser within 30 days asks no code; a new browser asks again; a deactivated user's trusted devices stop working at once.</td><td class="refs">A-05, D-70, D-103</td></tr>
+<tr><td class="id">PLT-03</td><td>Must</td><td>Companies: the group entity and its subsidiaries, with settings: legal names (EN, AR), English short name, document code, commercial registration, national address (EN, AR), logo, colours (primary, accent, tint, text accent), document font, header layout, procurement switched on or off. Settings are versioned.</td><td>The eight companies are seeded with codes AM, EL, ZE, LZ, LF, SJ, LD, SH; a new company starts with the Almiras colours and IBM Plex Sans Arabic; changing a logo changes the next PDF only, never an existing one.</td><td class="refs">D-50, D-83, D-84, D-105</td></tr>
+<tr><td class="id">PLT-04</td><td>Must</td><td>Users and roles: the super admin picks a person from the Microsoft 365 directory, assigns roles and companies, and can deactivate (never delete) users. The job title shown in signature boxes comes from the directory and can be overridden by the super admin.</td><td>A deactivated user cannot sign in; their past signatures stay valid and visible.</td><td class="refs">D-45, D-58, D-90</td></tr>
+<tr><td class="id">PLT-05</td><td>Must</td><td>Role-based landing and one consistent interface (GodUI on shadcn/ui) across modules; a user with several roles switches module from the header.</td><td>Store manager lands on "Store: waiting for me"; procurement manager on "Received requests"; applicant on "My requests".</td><td class="refs">D-57, D-81</td></tr>
+<tr><td class="id">PLT-06</td><td>Should</td><td>Delegation: from settings, a user searches the Microsoft 365 directory, picks a colleague, sets start and expiry, and the colleague receives the user's roles for that period. The delegate is emailed; every action is recorded as "delegate on behalf of user". The user can end it early.</td><td>After expiry the delegate loses access within 1 minute; documents show "Name, on behalf of Name".</td><td class="refs">D-60, A-26</td></tr>
+<tr><td class="id">PLT-07</td><td>Must</td><td>Signature profile: draw on screen, or upload a photo of a paper signature; the system removes the background, crops and previews. Signing is blocked without a saved signature. Each change keeps the earlier image for documents already signed.</td><td>A phone photo of a signature on white paper becomes a clean transparent image in under 3 seconds; the user can retake.</td><td class="refs">D-06, D-71</td></tr>
+<tr><td class="id">PLT-08</td><td>Must</td><td>Signing service: the signer confirms a statement and receives a 6-digit code by email (valid 10 minutes, single use, bound to user, document revision and action); 5 wrong tries lock signing for 15 minutes. When the code is accepted, the system checks again that the document is still waiting for this signer. Evidence stored: content fingerprint (RFC 8785 canonical JSON, SHA-256, version recorded), time, IP, device, signature image, delegation if any.</td><td>A code cannot be reused or used for another document; a request withdrawn while the code was in flight cannot be signed; lockout and unlock behave as stated.</td><td class="refs">D-01, D-03, D-70</td></tr>
+<tr><td class="id">PLT-08a</td><td>Must</td><td>Signing window for store notes: one email code opens a 15-minute window in which the store manager signs several goods received and material issue notes in a row. Each note still gets its own evidence record. The window ends early on sign-out or after 15 minutes, and never extends.</td><td>Three notes signed within 15 minutes need one code; a fourth after minute 15 asks for a new code. Requests (not notes) always need their own code.</td><td class="refs">D-106</td></tr>
+<tr><td class="id">PLT-09</td><td>Should</td><td>Signers per step: by role in the company by default, or named per project; a step may name several signers and any one completes it, the others are informed.</td><td>With two named store signers, the first signature completes the step and the second sees it as done.</td><td class="refs">D-91, D-93</td></tr>
+<tr><td class="id">PLT-10</td><td>Must</td><td>Email from the function mailboxes set in platform settings: platform (codes, delegation) from erp@almiras.com, procurement from pr@almiras.com, store from store@almiras.com. Bilingual templates; every email links to the item in the app; no email carries more than the recipient may see.</td><td>Each event in DOC-04 sends from the right mailbox; a failed send retries and raises an alert after 5 failures.</td><td class="refs">D-73, D-89, D-92, D-103</td></tr>
+<tr><td class="id">PLT-11</td><td>Must</td><td>Verification page opened by the QR code with an unguessable token: public summary (company, document number, revision, status, signer names and times); full document after sign-in for permitted users. A visitor can pick a PDF file; the browser computes its hash and sends only the hash for comparison.</td><td>Tokens have at least 128 bits of randomness; a changed PDF shows "does not match"; the file itself never leaves the visitor's device.</td><td class="refs">D-42, D-72</td></tr>
+<tr><td class="id">PLT-12</td><td>Must</td><td>Audit trail: every create, change, signature, return, acceptance, cancellation, delegation, reassignment, import and setting change is recorded, insert-only and hash chained. Super admin sees the signature certificate view per document (signers, times, verification, device, IP, IDs, history).</td><td>The application's database user can only insert audit rows; a trigger blocks update and delete; the chain verifies end to end.</td><td class="refs">D-43, A-10</td></tr>
+<tr><td class="id">PLT-13</td><td>Must</td><td>English and Arabic interface with a per-user preference; full right-to-left layout in Arabic.</td><td>Every screen and email is available in both languages; mixed Arabic and Latin codes display in the right order.</td><td class="refs">A-08</td></tr>
+<tr><td class="id">PLT-14</td><td>Must</td><td>Attachments: file types from the admin list, each with a required title and short note; 25 MB per file; scanned for malware and unavailable until clean; image location metadata stripped.</td><td>A file without a title cannot be saved; an infected file is rejected with a clear message; a pending file shows "being checked".</td><td class="refs">D-68</td></tr>
+<tr><td class="id">PLT-15</td><td>Must</td><td>Lists managed by the super admin: departments, projects (name and number, A-28), allowed file types. Lists grown by users: items and units. The super admin can merge duplicates; a merge adds an alias and a merge event and never rewrites old records.</td><td>After merging two items, both old numbers find the surviving item; old requests still show what was requested.</td><td class="refs">D-67, A-28</td></tr>
+<tr><td class="id">PLT-16</td><td>Must</td><td>Reassignment: when someone is absent without a delegation, the super admin reassigns a waiting step to another person with a reason.</td><td>The new person is emailed and can act at once; the old person can no longer act on that step; the audit trail shows who reassigned, to whom and why.</td><td class="refs">D-101</td></tr>
+<tr><td class="id">PLT-17</td><td>Must</td><td>Separation of steps: one person never completes two steps of the same request revision (for example the applicant who is also the store manager). Another named signer or the super admin completes the second step.</td><td>The system refuses the second signature by the same person, including through a delegation, and suggests who can sign.</td><td class="refs">D-97</td></tr>
 </tbody></table></div>
 
 <h2 id="procurement">7. Procurement system requirements</h2>
-<h3>7.1 Request states</h3>
-<div class="scroll"><table>
-<thead><tr><th>State</th><th>Meaning</th><th>Next states</th></tr></thead>
-<tbody>
-<tr><td><b>Draft</b></td><td>Being written; can be offline.</td><td>Submitted, Deleted (drafts only)</td></tr>
-<tr><td><b>Store check</b></td><td>Signed by the applicant; waiting for the store manager.</td><td>Awaiting approval, With procurement, Fulfilled from store, Withdrawn</td></tr>
-<tr><td><b>Awaiting approval</b></td><td>Lines to buy exceed the threshold; with the general manager.</td><td>With procurement, Returned, Withdrawn</td></tr>
-<tr><td><b>With procurement</b></td><td>Sealed PDF emailed to the procurement manager. Phase 1 ends.</td><td>Returned (whole or lines), Cancelled</td></tr>
-<tr><td><b>Fulfilled from store</b></td><td>Every line came from stock; nothing to buy.</td><td>Closed when all reserved lines are issued</td></tr>
-<tr><td><b>Returned</b></td><td>Sent back to the applicant with a reason.</td><td>Store check (resubmitted as a new revision), Cancelled</td></tr>
-<tr><td><b>Withdrawn / Cancelled</b></td><td>Stopped by the applicant (or cancelled after a return). Kept, never deleted.</td><td>None</td></tr>
-</tbody></table></div>
-<p>Line states: <b>From store</b> (reserved, then issued), <b>To buy</b>, <b>Returned</b>. A line can be partly from store and partly to buy (A-12).</p>
+<h3 id="pr-model">7.1 Requests, revisions and lines</h3>
+<p>A request has one number for life: <code>&lt;company code&gt;-PR-&lt;year&gt;-&lt;4 digits&gt;</code>, given when the applicant first signs, gap-free per company and year (A-09). It has one or more <b>revisions</b>. Revision 01 holds all lines. A return by procurement opens the next revision holding only the returned lines (D-94); the earlier revision keeps those lines marked "returned" and stays valid for the rest. Each revision travels on its own and has its own status and, when it reaches procurement, its own sealed PDF.</p>
+<p>Each line carries quantities, all decimals in the item's unit (D-102): <b>requested</b>, <b>confirmed</b> by the store manager (never above available stock), <b>reserved</b>, <b>issued</b>, <b>to buy</b> (= requested minus confirmed) and <b>returned</b>. Rules: issued ≤ reserved ≤ confirmed ≤ requested; a line carried into a new revision brings its issued and still-reserved quantities with it, read-only, so nothing is reserved or checked twice.</p>
 
-<h3>7.2 Requirements</h3>
+<h3 id="pr-status">7.2 Revision status</h3>
 <div class="scroll"><table>
-<thead><tr><th>ID</th><th>Requirement</th><th>Acceptance criteria</th><th>Refs</th></tr></thead>
+<thead><tr><th>Status</th><th>Meaning</th></tr></thead>
 <tbody>
-<tr><td class="id">PR-01</td><td>Create a request: company, requesting department (required), project (optional, from the list), required-by date, deliver to, notes; lines with item, unit, quantity, remarks; attachments.</td><td>A 5-line request can be created on a phone in under 3 minutes by a trained user; required fields are validated inline.</td><td class="refs">D-45, D-69</td></tr>
-<tr><td class="id">PR-02</td><td>Item entry: type-ahead search over the store catalogue (name, item number, Arabic and English); if not found, add a new item (name, unit, description), which enters the catalogue as "not stocked".</td><td>Search returns results in under 500 ms for a catalogue of 20,000 items; a new item is immediately searchable.</td><td class="refs">D-67, A-21</td></tr>
-<tr><td class="id">PR-03</td><td>Drafts save automatically, also offline on the phone; sending waits for a connection and the signature step.</td><td>A draft written in flight mode is still there after closing the app and is sent once online.</td><td class="refs">D-85</td></tr>
-<tr><td class="id">PR-04</td><td>Submit and sign with the signing service (PLT-08); the request gets its number <code>&lt;company code&gt;-PR-&lt;year&gt;-&lt;4 digits&gt;</code>, restarting each year.</td><td>Numbers are unique and gap-free per company and year.</td><td class="refs">A-09</td></tr>
-<tr><td class="id">PR-05</td><td>Store check hand-off: the lines go to the store system for matching (INT-01) and the store manager is emailed.</td><td>The request appears in "Store: waiting for me" within 10 seconds of signing.</td><td class="refs">D-32, D-33</td></tr>
-<tr><td class="id">PR-06</td><td>Split after the store manager signs: confirmed quantities become "from store" and are reserved; the rest becomes "to buy". The applicant is emailed what to collect and what will be bought.</td><td>For 10 requested and 3 confirmed, 3 are reserved and 7 go to buy.</td><td class="refs">D-30, D-62, A-12, A-13, D-78</td></tr>
-<tr><td class="id">PR-07</td><td>If every line is from store, the request becomes "Fulfilled from store" and never reaches procurement.</td><td>No email goes to procurement for a fully available request.</td><td class="refs">D-30</td></tr>
-<tr><td class="id">PR-08</td><td>Approval threshold: when the estimated value of lines to buy exceeds the company threshold, the request goes to the general manager first. Default estimate (until Q-54 is decided): quantity to buy times the item's average unit price where known; lines with no price are flagged to the general manager.</td><td>Below the threshold, the request goes straight to procurement; at or above, to the general manager.</td><td class="refs">D-65, Q-54</td></tr>
-<tr><td class="id">PR-09</td><td>General manager approval: from the email link, approve with an email code, or return with a reason.</td><td>Approval is recorded with evidence; a return sends the request to the applicant (PR-11).</td><td class="refs">D-65, Q-59</td></tr>
-<tr><td class="id">PR-10</td><td>Send to procurement: the document service renders and seals the PDF (two signatures: applicant and store manager), and it is emailed to the company's procurement manager(s) with a link.</td><td>The PDF matches the sample layout; the email arrives from pr@almiras.com with the PDF attached.</td><td class="refs">D-44, D-51, D-66</td></tr>
-<tr><td class="id">PR-11</td><td>Return by procurement or the general manager: whole request or selected lines, with a reason. Returned lines come back to the applicant as a new revision; the rest stay with procurement.</td><td>Returning 2 of 5 lines leaves 3 with procurement and creates a revision with the 2 returned lines.</td><td class="refs">D-63, A-29</td></tr>
-<tr><td class="id">PR-12</td><td>Correct and resubmit: a new revision, all earlier signatures voided (kept in history), the cycle restarts at the store check.</td><td>Revision numbers increase; the PDF shows the current revision.</td><td class="refs">D-08</td></tr>
-<tr><td class="id">PR-13</td><td>Withdraw or cancel at any time with a reason; reservations are released; if procurement already has it, procurement is emailed.</td><td>The request stays visible with its final status; reserved stock returns to available.</td><td class="refs">D-64</td></tr>
-<tr><td class="id">PR-14</td><td>PDF export at any stage; not-final stages carry a status watermark.</td><td>A draft PDF says "Draft"; the final one carries no watermark and is sealed.</td><td class="refs">D-10</td></tr>
-<tr><td class="id">PR-15</td><td>Lists: my requests, waiting for me, all requests by department and project, overdue (past required-by date), with filters and export to Excel.</td><td>Export opens in Excel with Arabic text intact.</td><td class="refs">D-74</td></tr>
+<tr><td><b>Draft</b></td><td>Being written, also offline. Revision 01 drafts are unnumbered and can be discarded; a correction draft (revision 02 and later) belongs to a numbered request and can only be cancelled.</td></tr>
+<tr><td><b>Store check</b></td><td>Signed by the applicant; waiting for the store manager.</td></tr>
+<tr><td><b>With procurement</b></td><td>Store manager signed; at least one line has something to buy; the sealed PDF went to procurement.</td></tr>
+<tr><td><b>Fulfilled from store</b></td><td>Store manager signed; nothing to buy. Waiting only for collection.</td></tr>
+<tr><td><b>Accepted</b></td><td>Procurement accepted with one tap (D-98). Phase 1 work on the lines to buy ends here; store lines may still be waiting for collection.</td></tr>
+<tr><td><b>Closed</b></td><td>Nothing left open: procurement accepted (or there was nothing to buy) and every store quantity is issued, released or moved to purchase.</td></tr>
+<tr><td><b>Returned</b></td><td>Procurement returned the whole revision; it is kept read-only and the correction continues in the next revision.</td></tr>
+<tr><td><b>Withdrawn</b></td><td>Stopped by the applicant before the store manager signed.</td></tr>
+<tr><td><b>Cancelled</b></td><td>Stopped by the applicant after the store manager signed, or a correction draft the applicant gave up. Kept, never deleted.</td></tr>
+</tbody></table></div>
+<p><b>Line status</b> is shown per line and follows from its quantities: <i>Waiting for check</i>, <i>Reserved</i> (from store, waiting for collection), <i>Partly issued</i>, <i>Issued</i>, <i>Not collected</i> (reservation expired, waiting for the applicant's choice), <i>Released</i>, <i>To buy</i>, <i>Accepted</i>, <i>Returned</i>. A line can be partly from store and partly to buy (A-12); both parts show.</p>
+
+<h3 id="pr-transitions">7.3 Transitions</h3>
+<div class="scroll"><table>
+<thead><tr><th>#</th><th>From</th><th>Event</th><th>Who</th><th>To</th><th>Effects</th></tr></thead>
+<tbody>
+<tr><td class="id">T-01</td><td>Draft (rev 01)</td><td>Discard</td><td>Applicant</td><td>(removed)</td><td>Only unsent, unnumbered drafts.</td></tr>
+<tr><td class="id">T-02</td><td>Draft</td><td>Sign and send</td><td>Applicant (email code)</td><td>Store check</td><td>Number given on first signature; lines submitted to the store (INT-02); store manager emailed.</td></tr>
+<tr><td class="id">T-03</td><td>Store check</td><td>Withdraw, with reason</td><td>Applicant</td><td>Withdrawn</td><td>Store check removed from the store's queue (INT-08).</td></tr>
+<tr><td class="id">T-04</td><td>Store check</td><td>Sign stock check, something to buy</td><td>Store manager (email code)</td><td>With procurement</td><td>Reservations created for confirmed quantities in the same transaction (INT-03); sealed PDF of lines to buy emailed from pr@ to the procurement manager(s); applicant emailed what to collect.</td></tr>
+<tr><td class="id">T-05</td><td>Store check</td><td>Sign stock check, nothing to buy</td><td>Store manager (email code)</td><td>Fulfilled from store</td><td>Reservations created; applicant emailed what to collect; nothing goes to procurement.</td></tr>
+<tr><td class="id">T-06</td><td>With procurement</td><td>Accept</td><td>Procurement manager</td><td>Accepted, or Closed if no store quantity is open</td><td>Applicant emailed. Returns are no longer possible.</td></tr>
+<tr><td class="id">T-07</td><td>With procurement</td><td>Return all lines, with reason</td><td>Procurement manager</td><td>Returned</td><td>Next revision opened as a correction draft with all lines; open reservations released; earlier signatures voided for the new revision (D-08); applicant emailed.</td></tr>
+<tr><td class="id">T-08</td><td>With procurement</td><td>Return some lines, with reason</td><td>Procurement manager</td><td>With procurement</td><td>Those lines' to-buy quantity marked returned; next revision opened as a correction draft with those lines only; their store quantities stay reserved and carry over read-only (D-94); applicant emailed.</td></tr>
+<tr><td class="id">T-09</td><td>With procurement, Fulfilled from store, Accepted</td><td>Cancel, with reason</td><td>Applicant</td><td>Cancelled</td><td>Unissued reservations released (INT-04); procurement emailed if it held the request. Issued quantities stay issued.</td></tr>
+<tr><td class="id">T-10</td><td>Draft (correction)</td><td>Cancel</td><td>Applicant</td><td>Cancelled</td><td>The earlier revision is unchanged.</td></tr>
+<tr><td class="id">T-11</td><td>Fulfilled from store, Accepted</td><td>Last open store quantity issued, released or moved to purchase</td><td>System</td><td>Closed</td><td>Applicant emailed a summary.</td></tr>
+<tr><td class="id">T-12</td><td>Any waiting status</td><td>Reassign waiting step</td><td>Super admin</td><td>Unchanged</td><td>New actor emailed; audit entry (PLT-16).</td></tr>
+</tbody></table></div>
+<p><b>Reservation expiry</b> (line level, D-95): a reservation lasts 14 days. On day 10 the applicant is reminded. On day 14 the unissued quantity becomes <i>Not collected</i> and the applicant chooses: <b>reserve again</b> (a new 14-day reservation if the stock is still free), <b>send to purchase</b> (the quantity joins the next revision as a correction draft, which goes through the normal cycle), or <b>no longer needed</b> (released). Until the applicant chooses, the stock stays held.</p>
+<p><b>Races</b>: every action re-reads the current status inside its transaction. A code accepted for a revision that is no longer waiting for that signer is refused with a clear message (PM-17).</p>
+
+<h3 id="pr-reqs">7.4 Requirements</h3>
+<div class="scroll"><table>
+<thead><tr><th>ID</th><th>Pri</th><th>Requirement</th><th>Acceptance criteria</th><th>Refs</th></tr></thead>
+<tbody>
+<tr><td class="id">PR-01</td><td>Must</td><td>Create a request: company, requesting department (required), project (optional, from the list), required-by date, deliver to, notes; lines with item, unit, quantity, remarks; attachments.</td><td>A 5-line request can be created on a phone in under 3 minutes by a trained user; required fields are validated inline.</td><td class="refs">D-45, D-69</td></tr>
+<tr><td class="id">PR-02</td><td>Must</td><td>Item entry: type-ahead search over the store catalogue (name, item number, aliases, Arabic and English, Arabic letters normalised); if not found, add a new item (name, unit, description), which enters the catalogue as "not stocked". Quantities are in the item's unit.</td><td>Search returns in under 500 ms on 20,000 items; "اسمنت" finds "إسمنت"; a new item is searchable at once.</td><td class="refs">D-67, A-21</td></tr>
+<tr><td class="id">PR-03</td><td>Must</td><td>Offline drafts: the installed app keeps drafts and a catalogue snapshot on the phone and works without signal. New items added offline are provisional until synced. Signing needs a connection: when the app is opened online, the draft syncs and the applicant signs.</td><td>A draft written in flight mode survives closing the app and syncs on the next online open; sending without a connection shows "waiting for connection" and never loses the draft.</td><td class="refs">D-85</td></tr>
+<tr><td class="id">PR-04</td><td>Must</td><td>Sign and send (T-02) with the signing service (PLT-08); the number is given at that moment.</td><td>Numbers are unique and gap-free per company and year, even when two applicants send at the same second.</td><td class="refs">A-09</td></tr>
+<tr><td class="id">PR-05</td><td>Must</td><td>Store check hand-off: the lines go to the store for matching (INT-02) and the store manager is emailed from store@.</td><td>The request appears in "Store: waiting for me" within 10 seconds of signing.</td><td class="refs">D-32, D-33</td></tr>
+<tr><td class="id">PR-06</td><td>Must</td><td>Split after the store manager signs (T-04, T-05): confirmed quantities are reserved; the rest is to buy. The applicant is emailed what to collect and what goes to purchase.</td><td>For 10 requested and 3 confirmed, 3 are reserved and 7 go to buy.</td><td class="refs">D-30, D-62, A-12, A-13, D-78</td></tr>
+<tr><td class="id">PR-07</td><td>Must</td><td>Nothing to buy: the revision becomes Fulfilled from store and never reaches procurement.</td><td>No email goes to procurement for a fully available request.</td><td class="refs">D-30</td></tr>
+<tr><td class="id">PR-08</td><td>P2</td><td>General manager approval above a value threshold.</td><td>Moved to phase 2.</td><td class="refs">D-96, Q-54</td></tr>
+<tr><td class="id">PR-09</td><td>P2</td><td>General manager approves or returns.</td><td>Moved to phase 2.</td><td class="refs">D-96, Q-59</td></tr>
+<tr><td class="id">PR-10</td><td>Must</td><td>Send to procurement (T-04): the document service renders and seals the PDF of lines to buy (applicant and store manager signatures), and it is emailed from pr@almiras.com to the company's procurement manager(s) with a link.</td><td>The PDF follows DOC-01; the email arrives with the PDF attached and a link to accept or return.</td><td class="refs">D-44, D-51, D-66, D-100</td></tr>
+<tr><td class="id">PR-11</td><td>Must</td><td>Return by procurement (T-07, T-08): whole revision or selected lines, with a reason.</td><td>Returning 2 of 5 lines leaves 3 with procurement and opens revision 02 with the 2 returned lines; revision 01's PDF and signatures stay valid.</td><td class="refs">D-63, D-94, A-29</td></tr>
+<tr><td class="id">PR-12</td><td>Must</td><td>Correct and resubmit: the correction draft is edited and signed again; earlier signatures do not carry over to it; it restarts at the store check, which checks only quantities not already reserved or issued.</td><td>Revision numbers increase; each PDF shows its revision; a carried line is never reserved twice.</td><td class="refs">D-08, D-94</td></tr>
+<tr><td class="id">PR-13</td><td>Must</td><td>Withdraw (T-03) or cancel (T-09, T-10) with a reason.</td><td>The request stays visible with its final status; reserved stock returns to available at once.</td><td class="refs">D-64</td></tr>
+<tr><td class="id">PR-14</td><td>Should</td><td>PDF export at any stage: drafts and unfinished stages carry a diagonal status watermark and no seal.</td><td>A draft PDF says "Draft" across each page; the final one carries no watermark and is sealed.</td><td class="refs">D-10</td></tr>
+<tr><td class="id">PR-15</td><td>Must</td><td>Lists: my requests, waiting for me, all requests by department and project, overdue (past required-by date), with filters; export to Excel (Should).</td><td>Export opens in Excel with Arabic text intact.</td><td class="refs">D-74</td></tr>
+<tr><td class="id">PR-16</td><td>Must</td><td>Accept (T-06): one tap from the request screen or the email link (after sign-in).</td><td>After acceptance the return actions disappear; the applicant is emailed.</td><td class="refs">D-98</td></tr>
+<tr><td class="id">PR-17</td><td>Must</td><td>Uncollected reservations: day-10 reminder, day-14 Not collected, and the applicant's three choices (section 7.3).</td><td>With a clock moved forward, the reminder goes on day 10 and the choice appears on day 14; "send to purchase" opens a correction draft with that quantity.</td><td class="refs">D-95</td></tr>
 </tbody></table></div>
 
 <h2 id="store">8. Store system requirements</h2>
 <div class="scroll"><table>
-<thead><tr><th>ID</th><th>Requirement</th><th>Acceptance criteria</th><th>Refs</th></tr></thead>
+<thead><tr><th>ID</th><th>Pri</th><th>Requirement</th><th>Acceptance criteria</th><th>Refs</th></tr></thead>
 <tbody>
-<tr><td class="id">ST-01</td><td>Item catalogue: internal ID, item number, name (EN, AR), description, unit, condition, notes, unit value (SAR), status (stocked, not stocked), aliases for matching. Separate from stock balances.</td><td>An item can exist with zero stock; one item can sit in several locations.</td><td class="refs">D-36, D-86, A-21</td></tr>
-<tr><td class="id">ST-02</td><td>Units: a list grown by users; condition values: new, used, damaged, scrap.</td><td>Adding a unit from a request makes it available to everyone.</td><td class="refs">D-67, D-79</td></tr>
-<tr><td class="id">ST-03</td><td>Locations: the main store with zones or shelves; project site stores appear only as parties on notes in phase 1.</td><td>Stock can be moved between zones of the main store.</td><td class="refs">D-54, A-24, A-27</td></tr>
-<tr><td class="id">ST-04</td><td>Stock ledger: every receipt, issue, transfer, adjustment and opening balance is a ledger line; balances are computed from it. Every line records the owner (the company or another subsidiary).</td><td>The balance of any item at any past date can be reproduced from the ledger.</td><td class="refs">D-55, A-14, D-86</td></tr>
-<tr><td class="id">ST-05</td><td>Ownership: stock owned by another subsidiary is flagged, excluded from the company's value, year-end figures and reports, and never offered when matching requests; it leaves only to its owner or with the owner's approval.</td><td>Matching never proposes another subsidiary's stock.</td><td class="refs">D-55, A-25</td></tr>
-<tr><td class="id">ST-06</td><td>Valuation: unit value in SAR; receipts update the weighted average cost for the year (working assumption, to confirm with accounting).</td><td>Average cost after two receipts is computed correctly to 4 decimals.</td><td class="refs">D-75, Q-40</td></tr>
-<tr><td class="id">ST-07</td><td>Excel import (super admin): upload, column mapping saved for reuse, row checks, preview; a repeat import shows differences per field and the admin chooses add, keep old or take new; quantities enter as opening-balance movements; import log kept.</td><td>Importing the same file twice with no changes reports "no differences".</td><td class="refs">D-35, D-76</td></tr>
-<tr><td class="id">ST-08</td><td>Stock check screen: requests waiting; per line the suggested match with confidence, on hand, reserved, available; search and link by name or item number; confirm a quantity up to available; sign (PLT-08).</td><td>The confirmed quantity cannot exceed available; unmatched lines can be confirmed as 0.</td><td class="refs">D-32, D-52, D-62</td></tr>
-<tr><td class="id">ST-09</td><td>Reservations: created when the store manager signs; released on issue, cancellation, return or after an expiry the super admin sets (default 14 days, Q-60).</td><td>Two requests can never be promised the same unit.</td><td class="refs">A-13, Q-60</td></tr>
-<tr><td class="id">ST-10</td><td>Goods received note (إيصال استلام مواد): created on its own (supplier delivery, return from a project, subsidiary materials); from, to (general parties), date, lines (item, description, quantity, unit, zone, remarks and inspection), owner; photos and attachments.</td><td>Posting increases stock for the chosen owner and zone.</td><td class="refs">D-37, D-38, D-47, D-55</td></tr>
-<tr><td class="id">ST-11</td><td>Material issue note (إيصال صرف مواد): from a reservation (purchase request) or on its own; posting decreases stock and releases the reservation.</td><td>Issuing less than reserved keeps the remainder reserved until released.</td><td class="refs">D-47, D-78</td></tr>
-<tr><td class="id">ST-12</td><td>On-the-spot signing for notes: the store manager types the counterpart's name, the counterpart signs with a finger and a photo is taken; the store manager signs as preparer (PLT-08). Incoming: preparer is also receiver.</td><td>A note cannot post without the counterpart's name, signature and photo.</td><td class="refs">D-39, D-77, A-16, Q-55, Q-61</td></tr>
-<tr><td class="id">ST-13</td><td>Note numbering per company and type: <code>LZ-GRN-2026-0001</code>, <code>LZ-MIN-2026-0001</code>; signed PDF per note.</td><td>Gap-free per company, type and year.</td><td class="refs">D-47, A-19</td></tr>
-<tr><td class="id">ST-14</td><td>Returns and transfers: a return from a project is a goods received note from that project; a transfer to a site store is a material issue note to that project.</td><td>Both appear on the item card.</td><td class="refs">D-86</td></tr>
-<tr><td class="id">ST-15</td><td>Stock count and adjustments: count sheet by zone, counted quantities, variances, adjustment posted after approval (Q-62).</td><td>Variances post as adjustment lines with a reason.</td><td class="refs">D-86, Q-62</td></tr>
-<tr><td class="id">ST-16</td><td>Item card: all movements, balance and value over time, by owner.</td><td>Matches the ledger for any date range.</td><td class="refs">D-86</td></tr>
-<tr><td class="id">ST-17</td><td>Reports scaffolding: stock by item, location and owner at a date; movements by period; export to Excel.</td><td>Reports exclude other owners' stock from company totals.</td><td class="refs">D-40, D-55</td></tr>
-<tr><td class="id">ST-18</td><td>Standalone use: the store system works without procurement (notes, counts, reports).</td><td>All store screens work for a company with procurement switched off.</td><td class="refs">D-80</td></tr>
+<tr><td class="id">ST-01</td><td>Must</td><td>Item catalogue: internal ID, item number, name (EN, AR), description, unit, unit category, notes, status (stocked, not stocked), aliases, empty Odoo ID. Condition and value live on stock balances, not on the item.</td><td>An item can exist with zero stock; one item can sit in several locations and conditions.</td><td class="refs">D-36, D-86, A-21</td></tr>
+<tr><td class="id">ST-02</td><td>Must</td><td>Units: a list grown by users, each in a category (count, length, weight, volume, area); condition values: new, used, damaged, scrap.</td><td>Adding a unit from a request makes it available to everyone.</td><td class="refs">D-67, D-79</td></tr>
+<tr><td class="id">ST-03</td><td>Must</td><td>Locations: the main store with zones or shelves; project site stores appear only as parties on notes in phase 1. Parties are a general list: store, supplier, subsidiary, project, person.</td><td>Stock can be moved between zones of the main store.</td><td class="refs">D-38, D-54, A-24, A-27</td></tr>
+<tr><td class="id">ST-04</td><td>Must</td><td>Stock ledger: every opening balance, receipt, issue and transfer is a ledger line; balances by item, location, owner and condition are kept from it in the same transaction. Every line records the operating company and the owner company.</td><td>The balance of any item at any past date can be reproduced from the ledger; reserved never exceeds on hand (database constraint).</td><td class="refs">D-55, A-14, D-86</td></tr>
+<tr><td class="id">ST-05</td><td>Must</td><td>Ownership: matching offers only stock owned by the requesting company in new or used condition; another subsidiary's stock is flagged, kept out of the company's value and reports, and leaves only to its owner.</td><td>Matching never proposes another owner's stock, or damaged or scrap stock.</td><td class="refs">D-55, A-25</td></tr>
+<tr><td class="id">ST-06</td><td>Must</td><td>Valuation: unit cost in SAR; perpetual moving average per item and owner, updated on each receipt. A goods received line takes an optional unit cost; without one it uses the current average.</td><td>Average after two receipts (10 at 5.00 and 30 at 7.00) is 6.5000; issues do not change the average.</td><td class="refs">D-75, D-102, Q-40</td></tr>
+<tr><td class="id">ST-07</td><td>Must</td><td>Excel import (super admin, one-time): upload, column mapping (including owner and condition), row checks, preview; a repeat import shows differences per field and the admin chooses add, keep old or take new; quantities enter as opening-balance ledger lines; import log kept.</td><td>Importing the same file twice reports "no differences"; a row with a bad unit is listed and skipped, never half-imported.</td><td class="refs">D-35, D-55, D-76</td></tr>
+<tr><td class="id">ST-08</td><td>Must</td><td>Stock check screen: requests waiting; per line the suggested match with confidence, on hand, reserved, available; search and link by name or item number; confirm a quantity up to available in the item's unit; sign (PLT-08).</td><td>The confirmed quantity cannot exceed available at signing time; unmatched lines can be confirmed as 0.</td><td class="refs">D-32, D-52, D-62</td></tr>
+<tr><td class="id">ST-09</td><td>Must</td><td>Reservations: created when the store manager signs; 14 days; reminder on day 10; released on issue, cancellation, return, withdrawal or the applicant's choice (PR-17).</td><td>Two requests can never be promised the same unit, even under concurrent signing.</td><td class="refs">A-13, D-95</td></tr>
+<tr><td class="id">ST-10</td><td>Must</td><td>Goods received note (إيصال استلام مواد): from, to (parties), date, lines (item, description, quantity, unit, zone, condition, optional unit cost, remarks and inspection), owner; photos and attachments. Number given at posting.</td><td>Posting increases stock for the chosen owner, zone and condition.</td><td class="refs">D-37, D-38, D-47, D-55, D-102</td></tr>
+<tr><td class="id">ST-11</td><td>Must</td><td>Material issue note (إيصال صرف مواد): from a reservation (purchase request) or on its own; posting decreases stock and the reservation.</td><td>Issuing less than reserved keeps the remainder reserved until it is collected or released.</td><td class="refs">D-47, D-78</td></tr>
+<tr><td class="id">ST-12</td><td>Must</td><td>On-the-spot signing: the store manager types the counterpart's name, the counterpart signs with a finger, and one photo shows the materials and the person together; the store manager signs as preparer inside a signing window (PLT-08a). Incoming: the preparer is also the receiver.</td><td>A note cannot post without the counterpart's name, signature and photo.</td><td class="refs">D-39, D-77, D-104, D-106, A-16</td></tr>
+<tr><td class="id">ST-13</td><td>Must</td><td>Note numbering at posting, per company, type and year: <code>LZ-GRN-2026-0001</code>, <code>LZ-MIN-2026-0001</code>; sealed PDF per note. Posted notes are never edited; a mistake is corrected by an opposite note.</td><td>Gap-free per company, type and year; a draft that never posts uses no number.</td><td class="refs">D-47, A-19</td></tr>
+<tr><td class="id">ST-14</td><td>Should</td><td>Returns and transfers: a return from a project is a goods received note from that project; a transfer to a site store is a material issue note to that project.</td><td>Both appear on the item card.</td><td class="refs">D-86</td></tr>
+<tr><td class="id">ST-15</td><td>P2</td><td>Stock count and adjustments.</td><td>Moved to phase 2.</td><td class="refs">D-107, Q-62</td></tr>
+<tr><td class="id">ST-16</td><td>Should</td><td>Item card: all movements, balance and value over time, by owner and condition.</td><td>Matches the ledger for any date range.</td><td class="refs">D-86</td></tr>
+<tr><td class="id">ST-17</td><td>Could</td><td>Reports: stock by item, location and owner at a date; movements by period; export to Excel.</td><td>Company totals exclude other owners' stock.</td><td class="refs">D-40, D-55</td></tr>
+<tr><td class="id">ST-18</td><td>Should</td><td>Standalone use: with procurement switched off for a company (PLT-03), every store screen still works.</td><td>All store screens work for a company with procurement off.</td><td class="refs">D-80</td></tr>
 </tbody></table></div>
 
-<h2 id="integration">9. Integration between the systems</h2>
-<p>Synchronous calls for reads and commands, plus an event log (outbox) for state changes. Every command is idempotent with a request key; failed deliveries retry with back-off and alert after 5 failures (A-22).</p>
+<h2 id="integration">9. Integration between the modules</h2>
+<p>Modules call each other through typed interfaces inside the API, and record state changes as business events. Each module has an append-only <code>business_event</code> table (the replayable log for Odoo later, D-26), an outbox that delivers events and an inbox that ignores duplicates. Every event carries the aggregate ID, a per-aggregate sequence number and a schema version. Every command carries an idempotency key. Failed deliveries retry with back-off and raise an alert after 5 failures (A-22). A nightly job reconciles reservations between procurement and store.</p>
 <div class="scroll"><table>
 <thead><tr><th>ID</th><th>Interaction</th><th>Direction</th></tr></thead>
 <tbody>
-<tr><td class="id">INT-01</td><td>Search catalogue; create "not stocked" item; create unit.</td><td>Procurement to store</td></tr>
-<tr><td class="id">INT-02</td><td>Submit lines for stock check (request, revision, lines).</td><td>Procurement to store</td></tr>
-<tr><td class="id">INT-03</td><td>Stock check signed: per line confirmed quantity, linked item, reservation ID.</td><td>Store to procurement (event)</td></tr>
-<tr><td class="id">INT-04</td><td>Release reservations (cancel, return, withdraw).</td><td>Procurement to store</td></tr>
+<tr><td class="id">INT-01</td><td>Search catalogue; create "not stocked" item; create unit.</td><td>Procurement to store (call)</td></tr>
+<tr><td class="id">INT-02</td><td>Submit lines for stock check (request, revision, lines, quantities already reserved or issued).</td><td>Procurement to store (command)</td></tr>
+<tr><td class="id">INT-03</td><td>Stock check signed: per line confirmed quantity, linked item, reservation ID, signing evidence ID.</td><td>Store to procurement (event)</td></tr>
+<tr><td class="id">INT-04</td><td>Release reservations (cancel, return, no longer needed).</td><td>Procurement to store (command)</td></tr>
 <tr><td class="id">INT-05</td><td>Material issued for a request line.</td><td>Store to procurement (event)</td></tr>
-<tr><td class="id">INT-06</td><td>Average unit price for lines to buy (threshold estimate).</td><td>Procurement to store</td></tr>
+<tr><td class="id">INT-06</td><td>Average unit price for lines to buy.</td><td>P2 (threshold moved, D-96)</td></tr>
+<tr><td class="id">INT-07</td><td>Reservation reminder due (day 10) and expired (day 14).</td><td>Store to procurement (event)</td></tr>
+<tr><td class="id">INT-08</td><td>Stock check withdrawn or superseded by a new revision.</td><td>Procurement to store (command)</td></tr>
+<tr><td class="id">INT-09</td><td>Item or unit merged (alias added).</td><td>Store to procurement (event)</td></tr>
+<tr><td class="id">INT-10</td><td>Verify signing code and record evidence; returns an evidence ID.</td><td>Procurement or store to platform (call)</td></tr>
 </tbody></table></div>
+<p>Acceptance: contract tests cover every interaction above; replaying any event twice changes nothing; a delivery stopped mid-way and restarted leaves both modules consistent.</p>
 
 <h2 id="documents">10. Documents and notifications</h2>
 <div class="scroll"><table>
-<thead><tr><th>ID</th><th>Requirement</th><th>Refs</th></tr></thead>
+<thead><tr><th>ID</th><th>Pri</th><th>Requirement</th><th>Refs</th></tr></thead>
 <tbody>
-<tr><td class="id">DOC-01</td><td>Purchase request PDF as in the approved sample: bilingual letterhead (legal names, commercial registration, address, logo), title band, detail grid (request number and revision, date, required by, status, department, project, project number, deliver to), six-column item table, attachments list, notes, two signature boxes, QR verification footer, page numbers; runs to more pages without limit; company colours and font.</td><td class="refs">D-41, D-44, D-49, D-50, D-68, D-69, D-84</td></tr>
-<tr><td class="id">DOC-02</td><td>Goods received note and material issue note PDFs in the same family (layout to design in the UI stage): parties, lines, owner, zone, inspection remarks, photos list, three signature boxes (prepared, checked, received).</td><td class="refs">D-37, A-16</td></tr>
-<tr><td class="id">DOC-03</td><td>Every final PDF is sealed with the company key and an independent timestamp; file names follow the Almiras standard, e.g. <code>Lizam - Purchase Request LZ-PR-2026-0147 - Rev02.pdf</code>.</td><td class="refs">D-51, A-19</td></tr>
-<tr><td class="id">DOC-04</td><td>Email events: code for signing or sign-in; request waiting for store check; what to collect from the store; request awaiting general manager approval; request returned (with reason); request sent to procurement (with PDF); request withdrawn or cancelled; delegation granted, ending, ended; note signed (copy to counterpart owner where relevant).</td><td class="refs">D-73, PLT-10</td></tr>
+<tr><td class="id">DOC-01</td><td>Must</td><td>Purchase request PDF as in the approved sample: bilingual letterhead (legal names, commercial registration, address, logo), title band, detail grid (request number and revision, date, required by, status "With procurement", department, project, project number, deliver to), six-column item table listing only lines to buy, where "Available in store" is the confirmed quantity and "To buy" is quantity minus that (D-100); attachments list; notes; two signature boxes labelled "Applicant" and "Store manager", with "on behalf of" when a delegate signed; QR verification. Real pagination: the table header repeats, rows never split, "Page x of y" on every page. Company colours and font; no Almiras branding on subsidiary documents.</td><td class="refs">D-41, D-44, D-49, D-50, D-69, D-84, D-87, D-100</td></tr>
+<tr><td class="id">DOC-02</td><td>Must</td><td>Goods received note and material issue note PDFs in the same family (layout to design in the UI stage): parties, lines, owner, zone, condition, inspection remarks, the photo, three signature boxes (prepared, checked, received).</td><td class="refs">D-37, A-16, D-104</td></tr>
+<tr><td class="id">DOC-03</td><td>Must</td><td>Every final PDF is sealed with the company key (PAdES) and an RFC 3161 timestamp. Never seal without a timestamp: try two timestamp servers, then queue and retry, and alert. The seal footer appears only on the sealed final. The SHA-256 of every sealed file is stored. File names follow the Almiras standard, e.g. <code>Lizam - Purchase Request LZ-PR-2026-0147 - Rev02.pdf</code>.</td><td class="refs">D-51, A-19</td></tr>
+<tr><td class="id">DOC-04</td><td>Must</td><td>Email events and mailbox: sign-in or signing code (erp@); delegation granted, ending, ended (erp@); reassignment (erp@); request waiting for store check (store@); what to collect, reservation reminder and Not collected (store@); request sent to procurement with PDF, returned with reason, accepted, withdrawn or cancelled (pr@).</td><td class="refs">D-73, D-103, PLT-10</td></tr>
+<tr><td class="id">DOC-05</td><td>Must</td><td>Attachments that are images or PDFs are embedded inside the sealed request PDF after the main pages; other files (for example CAD drawings) are listed by title, note and file name only.</td><td class="refs">D-68, D-99</td></tr>
 </tbody></table></div>
 
 <h2 id="data">11. Data model outline and Odoo mapping</h2>
-<p>Every business row carries a company. Signed revisions are immutable; changes create new revisions. Quantities and money use decimals. Times are stored in UTC and shown in Asia/Riyadh. Nothing is hard-deleted (A-10).</p>
+<p>Conventions on every table: a UUID primary key; an empty <code>odoo_id</code> on mapped tables (D-26); the operating company, plus the owner company where stock is concerned; decimals for quantities (numeric 18,4) and money (numeric 18,4, SAR); times stored in UTC and shown in Asia/Riyadh; no hard deletes (A-10); signed revisions and posted notes immutable; numbers given at posting.</p>
 <div class="scroll"><table>
-<thead><tr><th>Entity</th><th>System</th><th>Odoo counterpart (phase 3)</th></tr></thead>
+<thead><tr><th>Entity</th><th>Module</th><th>Odoo counterpart (phase 3)</th></tr></thead>
 <tbody>
-<tr><td>Company, settings</td><td>Platform</td><td>res.company</td></tr>
-<tr><td>User, role assignment, delegation</td><td>Platform</td><td>res.users, res.groups</td></tr>
+<tr><td>Company, settings (versioned), platform mailboxes</td><td>Platform</td><td>res.company</td></tr>
+<tr><td>User, role assignment, delegation, reassignment</td><td>Platform</td><td>res.users, res.groups</td></tr>
 <tr><td>Department, project</td><td>Platform</td><td>hr.department, account.analytic.account</td></tr>
-<tr><td>Signature profile, signature evidence, audit entry</td><td>Platform</td><td>(kept in our platform; mail.message for history)</td></tr>
-<tr><td>Purchase request, revision, line, attachment, approval, return</td><td>Procurement</td><td>purchase.request (OCA module as reference), ir.attachment</td></tr>
-<tr><td>Item, unit</td><td>Store</td><td>product.template / product.product, uom.uom</td></tr>
-<tr><td>Location, zone</td><td>Store</td><td>stock.location</td></tr>
+<tr><td>Signature profile, signing evidence, email code, audit entry</td><td>Platform</td><td>(kept in our platform; mail.message for history)</td></tr>
+<tr><td>Purchase request, revision, line quantities, attachment, return, acceptance</td><td>Procurement</td><td>purchase.request (OCA module as reference), ir.attachment</td></tr>
+<tr><td>Item, alias, unit, unit category</td><td>Store</td><td>product.template / product.product, uom.uom, uom.category</td></tr>
+<tr><td>Location, zone, party</td><td>Store</td><td>stock.location, res.partner</td></tr>
 <tr><td>Stock ledger line</td><td>Store</td><td>stock.move / stock.move.line</td></tr>
-<tr><td>Balance by item, location, owner</td><td>Store</td><td>stock.quant (owner_id matches D-55)</td></tr>
+<tr><td>Balance by item, location, owner, condition</td><td>Store</td><td>stock.quant (owner_id matches D-55)</td></tr>
+<tr><td>Moving average cost by item and owner</td><td>Store</td><td>product standard_price (AVCO)</td></tr>
 <tr><td>Goods received note, material issue note</td><td>Store</td><td>stock.picking (incoming, outgoing)</td></tr>
-<tr><td>Reservation</td><td>Store</td><td>stock reservation on stock.move</td></tr>
-<tr><td>Stock count, adjustment</td><td>Store</td><td>stock.quant inventory mode</td></tr>
+<tr><td>Reservation</td><td>Store</td><td>stock.move reservation</td></tr>
+<tr><td>Business event (per module)</td><td>All</td><td>(replayed into Odoo when connected)</td></tr>
 </tbody></table></div>
 
 <h2 id="nfr">12. Non-functional requirements</h2>
 <div class="scroll"><table>
-<thead><tr><th>ID</th><th>Requirement</th></tr></thead>
+<thead><tr><th>ID</th><th>Requirement</th><th>Check</th></tr></thead>
 <tbody>
-<tr><td class="id">NFR-01</td><td><b>Mobile-first:</b> every applicant and store manager task works on a phone (360 px wide) with one hand; touch targets at least 44 px.</td></tr>
-<tr><td class="id">NFR-02</td><td><b>Performance:</b> screens interactive in under 2 seconds on 4G; search under 500 ms; PDF ready within 10 seconds of the final signature.</td></tr>
-<tr><td class="id">NFR-03</td><td><b>Scale:</b> designed for 8 companies, 100 users, 500 requests and 2,000 notes a month, 20,000 items, with headroom of 10 times (D-85).</td></tr>
-<tr><td class="id">NFR-04</td><td><b>Availability:</b> 99.5% monthly during working hours (Sunday to Thursday, 7:00 to 19:00 Riyadh); planned maintenance outside them.</td></tr>
-<tr><td class="id">NFR-05</td><td><b>Backups:</b> daily database backups and object storage versioning; restore tested every quarter; recovery point 24 hours, recovery time 8 hours.</td></tr>
-<tr><td class="id">NFR-06</td><td><b>Retention:</b> records and signed documents kept at least 10 years; nothing hard-deleted.</td></tr>
-<tr><td class="id">NFR-07</td><td><b>Accessibility:</b> WCAG 2.2 AA.</td></tr>
-<tr><td class="id">NFR-08</td><td><b>Languages:</b> English and Arabic, right-to-left, Arabic written natively.</td></tr>
-<tr><td class="id">NFR-09</td><td><b>Portability:</b> containers, PostgreSQL, S3-compatible storage; runs on Railway now and AWS later without code changes (D-15).</td></tr>
-<tr><td class="id">NFR-10</td><td><b>Observability:</b> structured logs, error tracking, health checks, alerts on failed emails, failed integrations and failed seals.</td></tr>
+<tr><td class="id">NFR-01</td><td><b>Mobile-first:</b> every applicant and store manager task works on a phone (360 px wide) with one hand; touch targets at least 44 px.</td><td>End-to-end tests run at 360 px and 1280 px.</td></tr>
+<tr><td class="id">NFR-02</td><td><b>Performance:</b> screens interactive in under 2 seconds on 4G; search under 500 ms; PDF ready within 10 seconds of the final signature.</td><td>Measured in staging with seeded data (NFR-03).</td></tr>
+<tr><td class="id">NFR-03</td><td><b>Scale:</b> 8 companies, 100 users, 500 requests and 2,000 notes a month, 20,000 items, with ten times headroom (D-85).</td><td>Load test with ten times the monthly volume.</td></tr>
+<tr><td class="id">NFR-04</td><td><b>Availability:</b> 99.5% monthly during working hours (Sunday to Thursday, 7:00 to 19:00 Riyadh); maintenance outside them.</td><td>Uptime monitor on the health endpoint.</td></tr>
+<tr><td class="id">NFR-05</td><td><b>Backups:</b> daily database dumps of all three databases to storage outside the hosting platform; object storage versioning, with object lock on sealed PDFs; reconciliation check after restore; restore drill every quarter; recovery point 24 hours, recovery time 8 hours.</td><td>First drill before go-live, recorded.</td></tr>
+<tr><td class="id">NFR-06</td><td><b>Retention:</b> records and signed documents kept at least 10 years; nothing hard-deleted.</td><td>No delete path in the API for business records.</td></tr>
+<tr><td class="id">NFR-07</td><td><b>Accessibility:</b> WCAG 2.2 AA.</td><td>Automated checks in end-to-end tests; UI/UX review.</td></tr>
+<tr><td class="id">NFR-08</td><td><b>Languages:</b> English and Arabic, right-to-left, Arabic written natively.</td><td>Every string exists in both catalogues (build fails otherwise).</td></tr>
+<tr><td class="id">NFR-09</td><td><b>Portability:</b> containers, PostgreSQL 16, S3-compatible storage; runs on Railway now and AWS later without code changes (D-15).</td><td>Local stack runs with Docker Compose and MinIO.</td></tr>
+<tr><td class="id">NFR-10</td><td><b>Observability:</b> structured logs with request IDs, error tracking, health checks, alerts on failed emails, failed event deliveries and failed seals.</td><td>Each alert fires in a staging test.</td></tr>
 </tbody></table></div>
 
 <h2 id="security">13. Security and privacy</h2>
 <div class="scroll"><table>
 <thead><tr><th>ID</th><th>Requirement</th></tr></thead>
 <tbody>
-<tr><td class="id">SEC-01</td><td>OWASP ASVS 4 Level 2 as the baseline; security review before go-live.</td></tr>
-<tr><td class="id">SEC-02</td><td>Every query scoped by company and role; access checks on the server for every request and file.</td></tr>
+<tr><td class="id">SEC-01</td><td>OWASP ASVS 4 Level 2 as the baseline; security review at the plan gate and before go-live.</td></tr>
+<tr><td class="id">SEC-02</td><td>Every query scoped by company and role on the server; every file served only after an access check.</td></tr>
 <tr><td class="id">SEC-03</td><td>Email codes: random, hashed at rest, single use, bound to user, document revision and action; rate limited per user and IP.</td></tr>
-<tr><td class="id">SEC-04</td><td>Microsoft Graph mail permission limited to the function mailboxes only (RBAC for Applications).</td></tr>
-<tr><td class="id">SEC-05</td><td>Seal keys and secrets in the hosting provider's secret store; never in code or logs; rotation documented.</td></tr>
-<tr><td class="id">SEC-06</td><td>Files in private storage, served through short-lived signed links; photo location metadata stripped.</td></tr>
-<tr><td class="id">SEC-07</td><td>Audit log append-only and tamper-evident (hash chained).</td></tr>
+<tr><td class="id">SEC-04</td><td>Microsoft Graph mail permission limited to the three function mailboxes (RBAC for Applications in Exchange Online); directory read limited to what user search needs.</td></tr>
+<tr><td class="id">SEC-05</td><td>Seal keys and secrets in the hosting provider's secret store, never in code, the repository or logs; a signer interface so a key service can replace it later; retired certificates kept for verification; rotation documented.</td></tr>
+<tr><td class="id">SEC-06</td><td>Files in private storage, served through short-lived signed links; image location metadata stripped.</td></tr>
+<tr><td class="id">SEC-07</td><td>Audit log insert-only for the application role, blocking trigger, hash chain, chain head timestamped daily.</td></tr>
 <tr><td class="id">SEC-08</td><td>Personal data (names, emails, signatures, photos of people, IP addresses) listed with purpose and retention, in line with the Saudi PDPL.</td></tr>
+<tr><td class="id">SEC-09</td><td>Sessions: server-side, HttpOnly, Secure, SameSite cookies; idle timeout 8 hours; CSRF protection on every state change; security headers and a strict content security policy.</td></tr>
+<tr><td class="id">SEC-10</td><td>Each module connects with its own database user, which has rights only on its own database.</td></tr>
 </tbody></table></div>
 
-<h2 id="architecture">14. Proposed architecture and technology</h2>
-<p>For review by the senior full-stack engineer before the implementation plan.</p>
+<h2 id="architecture">14. Architecture and technology</h2>
+<p>Accepted at the PRD v0.1 review (ENG-02, ENG-05, ENG-10, ENG-14, ENG-17, ENG-20). Hosting: Railway first, AWS later, no data-residency requirement (D-15).</p>
 <ul>
-  <li><b>Front end:</b> one web app (Next.js, React, TypeScript) with GodUI on shadcn/ui and Tailwind; installable as a progressive web app for offline drafts (IndexedDB); next-intl for English and Arabic with right-to-left.</li>
-  <li><b>Back end:</b> TypeScript services for platform, procurement and store (NestJS or Fastify), each with its own PostgreSQL database (one Postgres server at first, separate databases and users); Drizzle or Prisma for data access; pg-boss for jobs and the event outbox.</li>
-  <li><b>Document service:</b> Python (Playwright rendering, pyHanko sealing with RFC 3161 timestamps), as proven in the sample.</li>
-  <li><b>Identity and mail:</b> Microsoft Entra ID (OpenID Connect) for sign-in; Microsoft Graph for directory search and sending from function mailboxes.</li>
+  <li><b>Shape:</b> a modular monolith. One TypeScript API (Node.js, Fastify) holds the platform, procurement and store modules. Each module has its own PostgreSQL database and database user, and talks to the others only through their interfaces and events.</li>
+  <li><b>Satellites:</b> a Python document service (Jinja2, Playwright rendering, pyHanko sealing with RFC 3161 timestamps, as proven in the sample) and ClamAV for malware scanning, both reachable only on the private network.</li>
+  <li><b>Events:</b> append-only <code>business_event</code> table, outbox and inbox in each module; pg-boss only for job delivery and timers.</li>
+  <li><b>Front end:</b> one React single-page app built with Vite, installable as a progressive web app for offline drafts (IndexedDB); GodUI on shadcn/ui and Tailwind; English and Arabic with right-to-left. The theme waits for the GodUI theme from Mohamed (D-57).</li>
+  <li><b>Identity and mail:</b> Microsoft Entra ID (OpenID Connect, authorization code with PKCE) for sign-in; Microsoft Graph for directory search and sending from the function mailboxes.</li>
+  <li><b>Data:</b> Drizzle ORM and SQL migrations per database; numeric decimals; UTC storage; the content fingerprint uses RFC 8785 canonical JSON and is computed only in the platform module.</li>
   <li><b>Storage:</b> S3-compatible object storage for attachments, signatures, photos and PDFs (Railway buckets now, Amazon S3 later).</li>
-  <li><b>Repository:</b> one monorepo (pnpm workspaces), shared types and UI package, GitHub Actions for tests and builds; Railway services per part.</li>
-  <li><b>Testing:</b> unit tests (Vitest), integration tests against real Postgres, contract tests between procurement and store, end-to-end tests (Playwright) for the critical paths on phone and desktop sizes.</li>
+  <li><b>Repository:</b> one pnpm monorepo with shared types; GitHub Actions for lint, type checks, tests and builds.</li>
+  <li><b>Testing:</b> unit tests (Vitest), integration tests against real PostgreSQL, contract tests between modules, golden tests for PDFs, end-to-end tests (Playwright) on phone and desktop sizes.</li>
 </ul>
 
 <h2 id="open">15. Open questions with working defaults</h2>
@@ -330,300 +378,342 @@ footer{color:var(--ink-muted);font-size:14px;margin-top:48px}
 <thead><tr><th>ID</th><th>Question</th><th>Working default</th></tr></thead>
 <tbody>
 <tr><td class="id">Q-05</td><td>Department or cost centre in place of project for non-project requests?</td><td>Department always, project optional (D-45).</td></tr>
-<tr><td class="id">Q-17</td><td>Reminders and escalation.</td><td>None in phase 1.</td></tr>
-<tr><td class="id">Q-28</td><td>Who drafts the e-signature policy?</td><td>We draft, legal reviews.</td></tr>
-<tr><td class="id">Q-40</td><td>Valuation method.</td><td>Weighted average cost for the year (D-75).</td></tr>
-<tr><td class="id">Q-54</td><td>What does the approval threshold measure?</td><td>Quantity to buy times average unit price where known (PR-08).</td></tr>
-<tr><td class="id">Q-55</td><td>What does the on-the-spot photo show?</td><td>The materials with the counterpart in frame.</td></tr>
-<tr><td class="id">Q-56</td><td>Document codes for the other seven companies; engineering office's English short name.</td><td>Codes proposed by us for approval.</td></tr>
-<tr><td class="id">Q-59</td><td>Does the general manager's approval appear on the PDF?</td><td>Yes, as an "Approved by" line under the two signatures.</td></tr>
-<tr><td class="id">Q-60</td><td>How long does a reservation last before release?</td><td>14 days, set by the super admin.</td></tr>
-<tr><td class="id">Q-61</td><td>Does the store manager need an email code to sign a goods received or material issue note?</td><td>Yes, same signing service (D-03).</td></tr>
-<tr><td class="id">Q-62</td><td>Who approves stock count adjustments?</td><td>The super admin.</td></tr>
+<tr><td class="id">Q-17</td><td>Reminders and escalation on waiting steps.</td><td>None in phase 1, apart from the reservation reminder (D-95).</td></tr>
+<tr><td class="id">Q-28</td><td>Who drafts the e-signature policy (D-02)?</td><td>We draft, legal reviews; the policy is adopted before go-live.</td></tr>
+<tr><td class="id">Q-40</td><td>Valuation method, to confirm with accounting.</td><td>Perpetual moving average per item and owner (ST-06).</td></tr>
+<tr><td class="id">Q-54, Q-59</td><td>General manager threshold and its place on the PDF.</td><td>Phase 2 (D-96).</td></tr>
+<tr><td class="id">Q-62</td><td>Who approves stock adjustments.</td><td>Phase 2 (D-107).</td></tr>
 </tbody></table></div>
 
 <h2 id="risks">16. Risks</h2>
 <div class="scroll"><table>
 <thead><tr><th>Risk</th><th>Mitigation</th></tr></thead>
 <tbody>
-<tr><td>Inventory data in Excel is incomplete or inconsistent.</td><td>Import checks and preview (ST-07); first stock count soon after go-live (ST-15).</td></tr>
-<tr><td>Item list fills with duplicates as applicants add items.</td><td>Search before adding, duplicate warnings, merge tool for the super admin (PLT-15).</td></tr>
+<tr><td>Inventory data in Excel is incomplete or inconsistent.</td><td>Import checks and preview (ST-07); stock counts follow in phase 2 (D-107).</td></tr>
+<tr><td>Item list fills with duplicates as applicants add items.</td><td>Search before adding, duplicate warnings, merge by alias (PLT-15).</td></tr>
 <tr><td>Email delivery delays block signing.</td><td>Code resend after 30 seconds; monitoring of mail failures (NFR-10).</td></tr>
-<tr><td>Two systems drift out of sync.</td><td>Idempotent commands, outbox, retries, nightly reconciliation of reservations (section 9).</td></tr>
+<tr><td>Modules drift out of sync.</td><td>Idempotent commands, outbox and inbox, retries, nightly reconciliation of reservations (section 9).</td></tr>
 <tr><td>Weak signal on site.</td><td>Offline drafts (PR-03); light pages; sending retries.</td></tr>
+<tr><td>Two products in one phase.</td><td>Small build phases with their own exit criteria (implementation plan).</td></tr>
+<tr><td>Adobe Reader warns about the self-issued seal.</td><td>The system record is the official copy (D-51); the verification page explains it.</td></tr>
+<tr><td>The GodUI theme is not yet available (D-57).</td><td>Backend and foundation first; screens start once the theme arrives and the UI/UX gate passes.</td></tr>
 </tbody></table></div>
 
 <h2 id="next">17. Next steps</h2>
 <ol>
-  <li>Reviews of this draft by the product manager and the senior full-stack engineer agents; findings reported to Mohamed.</li>
-  <li>Mohamed approves the PRD (version 1.0).</li>
-  <li>UI/UX stage: screens and journeys in GodUI, reviewed by the UI/UX reviewer.</li>
-  <li>Implementation plan in phases with dependencies, reviewed by the senior engineer and the cybersecurity auditor, added to this PRD.</li>
+  <li>Plan gate: the senior full-stack engineer, the cybersecurity auditor and the product manager review this PRD v0.2 with the implementation plan.</li>
+  <li>Mohamed answers the plan gate questions and approves the PRD and the plan.</li>
+  <li>Build phase 1A (foundation) starts; screens follow the UI/UX stage.</li>
 </ol>
-</div><div class="ar prd-body" lang="ar" dir="rtl"><!-- PRD body (Arabic). Mirrors tools/docs/prd_en.html section by section; requirement IDs stay identical. Written natively, not translated word for word. -->
+</div><div class="ar prd-body" lang="ar" dir="rtl"><!-- PRD body (Arabic). Mirrors tools/docs/prd_en.html section by section; requirement IDs stay identical. Written natively, not translated word for word. v0.2. -->
 
 <h2 id="summary-ar">1. الملخص</h2>
-<p>تستبدل المرحلة الأولى طلب الشراء الورقي بإجراء رقمي موقّع يمكن تتبّعه، وتمنح المستودع نظامًا خاصًا به حتى لا نشتري شيئًا موجودًا على رفوفنا. يرفع مقدّم الطلب طلبه من الجوال ويوقّعه برمز يصله بالبريد، فيطابق نظام المستودع كل بند مع المخزون، ثم يؤكد أمين المستودع المتوفر ويوقّع. تُحجز الكميات المتوفرة لتُصرف لاحقًا بإيصال صرف مواد موقّع، ويُرسل الباقي في ملف PDF مختوم إلى مدير المشتريات بالبريد. وعند هذه النقطة تنتهي المرحلة الأولى (<bdi class="rid">D-66</bdi>).</p>
+<p>تستبدل المرحلة الأولى طلب الشراء الورقي بإجراء رقمي موقّع يمكن تتبّعه، وتمنح المستودع نظامًا خاصًا به حتى لا نشتري شيئًا موجودًا على رفوفنا. يرفع مقدّم الطلب طلبه من الجوال ويوقّعه برمز يصله بالبريد، فيطابق نظام المستودع كل بند مع المخزون، ثم يؤكد أمين المستودع المتوفر ويوقّع. تُحجز الكميات المؤكدة أربعة عشر يومًا حتى يحضر من يستلمها بإيصال صرف مواد موقّع، أما البنود التي بقي فيها ما يُشترى فتصل إلى مدير المشتريات في ملف PDF مختوم بالبريد. يقبل مدير المشتريات الطلب بنقرة واحدة، أو يُرجعه كاملًا أو بندًا بندًا. وبالقبول تنتهي المرحلة الأولى (<bdi class="rid">D-66</bdi>، <bdi class="rid">D-98</bdi>).</p>
 <p>تقدّم المرحلة الأولى ثلاثة أجزاء على منصة واحدة عنوانها <code>erp.almiras.com</code>:</p>
 <ul>
-  <li><b>أساس المنصة</b>: الدخول بحساب Microsoft 365، والشركات وإعداداتها، والمستخدمون والأدوار، والتفويض، والتوقيع برموز البريد، وإنشاء ملفات PDF وختمها، وصفحة التحقق، والتنبيهات، وسجل التدقيق، والعربية والإنجليزية.</li>
-  <li><b>نظام المشتريات</b>: طلب الشراء الداخلي من المسودة حتى وصوله إلى المشتريات، ويشمل الإرجاع والإلغاء واعتماد المدير العام فوق حد معين.</li>
-  <li><b>نظام المستودع</b>: دليل الأصناف، ودفتر المخزون، والاستيراد من Excel، والمطابقة والحجز، وإيصالات الاستلام والصرف بتوقيع في الموقع، والجرد، وبطاقة الصنف، وتقارير أساسية. ويعمل منفردًا أيضًا (<bdi class="rid">D-80</bdi>).</li>
+  <li><b>أساس المنصة</b>: الدخول بحساب Microsoft 365، والشركات وإعداداتها، والمستخدمون والأدوار، والتفويض وإعادة الإسناد، والتوقيع برموز البريد، وإنشاء ملفات PDF وختمها، وصفحة التحقق، والتنبيهات بالبريد، وسجل التدقيق، والعربية والإنجليزية.</li>
+  <li><b>نظام المشتريات</b>: طلب الشراء الداخلي من المسودة حتى القبول، ومعه الإرجاع الكامل والجزئي والسحب والإلغاء.</li>
+  <li><b>نظام المستودع</b>: دليل الأصناف، ودفتر المخزون، والاستيراد من Excel لمرة واحدة، والمطابقة والحجز، وإيصالات الاستلام والصرف بتوقيع في الموقع، وبطاقة الصنف، وتقارير أساسية. ويعمل منفردًا أيضًا (<bdi class="rid">D-80</bdi>).</li>
 </ul>
+<p><b>ما تغيّر منذ النسخة 0.1.</b> انتقل اعتماد المدير العام وحدّه المالي إلى المرحلة الثانية (<bdi class="rid">D-96</bdi>)، ومعهما الجرد والتسويات (<bdi class="rid">D-107</bdi>). وصارت حالة الطلب منفصلة عن حالة البند، مع جدول كامل للانتقالات في القسم 7. وحُسمت مسائل الإرجاع الجزئي، وانتهاء الحجز، وقبول المشتريات، وإعادة إسناد الخطوة المنتظرة، وتضمين المرفقات، ومحتوى ملف المشتريات، وتكلفة المواد المستلمة، وصناديق البريد، ورموز الشركات، ونافذة التوقيع لإيصالات المستودع ومدتها ربع ساعة (<bdi class="rid">D-94</bdi> إلى <bdi class="rid">D-106</bdi>). وتتبع البنية التقنية ما قُبل في المراجعة: واجهة برمجية واحدة بلغة TypeScript، ولكل وحدة قاعدة بيانات مستقلة (القسم 14). ولكل متطلب الآن أولوية.</p>
+
+<h2 id="priority-ar">الأولويات</h2>
+<p>لكل متطلب أولوية. <b>ضروري</b>: لا تُطلق المرحلة الأولى دونه. <b>مهم</b>: مخطط له في المرحلة الأولى، ويمكن تأجيله إلى مرحلة بناء لاحقة دون أن يعطّل الإطلاق. <b>إضافي</b>: يُبنى إن سمح الوقت. <b>م2</b>: انتقل إلى المرحلة الثانية، ويبقى رقمه حتى تظل الإشارات إليه صحيحة. وترتيب البناء في خطة التنفيذ (<code>docs/plan-phase1.html</code>).</p>
 
 <h2 id="goals-ar">2. الأهداف ومقاييس النجاح</h2>
 <div class="scroll"><table>
 <thead><tr><th>الرقم</th><th>الهدف</th><th>المقياس بعد ثلاثة أشهر من الإطلاق</th></tr></thead>
 <tbody>
 <tr><td class="id">G-1</td><td>كل طلب شراء موثّق وموقّع ويمكن تتبّعه.</td><td>تُرفع الطلبات كلها في النظام، ولا يبقى نموذج ورقي مستخدم.</td></tr>
-<tr><td class="id">G-2</td><td>لا نشتري ما يملكه المستودع.</td><td>يمر كل بند بفحص المخزون، ولا تتجاوز الكمية المشتراة الفرق بين المطلوب والمتوفر المؤكد.</td></tr>
-<tr><td class="id">G-3</td><td>يصل الطلب إلى المشتريات بسرعة.</td><td>الوسيط الزمني من توقيع مقدّم الطلب حتى وصوله إلى المشتريات أقل من يوم عمل واحد، حين لا يحتاج إلى اعتماد المدير العام.</td></tr>
-<tr><td class="id">G-4</td><td>مخزون يمكن الوثوق به.</td><td>كل تغيير في المخزون مصدره إيصال موقّع أو تسوية معتمدة، وفروقات الجرد الأول أقل من 5% من الأصناف.</td></tr>
+<tr><td class="id">G-2</td><td>لا نشتري ما يملكه المستودع.</td><td>يمر كل بند بفحص المخزون، ولا تتجاوز الكمية المرسلة للشراء الفرق بين المطلوب والمتوفر المؤكد.</td></tr>
+<tr><td class="id">G-3</td><td>يصل الطلب إلى المشتريات بسرعة.</td><td>الوسيط الزمني من توقيع مقدّم الطلب حتى حالة «لدى المشتريات» أقل من يوم عمل واحد.</td></tr>
+<tr><td class="id">G-4</td><td>مخزون يمكن الوثوق به.</td><td>بعد الاستيراد الافتتاحي يأتي كل تغيير في المخزون من إيصال مُرحَّل موقّع، ويطابق رصيد بطاقة الصنف الدفتر في كل الأصناف.</td></tr>
 <tr><td class="id">G-5</td><td>سهولة الاستخدام في الميدان.</td><td>يُنشئ مقدّم الطلب طلبًا من خمسة بنود على الجوال في أقل من ثلاث دقائق، ويُنهي أمين المستودع فحص خمسة بنود في أقل من دقيقتين.</td></tr>
 </tbody></table></div>
 
 <h2 id="scope-ar">3. النطاق</h2>
 <h3>داخل نطاق المرحلة الأولى</h3>
 <ul>
-  <li>كل ما ورد في الأقسام من 6 إلى 9 من هذه الوثيقة.</li>
-  <li>تبدأ شركة واحدة بالاستخدام الفعلي (شركة لزام للمقاولات)، مع تسجيل شركات المجموعة الثماني كلها (<bdi class="rid">D-83</bdi>).</li>
+  <li>كل ما ورد في الأقسام من 6 إلى 10، عدا ما وُسم بـ«م2».</li>
+  <li>تبدأ شركة واحدة بالاستخدام الفعلي (شركة لزام للمقاولات، ورمزها LZ)، مع تسجيل شركات المجموعة الثماني كلها برموزها (<bdi class="rid">D-83</bdi>، <bdi class="rid">D-105</bdi>).</li>
   <li>مستودع رئيسي واحد، وتظهر مستودعات المواقع المؤقتة أطرافًا في الإيصالات فقط (<bdi class="rid">D-54</bdi>، <bdi class="rid">A-27</bdi>).</li>
 </ul>
 <h3>خارج النطاق (مراحل لاحقة)</h3>
 <ul>
+  <li>اعتماد المدير العام وحدّ القيمة (المرحلة الثانية، <bdi class="rid">D-96</bdi>، وQ-54 وQ-59).</li>
+  <li>الجرد وتسويات المخزون ومن يعتمدها (المرحلة الثانية، <bdi class="rid">D-107</bdi>، وQ-62).</li>
   <li>الموردون، وطلبات عروض الأسعار، وأوامر الشراء، والاستلام مقابلها، وفواتير الموردين، ومخرجات نهاية السنة للمحاسبة (المرحلة الثانية، <bdi class="rid">D-28</bdi>).</li>
   <li>المحاسبة، والربط مع Odoo، وإدارة المشاريع، والميزانيات، وجداول الكميات (المرحلة الثالثة، <bdi class="rid">D-24</bdi>، <bdi class="rid">D-59</bdi>).</li>
-  <li>بيع المواد للمشترين (<bdi class="rid">D-79</bdi>)، والحد الأدنى للمخزون، وملصقات QR، وتحويل الوحدات (<bdi class="rid">D-86</bdi>).</li>
-  <li>تنبيهات WhatsApp أو Teams (<bdi class="rid">D-73</bdi>)، والتذكير والتصعيد (<bdi class="rid">Q-17</bdi>)، واختلاف الأدوار من شركة إلى أخرى (<bdi class="rid">D-90</bdi>).</li>
+  <li>بيع المواد (<bdi class="rid">D-79</bdi>)، والحد الأدنى للمخزون، وملصقات QR، وتحويل الوحدات (<bdi class="rid">D-86</bdi>).</li>
+  <li>تنبيهات WhatsApp أو Teams (<bdi class="rid">D-73</bdi>)، وعلامة «عاجل» (<bdi class="rid">D-66</bdi>)، والتذكير والتصعيد في الخطوات المنتظرة (<bdi class="rid">Q-17</bdi>)، واختلاف الأدوار من شركة إلى أخرى (<bdi class="rid">D-90</bdi>).</li>
   <li>شهادات الختم المرخّصة من جهات سعودية، والتواقيع الشخصية الموثّقة (<bdi class="rid">D-51</bdi>).</li>
 </ul>
 
 <h2 id="users-ar">4. المستخدمون والأدوار</h2>
-<p>ينشئ المشرف العام المستخدم من دليل Microsoft 365، ويسند إليه دورًا أو أكثر وشركة أو أكثر. ويسري الدور في كل شركة أُسند إليها المستخدم (<bdi class="rid">D-90</bdi>). ويمكن أن يجمع المستخدم أكثر من دور؛ فقد يكون أمين المستودع مقدّم طلب أيضًا حين يحتاج المستودع شيئًا.</p>
+<p>ينشئ المشرف العام المستخدم من دليل Microsoft 365، ويسند إليه دورًا أو أكثر وشركة أو أكثر. ويسري الدور في كل شركة أُسند إليها المستخدم (<bdi class="rid">D-90</bdi>). ويمكن أن يجمع المستخدم أكثر من دور، فقد يكون أمين المستودع مقدّم طلب أيضًا حين يحتاج المستودع شيئًا. ولا يُتم شخص واحد خطوتين في نسخة الطلب نفسها (<bdi class="rid">D-97</bdi>).</p>
 <div class="scroll"><table>
 <thead><tr><th>الدور</th><th>أول ما يراه</th><th>صلاحياته</th><th>المراجع</th></tr></thead>
 <tbody>
-<tr><td><b>مقدّم الطلب</b></td><td>المشتريات: طلباتي</td><td>ينشئ طلباته ويوقّعها ويصححها ويعيد إرسالها ويسحبها أو يلغيها، ويضيف أصنافًا ووحدات إلى القوائم، ويرفق الملفات، ويتابع حالة الطلب وما عليه استلامه من المستودع.</td><td class="refs">D-13، <bdi class="rid">D-64</bdi>، <bdi class="rid">D-67</bdi>، <bdi class="rid">D-87</bdi></td></tr>
-<tr><td><b>أمين المستودع</b></td><td>المستودع: ما ينتظر إجرائي</td><td>فحص المخزون والتوقيع عليه، وكل أعمال المستودع: الإيصالات والجرد واقتراح التسويات وبطاقة الصنف والتقارير.</td><td class="refs">D-52، <bdi class="rid">D-62</bdi>، <bdi class="rid">D-82</bdi></td></tr>
-<tr><td><b>المدير العام</b></td><td>المشتريات: الاعتمادات</td><td>يعتمد الطلبات التي تتجاوز الحد أو يعيدها.</td><td class="refs">D-65</td></tr>
-<tr><td><b>مدير المشتريات</b></td><td>المشتريات: الطلبات الواردة</td><td>يستلم الطلبات الموقّعة، ويعيد الطلب كاملًا أو بنودًا منه، دون أن يوقّع عليه (<bdi class="rid">D-53</bdi>).</td><td class="refs">D-53، <bdi class="rid">D-63</bdi></td></tr>
-<tr><td><b>المطّلع</b></td><td>لوحات للاطلاع</td><td>يقرأ الطلبات والمخزون والتقارير في الشركات المسندة إليه.</td><td class="refs">D-61</td></tr>
-<tr><td><b>المشرف العام</b></td><td>الإدارة</td><td>كل شيء: الشركات وإعداداتها، والمستخدمون والأدوار، والقوائم، وحد الاعتماد، والاستيراد، وشهادات التوقيع، وسجل التدقيق.</td><td class="refs">D-12، <bdi class="rid">D-43</bdi>، <bdi class="rid">D-58</bdi></td></tr>
+<tr><td><b>مقدّم الطلب</b></td><td>المشتريات: طلباتي</td><td>ينشئ طلباته ويوقّعها ويصححها ويعيد إرسالها ويسحبها أو يلغيها، ويضيف أصنافًا ووحدات، ويرفق الملفات، ويتابع الحالة وما عليه استلامه، ويقرر مصير الحجز الذي لم يُستلم.</td><td class="refs">D-13، <bdi class="rid">D-64</bdi>، <bdi class="rid">D-67</bdi>، <bdi class="rid">D-87</bdi>، <bdi class="rid">D-95</bdi></td></tr>
+<tr><td><b>أمين المستودع</b></td><td>المستودع: ما ينتظر إجرائي</td><td>فحص المخزون والتوقيع عليه، وإيصالات الاستلام والصرف، وبطاقة الصنف، والتقارير.</td><td class="refs">D-52، <bdi class="rid">D-62</bdi>، <bdi class="rid">D-82</bdi></td></tr>
+<tr><td><b>مدير المشتريات</b></td><td>المشتريات: الطلبات الواردة</td><td>يستلم الطلبات المختومة، ويقبلها بنقرة واحدة، أو يُرجع الطلب كاملًا أو بنودًا منه مع ذكر السبب. ولا يوقّع على الطلب (<bdi class="rid">D-53</bdi>).</td><td class="refs">D-53، <bdi class="rid">D-63</bdi>، <bdi class="rid">D-98</bdi></td></tr>
+<tr><td><b>المطّلع</b></td><td>قوائم للاطلاع</td><td>يقرأ الطلبات والمخزون والتقارير في الشركات المسندة إليه.</td><td class="refs">D-61</td></tr>
+<tr><td><b>المشرف العام</b></td><td>الإدارة</td><td>الشركات وإعداداتها، وصناديق بريد المنصة، والمستخدمون والأدوار، والقوائم، والاستيراد، وإعادة إسناد الخطوات المنتظرة، وشهادات التوقيع، وسجل التدقيق.</td><td class="refs">D-12، <bdi class="rid">D-43</bdi>، <bdi class="rid">D-58</bdi>، <bdi class="rid">D-101</bdi></td></tr>
 <tr><td><b>المفوَّض</b> (مؤقت)</td><td>ما يراه صاحب الصلاحية</td><td>يعمل بدور من فوّضه حتى انتهاء المدة، ويوقّع بتوقيعه هو، ويظهر اسمه «نيابة عن» صاحب الصلاحية.</td><td class="refs">D-60، <bdi class="rid">A-26</bdi></td></tr>
-<tr><td><b>الطرف الآخر</b> (بلا حساب)</td><td>لا ينطبق</td><td>يوقّع إيصالات الاستلام والصرف على جوال أمين المستودع.</td><td class="refs">D-39، <bdi class="rid">D-77</bdi></td></tr>
+<tr><td><b>الطرف الآخر</b> (بلا حساب)</td><td>لا ينطبق</td><td>يوقّع إيصالات الاستلام والصرف على جوال أمين المستودع، ويظهر في الصورة مع المواد.</td><td class="refs">D-39، <bdi class="rid">D-77</bdi>، <bdi class="rid">D-104</bdi></td></tr>
 </tbody></table></div>
 
 <h2 id="overview-ar">5. نظرة عامة على النظام</h2>
-<p>تطبيق واحد ودخول واحد، وثلاثة أجزاء خلفية، وخدمة للمستندات (<bdi class="rid">D-48</bdi>، <bdi class="rid">D-81</bdi>). يملك كل نظام بياناته، ويتواصل مع الآخر عبر واجهة موثّقة وسجل للأحداث (<bdi class="rid">A-22</bdi>).</p>
+<p>تطبيق واحد ودخول واحد (<bdi class="rid">D-81</bdi>). وخلفه واجهة برمجية واحدة فيها ثلاث وحدات، تملك كل وحدة قاعدة بياناتها (<bdi class="rid">D-48</bdi>)، ومعها خدمتان صغيرتان مساندتان. ولا تقرأ وحدة من قاعدة بيانات وحدة أخرى ولا تكتب فيها؛ تستدعي واجهتها أو تستجيب لأحداثها (<bdi class="rid">A-22</bdi>).</p>
 <div class="scroll"><table>
 <thead><tr><th>الجزء</th><th>ما يملكه</th><th>قاعدة البيانات</th></tr></thead>
 <tbody>
-<tr><td><b>المنصة</b></td><td>الشركات وإعداداتها، والمستخدمون، والأدوار، والتفويضات، وملفات التوقيع، وأدلة التوقيع، والتنبيهات، وسجل التدقيق، ورموز التحقق.</td><td>platform</td></tr>
-<tr><td><b>نظام المشتريات</b></td><td>طلبات الشراء ونسخها وبنودها، وبيانات المرفقات، والاعتمادات، والإرجاع، والحالات.</td><td>procurement</td></tr>
-<tr><td><b>نظام المستودع</b></td><td>دليل الأصناف، والوحدات، والمواقع، ودفتر المخزون، والملّاك، والحجوزات، وإيصالات الاستلام والصرف، والجرد، والتسويات، وسجلات الاستيراد.</td><td>store</td></tr>
-<tr><td><b>خدمة المستندات</b></td><td>إنشاء ملفات PDF من القوالب، وختمها، ووضع الختم الزمني عليها. لا تحفظ حالة.</td><td>لا يوجد (الملفات في خدمة التخزين)</td></tr>
+<tr><td><b>وحدة المنصة</b></td><td>الشركات وإعداداتها، وصناديق بريد المنصة، والمستخدمون، والأدوار، والتفويضات، وصور التوقيع، وأدلة التوقيع، ورموز البريد والجلسات، والتنبيهات، وسجل التدقيق، ورموز التحقق، وسجلات الملفات.</td><td>platform</td></tr>
+<tr><td><b>وحدة المشتريات</b></td><td>طلبات الشراء ونسخها وبنودها وكمياتها، وبيانات المرفقات، والإرجاع، والقبول، والحالات.</td><td>procurement</td></tr>
+<tr><td><b>وحدة المستودع</b></td><td>دليل الأصناف، والوحدات، والمواقع، والأطراف، ودفتر المخزون وأرصدته، والحجوزات، وإيصالات الاستلام والصرف، وعمليات الاستيراد.</td><td>store</td></tr>
+<tr><td><b>خدمة المستندات</b> (Python)</td><td>إنشاء ملفات PDF من القوالب، وتضمين المرفقات، والختم، والختم الزمني. لا تحفظ حالة.</td><td>لا يوجد (الملفات في خدمة التخزين)</td></tr>
+<tr><td><b>فاحص البرمجيات الخبيثة</b> (ClamAV)</td><td>يفحص كل ملف مرفوع قبل إتاحته.</td><td>لا يوجد</td></tr>
 </tbody></table></div>
 
 <h2 id="platform-ar">6. متطلبات المنصة</h2>
 <div class="scroll"><table>
-<thead><tr><th>الرقم</th><th>المتطلب</th><th>معيار القبول</th><th>المراجع</th></tr></thead>
+<thead><tr><th>الرقم</th><th>الأولوية</th><th>المتطلب</th><th>معيار القبول</th><th>المراجع</th></tr></thead>
 <tbody>
-<tr><td class="id">PLT-01</td><td>الدخول بحساب Microsoft 365 ‏(Entra ID)، ولا يدخل إلا من سجّله المشرف العام.</td><td>يرى المستخدم غير المسجّل رسالة «لا تملك صلاحية، تواصل مع المسؤول»، وتُرفض الحسابات من خارج مستأجر المجموعة.</td><td class="refs">D-05، <bdi class="rid">A-01</bdi></td></tr>
-<tr><td class="id">PLT-02</td><td>عند الدخول من جهاز جديد يُطلب أيضًا رمز من ست خانات يصل بالبريد، ثم يُعتمد الجهاز ثلاثين يومًا.</td><td>لا يُطلب رمز في الدخول الثاني من المتصفح نفسه خلال ثلاثين يومًا، ويُطلب من جديد في متصفح آخر.</td><td class="refs">A-05، <bdi class="rid">D-70</bdi></td></tr>
-<tr><td class="id">PLT-03</td><td>الشركات: كيان المجموعة وشركاته التابعة، ولكل شركة إعدادات: الاسم الرسمي بالعربية والإنجليزية، والسجل التجاري، والعنوان الوطني بالعربية والإنجليزية، والشعار، والألوان (الأساسي والمميِّز ولون الخلفية ولون النص المميَّز)، وخط المستندات، وتخطيط الترويسة، ورمز المستندات، وصناديق البريد لكل وظيفة.</td><td>الشركات الثماني مسجّلة مسبقًا، وتغيير الشعار أو اللون يؤثر في ملف PDF التالي فقط، ولا يمس الملفات السابقة.</td><td class="refs">D-50، <bdi class="rid">D-83</bdi>، <bdi class="rid">D-84</bdi></td></tr>
-<tr><td class="id">PLT-04</td><td>المستخدمون والأدوار: يختار المشرف العام الشخص من دليل Microsoft 365، ويسند إليه الأدوار والشركات، ويستطيع إيقاف المستخدم دون حذفه.</td><td>لا يستطيع المستخدم الموقوف الدخول، وتبقى تواقيعه السابقة صالحة وظاهرة.</td><td class="refs">D-58، <bdi class="rid">D-90</bdi></td></tr>
-<tr><td class="id">PLT-05</td><td>صفحة بداية حسب الدور، وواجهة متسقة في كل الوحدات (GodUI المبني على shadcn/ui)، ويتنقل صاحب الأدوار المتعددة بين الوحدات من رأس الصفحة.</td><td>يبدأ أمين المستودع في «المستودع: ما ينتظر إجرائي»، ويبدأ مدير المشتريات في «الطلبات الواردة».</td><td class="refs">D-57، <bdi class="rid">D-81</bdi></td></tr>
-<tr><td class="id">PLT-06</td><td>التفويض: يبحث المستخدم من إعداداته في دليل Microsoft 365، ويختار زميلًا، ويحدد تاريخ البدء والانتهاء، فيحصل الزميل على أدواره خلال هذه المدة. يصل المفوَّض بريد بذلك، ويُسجَّل كل ما يفعله بصفته «نيابة عن» صاحب الصلاحية، ويستطيع صاحب الصلاحية إنهاء التفويض مبكرًا.</td><td>يفقد المفوَّض الصلاحية خلال دقيقة من انتهاء المدة، وتُظهر المستندات «الاسم، نيابة عن الاسم».</td><td class="refs">D-60، <bdi class="rid">A-26</bdi></td></tr>
-<tr><td class="id">PLT-07</td><td>ملف التوقيع: يرسم المستخدم توقيعه على الشاشة، أو يرفع صورة لتوقيعه على ورق، فيزيل النظام الخلفية ويقص الصورة ويعرض معاينة. ولا يُسمح بالتوقيع دون توقيع محفوظ.</td><td>تتحول صورة الجوال لتوقيع على ورقة بيضاء إلى صورة نظيفة بخلفية شفافة في أقل من ثلاث ثوانٍ، ويستطيع المستخدم إعادة التصوير.</td><td class="refs">D-06، <bdi class="rid">D-71</bdi></td></tr>
-<tr><td class="id">PLT-08</td><td>خدمة التوقيع: يؤكد الموقّع الإقرار، ويصله رمز من ست خانات بالبريد، صالح عشر دقائق، يُستخدم مرة واحدة، ومرتبط بالمستخدم ونسخة المستند والإجراء، ثم يُدخله. خمس محاولات خاطئة توقف التوقيع ربع ساعة. وتُحفظ الأدلة: بصمة المحتوى، والوقت، وعنوان IP، والجهاز، وصورة التوقيع، والتفويض إن وُجد.</td><td>لا يمكن إعادة استخدام الرمز ولا استخدامه لمستند آخر، ويعمل الإيقاف وفكّه كما هو موصوف.</td><td class="refs">D-01، <bdi class="rid">D-03</bdi>، <bdi class="rid">D-70</bdi></td></tr>
-<tr><td class="id">PLT-09</td><td>الموقّعون في كل خطوة: حسب الدور افتراضيًا، أو بأسمائهم لكل مشروع. وقد تضم الخطوة أكثر من موقّع، فيكفي توقيع أحدهم، ويُبلَّغ الباقون.</td><td>مع موقّعَين محددين في المستودع، يُتم أولهما الخطوة، ويراها الثاني مكتملة.</td><td class="refs">D-91، <bdi class="rid">D-93</bdi></td></tr>
-<tr><td class="id">PLT-10</td><td>التنبيهات بالبريد من صناديق الوظائف: المشتريات من pr@almiras.com، والمستودع من store@almiras.com. القوالب بالعربية والإنجليزية، وكل رسالة فيها رابط إلى العنصر داخل التطبيق.</td><td>تُنفَّذ قائمة الأحداث والقوالب في القسم 10، ولا تكشف أي رسالة أكثر مما يحق لمستلمها رؤيته.</td><td class="refs">D-09، <bdi class="rid">D-73</bdi>، <bdi class="rid">D-89</bdi>، <bdi class="rid">D-92</bdi></td></tr>
-<tr><td class="id">PLT-11</td><td>صفحة التحقق التي يفتحها رمز QR برابط يتعذر تخمينه: ملخص متاح للجميع (الشركة، ورقم المستند، وحالته، وأسماء الموقّعين وأوقات توقيعهم، وسلامة الملف من التعديل)، والمستند كاملًا بعد الدخول لمن يملك الصلاحية.</td><td>تخمين الرابط غير ممكن عمليًا (128 بت على الأقل)، ومقارنة ملف معدَّل تُظهر «غير مطابق».</td><td class="refs">D-42، <bdi class="rid">D-72</bdi></td></tr>
-<tr><td class="id">PLT-12</td><td>سجل التدقيق: يُسجَّل كل إنشاء وتعديل وتوقيع وإرجاع وإلغاء وتفويض واستيراد وتغيير في الإعدادات، في سجل يقبل الإضافة فقط ويكشف أي عبث. ويرى المشرف العام شهادة التوقيع لكل مستند (الموقّعون والأوقات وطريقة التحقق والجهاز وعنوان IP والمعرّفات والسجل).</td><td>لا يستطيع أحد، ومنهم المشرف العام، تعديل سجل التدقيق أو حذف شيء منه.</td><td class="refs">D-43، <bdi class="rid">A-10</bdi></td></tr>
-<tr><td class="id">PLT-13</td><td>واجهة بالعربية والإنجليزية حسب تفضيل كل مستخدم، واتجاه كامل من اليمين إلى اليسار في العربية.</td><td>كل شاشة ورسالة متاحة باللغتين، وتظهر الرموز اللاتينية داخل النص العربي بترتيبها الصحيح.</td><td class="refs">A-08</td></tr>
-<tr><td class="id">PLT-14</td><td>المرفقات: أي نوع ملف تسمح به قائمة المشرف، ولكل ملف عنوان إلزامي وملاحظة قصيرة، وحد أقصى للحجم، وفحص من البرمجيات الخبيثة قبل إتاحته.</td><td>لا يُحفظ ملف دون عنوان، ويُرفض الملف المصاب برسالة واضحة.</td><td class="refs">D-68</td></tr>
-<tr><td class="id">PLT-15</td><td>قوائم يديرها المشرف العام: الإدارات، والمشاريع (الاسم والرقم، <bdi class="rid">A-28</bdi>)، وحد الاعتماد، وصناديق البريد، وأنواع الملفات المسموحة. وقوائم يزيدها المستخدمون: الأصناف والوحدات، ويراجعها المشرف لاحقًا بدمج المكرر.</td><td>دمج وحدتين أو صنفين يحفظ السجل ويحدّث الإشارات إليهما.</td><td class="refs">D-67، <bdi class="rid">A-28</bdi></td></tr>
+<tr><td class="id">PLT-01</td><td>ضروري</td><td>الدخول بحساب Microsoft 365 ‏(Entra ID عبر OpenID Connect مع PKCE)، ولا يدخل إلا من سجّله المشرف العام.</td><td>يرى المستخدم غير المسجّل رسالة «لا تملك صلاحية، تواصل مع المسؤول»، وتُرفض الحسابات من خارج مستأجر المجموعة.</td><td class="refs">D-05، <bdi class="rid">A-01</bdi></td></tr>
+<tr><td class="id">PLT-02</td><td>ضروري</td><td>عند الدخول من جهاز جديد يُطلب أيضًا رمز من ست خانات يصل من erp@almiras.com، ثم يُعتمد الجهاز ثلاثين يومًا.</td><td>لا يُطلب رمز في الدخول الثاني من المتصفح نفسه خلال ثلاثين يومًا، ويُطلب من جديد في متصفح آخر، وتتوقف الأجهزة المعتمدة للمستخدم الموقوف فورًا.</td><td class="refs">A-05، <bdi class="rid">D-70</bdi>، <bdi class="rid">D-103</bdi></td></tr>
+<tr><td class="id">PLT-03</td><td>ضروري</td><td>الشركات: كيان المجموعة وشركاته التابعة، ولكل شركة إعدادات: الاسم الرسمي بالعربية والإنجليزية، والاسم المختصر بالإنجليزية، ورمز المستندات، والسجل التجاري، والعنوان الوطني بالعربية والإنجليزية، والشعار، والألوان (الأساسي والمميِّز ولون الخلفية ولون النص المميَّز)، وخط المستندات، وتخطيط الترويسة، وتشغيل المشتريات أو إيقافها. وتُحفظ الإعدادات بإصدارات.</td><td>الشركات الثماني مسجّلة مسبقًا برموزها AM وEL وZE وLZ وLF وSJ وLD وSH، وتبدأ الشركة الجديدة بألوان المراس وخط IBM Plex Sans Arabic، وتغيير الشعار يؤثر في ملف PDF التالي فقط ولا يمس الملفات السابقة.</td><td class="refs">D-50، <bdi class="rid">D-83</bdi>، <bdi class="rid">D-84</bdi>، <bdi class="rid">D-105</bdi></td></tr>
+<tr><td class="id">PLT-04</td><td>ضروري</td><td>المستخدمون والأدوار: يختار المشرف العام الشخص من دليل Microsoft 365، ويسند إليه الأدوار والشركات، ويستطيع إيقافه دون حذفه. ويُؤخذ المسمى الوظيفي في خانات التوقيع من الدليل، ويستطيع المشرف العام تعديله.</td><td>لا يستطيع المستخدم الموقوف الدخول، وتبقى تواقيعه السابقة صحيحة وظاهرة.</td><td class="refs">D-45، <bdi class="rid">D-58</bdi>، <bdi class="rid">D-90</bdi></td></tr>
+<tr><td class="id">PLT-05</td><td>ضروري</td><td>أول شاشة حسب الدور، وواجهة متسقة واحدة (GodUI المبني على shadcn/ui) في كل الوحدات، ومن يحمل أكثر من دور ينتقل بين الوحدات من أعلى الشاشة.</td><td>يبدأ أمين المستودع من «المستودع: ما ينتظر إجرائي»، ومدير المشتريات من «الطلبات الواردة»، ومقدّم الطلب من «طلباتي».</td><td class="refs">D-57، <bdi class="rid">D-81</bdi></td></tr>
+<tr><td class="id">PLT-06</td><td>مهم</td><td>التفويض: يبحث المستخدم من إعداداته في دليل Microsoft 365، ويختار زميلًا، ويحدد البداية والانتهاء، فيحصل الزميل على أدوار المستخدم طوال المدة. يصل المفوَّض بريد بذلك، ويُسجَّل كل ما يفعله بصيغة «المفوَّض نيابة عن المستخدم». ويستطيع المستخدم إنهاء التفويض مبكرًا.</td><td>يفقد المفوَّض صلاحيته خلال دقيقة من انتهاء المدة، وتظهر المستندات بصيغة «الاسم، نيابة عن الاسم».</td><td class="refs">D-60، <bdi class="rid">A-26</bdi></td></tr>
+<tr><td class="id">PLT-07</td><td>ضروري</td><td>صورة التوقيع: يرسمها المستخدم على الشاشة، أو يرفع صورة لتوقيع على ورق، فيزيل النظام الخلفية ويقصّ الصورة ويعرضها للمعاينة. ويُمنع التوقيع دون صورة محفوظة. وعند تغيير الصورة تبقى السابقة للمستندات التي وُقّعت بها.</td><td>تتحول صورة الجوال لتوقيع على ورقة بيضاء إلى صورة شفافة نظيفة في أقل من ثلاث ثوانٍ، ويستطيع المستخدم إعادة التصوير.</td><td class="refs">D-06، <bdi class="rid">D-71</bdi></td></tr>
+<tr><td class="id">PLT-08</td><td>ضروري</td><td>خدمة التوقيع: يؤكد الموقّع إقرارًا، ثم يصله بالبريد رمز من ست خانات صالح عشر دقائق ولمرة واحدة، ومرتبط بالمستخدم ونسخة المستند والإجراء. وخمس محاولات خاطئة توقف التوقيع ربع ساعة. وعند قبول الرمز يتحقق النظام مرة أخرى من أن المستند ما زال ينتظر هذا الموقّع. ويُحفظ دليل التوقيع: بصمة المحتوى (JSON موحّد وفق RFC 8785، ثم <bdi class="rid">SHA-256</bdi>، مع رقم الإصدار)، والوقت، وعنوان IP، والجهاز، وصورة التوقيع، والتفويض إن وُجد.</td><td>لا يُستخدم الرمز مرتين ولا لمستند آخر، ولا يُوقَّع طلب سُحب بينما كان الرمز في الطريق، ويعمل الإيقاف ورفعه كما وُصف.</td><td class="refs">D-01، <bdi class="rid">D-03</bdi>، <bdi class="rid">D-70</bdi></td></tr>
+<tr><td class="id">PLT-08a</td><td>ضروري</td><td>نافذة التوقيع لإيصالات المستودع: يفتح رمز بريد واحد نافذة مدتها ربع ساعة، يوقّع فيها أمين المستودع عدة إيصالات استلام وصرف متتالية، ولكل إيصال دليل توقيع خاص به. وتُغلق النافذة عند الخروج أو بعد ربع ساعة، ولا تُمدَّد.</td><td>ثلاثة إيصالات خلال ربع ساعة تكفيها رمز واحد، والرابع بعد الدقيقة الخامسة عشرة يحتاج رمزًا جديدًا. أما الطلبات فلكل توقيع عليها رمزه.</td><td class="refs">D-106</td></tr>
+<tr><td class="id">PLT-09</td><td>مهم</td><td>الموقّعون في كل خطوة: حسب الدور في الشركة افتراضيًا، أو بأسمائهم لكل مشروع. وقد تضم الخطوة أكثر من موقّع، فيكفي توقيع أحدهم ويُبلَّغ الباقون.</td><td>إذا كان للمستودع موقّعان محددان، أتمّ التوقيع الأول الخطوة، ورآها الثاني منجزة.</td><td class="refs">D-91، <bdi class="rid">D-93</bdi></td></tr>
+<tr><td class="id">PLT-10</td><td>ضروري</td><td>البريد من صناديق الوظائف المحددة في إعدادات المنصة: رسائل المنصة (الرموز والتفويض) من erp@almiras.com، والمشتريات من pr@almiras.com، والمستودع من store@almiras.com. القوالب ثنائية اللغة، وكل رسالة تحمل رابطًا إلى موضوعها في التطبيق، ولا تحمل رسالة أكثر مما يحق لمستلمها أن يراه.</td><td>يصدر كل حدث في <bdi class="rid">DOC-04</bdi> من الصندوق الصحيح، وتُعاد محاولة الإرسال الفاشل ويُطلق تنبيه بعد خمس محاولات.</td><td class="refs">D-73، <bdi class="rid">D-89</bdi>، <bdi class="rid">D-92</bdi>، <bdi class="rid">D-103</bdi></td></tr>
+<tr><td class="id">PLT-11</td><td>ضروري</td><td>صفحة التحقق يفتحها رمز QR برابط يتعذر تخمينه: ملخص للجميع (الشركة، ورقم المستند، والنسخة، والحالة، وأسماء الموقّعين وأوقاتهم)، والمستند كاملًا بعد الدخول لمن يملك الصلاحية. ويستطيع الزائر اختيار ملف PDF، فيحسب المتصفح بصمته ويرسل البصمة وحدها للمقارنة.</td><td>في الرمز 128 بتًا عشوائيًا على الأقل، والملف المعدَّل يظهر «غير مطابق»، والملف نفسه يبقى على جهاز الزائر.</td><td class="refs">D-42، <bdi class="rid">D-72</bdi></td></tr>
+<tr><td class="id">PLT-12</td><td>ضروري</td><td>سجل التدقيق: يُسجَّل كل إنشاء وتعديل وتوقيع وإرجاع وقبول وإلغاء وتفويض وإعادة إسناد واستيراد وتغيير في الإعدادات. والسجل يقبل الإضافة فقط، وقيوده مسلسلة ببصمات. ويرى المشرف العام شهادة التوقيع لكل مستند (الموقّعون، والأوقات، وطريقة التحقق، والجهاز، وعنوان IP، والمعرّفات، والسجل).</td><td>مستخدم قاعدة البيانات في التطبيق يضيف قيود التدقيق فقط، ويمنع مشغّل في القاعدة أي تعديل أو حذف، وتُتحقق السلسلة من أولها إلى آخرها.</td><td class="refs">D-43، <bdi class="rid">A-10</bdi></td></tr>
+<tr><td class="id">PLT-13</td><td>ضروري</td><td>واجهة بالعربية والإنجليزية، ولكل مستخدم لغته المفضلة، مع اتجاه كامل من اليمين لليسار في العربية.</td><td>كل شاشة ورسالة متاحة باللغتين، وتظهر الرموز اللاتينية داخل النص العربي بالترتيب الصحيح.</td><td class="refs">A-08</td></tr>
+<tr><td class="id">PLT-14</td><td>ضروري</td><td>المرفقات: من أنواع الملفات التي يحددها المشرف، ولكل مرفق عنوان إلزامي وملاحظة قصيرة، وحده الأقصى 25 ميغابايت. يُفحص كل ملف بحثًا عن البرمجيات الخبيثة ولا يُتاح قبل سلامته، وتُزال بيانات الموقع من الصور.</td><td>لا يُحفظ ملف دون عنوان، ويُرفض الملف المصاب برسالة واضحة، ويظهر الملف قيد الفحص بعبارة «جارٍ الفحص».</td><td class="refs">D-68</td></tr>
+<tr><td class="id">PLT-15</td><td>ضروري</td><td>قوائم يديرها المشرف العام: الإدارات، والمشاريع (الاسم والرقم، <bdi class="rid">A-28</bdi>)، وأنواع الملفات المسموحة. وقوائم يزيدها المستخدمون: الأصناف والوحدات. ويستطيع المشرف العام دمج المكرر، فيضيف الدمج اسمًا بديلًا وحدث دمج، ولا يعيد كتابة السجلات القديمة.</td><td>بعد دمج صنفين يقود الرقمان القديمان إلى الصنف الباقي، وتظل الطلبات القديمة تعرض ما طُلب فيها.</td><td class="refs">D-67، <bdi class="rid">A-28</bdi></td></tr>
+<tr><td class="id">PLT-16</td><td>ضروري</td><td>إعادة الإسناد: إذا غاب موظف دون تفويض، يعيد المشرف العام إسناد الخطوة المنتظرة إلى شخص آخر مع ذكر السبب.</td><td>يصل الشخص الجديد بريد ويستطيع التصرف فورًا، ويفقد الشخص السابق صلاحية هذه الخطوة، ويُظهر سجل التدقيق من أعاد الإسناد ولمن ولماذا.</td><td class="refs">D-101</td></tr>
+<tr><td class="id">PLT-17</td><td>ضروري</td><td>الفصل بين الخطوات: لا يُتم شخص واحد خطوتين في نسخة الطلب نفسها، كمقدّم طلب هو نفسه أمين المستودع. ويُتم الخطوة الثانية موقّع آخر محدد أو المشرف العام.</td><td>يرفض النظام التوقيع الثاني من الشخص نفسه، ولو جاء عبر تفويض، ويقترح من يستطيع التوقيع.</td><td class="refs">D-97</td></tr>
 </tbody></table></div>
 
 <h2 id="procurement-ar">7. متطلبات نظام المشتريات</h2>
-<h3>7.1 حالات الطلب</h3>
-<div class="scroll"><table>
-<thead><tr><th>الحالة</th><th>معناها</th><th>الحالات التالية</th></tr></thead>
-<tbody>
-<tr><td><b>مسودة</b></td><td>قيد الكتابة، وقد تكون دون اتصال.</td><td>مُرسَل، محذوف (للمسودات فقط)</td></tr>
-<tr><td><b>فحص المخزون</b></td><td>وقّعه مقدّم الطلب، وينتظر أمين المستودع.</td><td>بانتظار الاعتماد، لدى المشتريات، صُرف من المستودع، مسحوب</td></tr>
-<tr><td><b>بانتظار الاعتماد</b></td><td>بنود الشراء تتجاوز الحد، والطلب لدى المدير العام.</td><td>لدى المشتريات، مُرجَع، مسحوب</td></tr>
-<tr><td><b>لدى المشتريات</b></td><td>أُرسل ملف PDF مختوم بالبريد إلى مدير المشتريات، وتنتهي المرحلة الأولى.</td><td>مُرجَع (كاملًا أو بنودًا)، ملغى</td></tr>
-<tr><td><b>صُرف من المستودع</b></td><td>جاءت البنود كلها من المخزون، ولا شيء للشراء.</td><td>مغلق بعد صرف كل البنود المحجوزة</td></tr>
-<tr><td><b>مُرجَع</b></td><td>أُعيد إلى مقدّم الطلب مع السبب.</td><td>فحص المخزون (بعد إعادة الإرسال في نسخة جديدة)، ملغى</td></tr>
-<tr><td><b>مسحوب أو ملغى</b></td><td>أوقفه مقدّم الطلب، أو أُلغي بعد إرجاعه. يبقى محفوظًا ولا يُحذف.</td><td>لا يوجد</td></tr>
-</tbody></table></div>
-<p>حالات البند: <b>من المستودع</b> (محجوز ثم مصروف)، و<b>للشراء</b>، و<b>مُرجَع</b>. وقد يكون جزء من البند من المستودع والباقي للشراء (<bdi class="rid">A-12</bdi>).</p>
+<h3 id="pr-model-ar">7.1 الطلبات ونسخها وبنودها</h3>
+<p>يحمل الطلب رقمًا واحدًا طوال عمره بصيغة <code>&lt;رمز الشركة&gt;-PR-&lt;السنة&gt;-&lt;أربع خانات&gt;</code>، يُعطى عند أول توقيع لمقدّم الطلب، ويتسلسل دون فجوات لكل شركة وسنة (<bdi class="rid">A-09</bdi>). وللطلب نسخة واحدة أو أكثر. تضم النسخة 01 البنود كلها، وإذا أرجعت المشتريات بنودًا فُتحت النسخة التالية بالبنود المُرجَعة وحدها (<bdi class="rid">D-94</bdi>)، وبقيت النسخة السابقة صحيحة لبقية البنود مع تمييز تلك البنود بأنها أُرجعت. وتسير كل نسخة وحدها، ولها حالتها، ولها ملفها المختوم حين تصل إلى المشتريات.</p>
+<p>ولكل بند كميات، كلها بوحدة الصنف وتقبل الكسور العشرية (<bdi class="rid">D-102</bdi>): <b>المطلوبة</b>، و<b>المؤكدة</b> من أمين المستودع (ولا تتجاوز المتوفر أبدًا)، و<b>المحجوزة</b>، و<b>المصروفة</b>، و<b>للشراء</b> (المطلوبة ناقص المؤكدة)، و<b>المُرجَعة</b>. والقاعدة أن المصروفة لا تتجاوز المحجوزة، والمحجوزة لا تتجاوز المؤكدة، والمؤكدة لا تتجاوز المطلوبة. وإذا انتقل بند إلى نسخة جديدة حمل معه كمياته المصروفة والمحجوزة للعرض فقط، فلا يُحجز شيء مرتين ولا يُفحص مرتين.</p>
 
-<h3>7.2 المتطلبات</h3>
+<h3 id="pr-status-ar">7.2 حالة النسخة</h3>
 <div class="scroll"><table>
-<thead><tr><th>الرقم</th><th>المتطلب</th><th>معيار القبول</th><th>المراجع</th></tr></thead>
+<thead><tr><th>الحالة</th><th>معناها</th></tr></thead>
 <tbody>
-<tr><td class="id">PR-01</td><td>إنشاء الطلب: الشركة، والإدارة الطالبة (إلزامية)، والمشروع (اختياري من القائمة)، وتاريخ الحاجة، وموقع التسليم، والملاحظات، والبنود بالصنف والوحدة والكمية والملاحظة، والمرفقات.</td><td>يُنشئ المستخدم المتدرّب طلبًا من خمسة بنود على الجوال في أقل من ثلاث دقائق، ويُتحقق من الحقول الإلزامية أثناء الكتابة.</td><td class="refs">D-45، <bdi class="rid">D-69</bdi></td></tr>
-<tr><td class="id">PR-02</td><td>إدخال الصنف: بحث فوري في دليل المستودع بالاسم ورقم الصنف، بالعربية والإنجليزية. وإن لم يجد المستخدم الصنف أضافه (الاسم والوحدة والوصف)، فيدخل الدليل بحالة «غير مخزَّن».</td><td>تظهر النتائج في أقل من نصف ثانية في دليل من 20,000 صنف، ويصبح الصنف الجديد قابلًا للبحث فورًا.</td><td class="refs">D-67، <bdi class="rid">A-21</bdi></td></tr>
-<tr><td class="id">PR-03</td><td>تُحفظ المسودات تلقائيًا، ومنها ما يُكتب على الجوال دون اتصال، ثم يُرسل الطلب بعد عودة الاتصال وخطوة التوقيع.</td><td>تبقى المسودة المكتوبة في وضع الطيران بعد إغلاق التطبيق، وتُرسل عند عودة الاتصال.</td><td class="refs">D-85</td></tr>
-<tr><td class="id">PR-04</td><td>الإرسال والتوقيع عبر خدمة التوقيع (<bdi class="rid">PLT-08</bdi>)، ويأخذ الطلب رقمه بصيغة <code>&lt;رمز الشركة&gt;-PR-&lt;السنة&gt;-&lt;أربع خانات&gt;</code>، ويبدأ التسلسل من جديد كل سنة.</td><td>الأرقام فريدة ومتصلة دون فجوات لكل شركة وسنة.</td><td class="refs">A-09</td></tr>
-<tr><td class="id">PR-05</td><td>تسليم الطلب لفحص المخزون: تذهب البنود إلى نظام المستودع للمطابقة (<bdi class="rid">INT-01</bdi>)، ويصل بريد إلى أمين المستودع.</td><td>يظهر الطلب في «المستودع: ما ينتظر إجرائي» خلال عشر ثوانٍ من التوقيع.</td><td class="refs">D-32، <bdi class="rid">D-33</bdi></td></tr>
-<tr><td class="id">PR-06</td><td>الفرز بعد توقيع أمين المستودع: تصبح الكميات المؤكدة «من المستودع» وتُحجز، ويصبح الباقي «للشراء». ويصل مقدّم الطلب بريد بما يستلمه وما سيُشترى.</td><td>إذا طُلبت 10 وتأكد توفر 3، تُحجز 3 ويذهب 7 إلى الشراء.</td><td class="refs">D-30، <bdi class="rid">D-62</bdi>، <bdi class="rid">A-12</bdi>، <bdi class="rid">A-13</bdi>، <bdi class="rid">D-78</bdi></td></tr>
-<tr><td class="id">PR-07</td><td>إذا كانت البنود كلها من المستودع يصبح الطلب «صُرف من المستودع» ولا يصل إلى المشتريات أبدًا.</td><td>لا تصل المشتريات أي رسالة عن طلب متوفر بالكامل.</td><td class="refs">D-30</td></tr>
-<tr><td class="id">PR-08</td><td>حد الاعتماد: إذا تجاوزت القيمة التقديرية لبنود الشراء حد الشركة، يذهب الطلب أولًا إلى المدير العام. التقدير المؤقت حتى حسم <bdi class="rid">Q-54</bdi>: كمية الشراء مضروبة في متوسط سعر الصنف حيث يُعرف، وتُميَّز للمدير العام البنود التي لا سعر لها.</td><td>تحت الحد يذهب الطلب مباشرة إلى المشتريات، وعند الحد أو فوقه يذهب إلى المدير العام.</td><td class="refs">D-65، <bdi class="rid">Q-54</bdi></td></tr>
-<tr><td class="id">PR-09</td><td>اعتماد المدير العام: من رابط البريد يعتمد الطلب برمز البريد، أو يعيده مع ذكر السبب.</td><td>يُسجَّل الاعتماد بأدلته، والإرجاع يعيد الطلب إلى مقدّمه (<bdi class="rid">PR-11</bdi>).</td><td class="refs">D-65، <bdi class="rid">Q-59</bdi></td></tr>
-<tr><td class="id">PR-10</td><td>الإرسال إلى المشتريات: تُنشئ خدمة المستندات ملف PDF وتختمه (بتوقيعين: مقدّم الطلب وأمين المستودع)، ويُرسل بالبريد إلى مدير المشتريات في الشركة مع رابط.</td><td>يطابق الملف تخطيط النموذج المعتمد، ويصل البريد من pr@almiras.com مع الملف مرفقًا.</td><td class="refs">D-44، <bdi class="rid">D-51</bdi>، <bdi class="rid">D-66</bdi></td></tr>
-<tr><td class="id">PR-11</td><td>الإرجاع من المشتريات أو المدير العام: للطلب كاملًا أو لبنود مختارة، مع ذكر السبب. تعود البنود المُرجَعة إلى مقدّم الطلب في نسخة جديدة، ويبقى الباقي لدى المشتريات.</td><td>إرجاع بندين من خمسة يُبقي ثلاثة لدى المشتريات، وينشئ نسخة تضم البندين المُرجَعين.</td><td class="refs">D-63، <bdi class="rid">A-29</bdi></td></tr>
-<tr><td class="id">PR-12</td><td>التصحيح وإعادة الإرسال: نسخة جديدة، تُلغى فيها التواقيع السابقة وتبقى في السجل، وتبدأ الدورة من فحص المخزون.</td><td>يزيد رقم النسخة، ويعرض ملف PDF النسخة الحالية.</td><td class="refs">D-08</td></tr>
-<tr><td class="id">PR-13</td><td>السحب أو الإلغاء في أي وقت مع ذكر السبب، ويُفك الحجز، وإذا كان الطلب لدى المشتريات يصلها بريد بذلك.</td><td>يبقى الطلب ظاهرًا بحالته الأخيرة، وتعود الكميات المحجوزة متاحة.</td><td class="refs">D-64</td></tr>
-<tr><td class="id">PR-14</td><td>تصدير PDF في أي مرحلة، مع علامة مائية بالحالة في المراحل غير النهائية.</td><td>يحمل ملف المسودة كلمة «مسودة»، والملف النهائي مختوم دون علامة مائية.</td><td class="refs">D-10</td></tr>
-<tr><td class="id">PR-15</td><td>القوائم: طلباتي، وما ينتظر إجرائي، وكل الطلبات حسب الإدارة والمشروع، والمتأخرة (التي تجاوزت تاريخ الحاجة)، مع التصفية والتصدير إلى Excel.</td><td>يفتح الملف المصدَّر في Excel والنص العربي سليم.</td><td class="refs">D-74</td></tr>
+<tr><td><b>مسودة</b></td><td>قيد الكتابة، ولو دون اتصال. مسودة النسخة 01 بلا رقم ويمكن حذفها، أما مسودة التصحيح (النسخة 02 فما بعدها) فتتبع طلبًا مرقّمًا ولا تُحذف، وإنما تُلغى.</td></tr>
+<tr><td><b>فحص المخزون</b></td><td>وقّعها مقدّم الطلب، وتنتظر أمين المستودع.</td></tr>
+<tr><td><b>لدى المشتريات</b></td><td>وقّع أمين المستودع، وفي بند واحد على الأقل ما يُشترى، ووصل الملف المختوم إلى المشتريات.</td></tr>
+<tr><td><b>صُرف من المستودع</b></td><td>وقّع أمين المستودع، ولا شيء للشراء. بقي الاستلام فقط.</td></tr>
+<tr><td><b>مقبول</b></td><td>قبلت المشتريات الطلب بنقرة واحدة (<bdi class="rid">D-98</bdi>). وهنا ينتهي عمل المرحلة الأولى على بنود الشراء، وقد تبقى بنود المستودع بانتظار الاستلام.</td></tr>
+<tr><td><b>مغلق</b></td><td>لم يبق شيء مفتوح: قبلت المشتريات (أو لم يكن هناك ما يُشترى)، وكل كمية من المستودع صُرفت أو أُفرج عنها أو حُوّلت إلى الشراء.</td></tr>
+<tr><td><b>مُرجَع</b></td><td>أرجعت المشتريات النسخة كاملة، فتبقى للاطلاع، ويستمر التصحيح في النسخة التالية.</td></tr>
+<tr><td><b>مسحوب</b></td><td>أوقفه مقدّم الطلب قبل توقيع أمين المستودع.</td></tr>
+<tr><td><b>ملغى</b></td><td>أوقفه مقدّم الطلب بعد توقيع أمين المستودع، أو تخلّى عن مسودة التصحيح. يبقى محفوظًا ولا يُحذف.</td></tr>
+</tbody></table></div>
+<p><b>حالة البند</b> تظهر لكل بند، وتُستمد من كمياته: <i>بانتظار الفحص</i>، و<i>محجوز</i> (من المستودع، بانتظار الاستلام)، و<i>صُرف جزئيًا</i>، و<i>صُرف</i>، و<i>لم يُستلم</i> (انتهى الحجز وينتظر قرار مقدّم الطلب)، و<i>أُفرج عنه</i>، و<i>للشراء</i>، و<i>مقبول</i>، و<i>مُرجَع</i>. وقد يكون جزء من البند من المستودع والباقي للشراء (<bdi class="rid">A-12</bdi>)، فيظهر الجزءان.</p>
+
+<h3 id="pr-transitions-ar">7.3 الانتقالات</h3>
+<div class="scroll"><table>
+<thead><tr><th>#</th><th>من</th><th>الحدث</th><th>المسؤول</th><th>إلى</th><th>الأثر</th></tr></thead>
+<tbody>
+<tr><td class="id">T-01</td><td>مسودة (النسخة 01)</td><td>حذف</td><td>مقدّم الطلب</td><td>(تُحذف)</td><td>للمسودات التي لم تُرسل ولم تُرقَّم فقط.</td></tr>
+<tr><td class="id">T-02</td><td>مسودة</td><td>التوقيع والإرسال</td><td>مقدّم الطلب (برمز البريد)</td><td>فحص المخزون</td><td>يُعطى الرقم عند أول توقيع، وتُرسل البنود إلى المستودع (<bdi class="rid">INT-02</bdi>)، ويُبلَّغ أمين المستودع بالبريد.</td></tr>
+<tr><td class="id">T-03</td><td>فحص المخزون</td><td>السحب مع ذكر السبب</td><td>مقدّم الطلب</td><td>مسحوب</td><td>يُرفع الفحص من قائمة المستودع (<bdi class="rid">INT-08</bdi>).</td></tr>
+<tr><td class="id">T-04</td><td>فحص المخزون</td><td>توقيع الفحص، وفيه ما يُشترى</td><td>أمين المستودع (برمز البريد)</td><td>لدى المشتريات</td><td>تُنشأ حجوزات الكميات المؤكدة في العملية نفسها (<bdi class="rid">INT-03</bdi>)، ويُرسل من pr@ ملف مختوم ببنود الشراء إلى مدير المشتريات، ويُبلَّغ مقدّم الطلب بما يستلمه.</td></tr>
+<tr><td class="id">T-05</td><td>فحص المخزون</td><td>توقيع الفحص، ولا شيء للشراء</td><td>أمين المستودع (برمز البريد)</td><td>صُرف من المستودع</td><td>تُنشأ الحجوزات، ويُبلَّغ مقدّم الطلب بما يستلمه، ولا يصل شيء إلى المشتريات.</td></tr>
+<tr><td class="id">T-06</td><td>لدى المشتريات</td><td>القبول</td><td>مدير المشتريات</td><td>مقبول، أو مغلق إن لم تبق كمية مفتوحة في المستودع</td><td>يُبلَّغ مقدّم الطلب، ويتوقف الإرجاع بعدها.</td></tr>
+<tr><td class="id">T-07</td><td>لدى المشتريات</td><td>إرجاع البنود كلها مع ذكر السبب</td><td>مدير المشتريات</td><td>مُرجَع</td><td>تُفتح النسخة التالية مسودة تصحيح بالبنود كلها، ويُفرج عن الحجوزات المفتوحة، ولا تنتقل التواقيع السابقة إلى النسخة الجديدة (<bdi class="rid">D-08</bdi>)، ويُبلَّغ مقدّم الطلب.</td></tr>
+<tr><td class="id">T-08</td><td>لدى المشتريات</td><td>إرجاع بعض البنود مع ذكر السبب</td><td>مدير المشتريات</td><td>لدى المشتريات</td><td>تُميَّز كمية الشراء في هذه البنود بأنها أُرجعت، وتُفتح النسخة التالية مسودة تصحيح بها وحدها، وتبقى كمياتها المحجوزة في المستودع وتنتقل للعرض فقط (<bdi class="rid">D-94</bdi>)، ويُبلَّغ مقدّم الطلب.</td></tr>
+<tr><td class="id">T-09</td><td>لدى المشتريات، أو صُرف من المستودع، أو مقبول</td><td>الإلغاء مع ذكر السبب</td><td>مقدّم الطلب</td><td>ملغى</td><td>يُفرج عن الحجوزات التي لم تُصرف (<bdi class="rid">INT-04</bdi>)، وتُبلَّغ المشتريات إن كان الطلب لديها، ويبقى المصروف مصروفًا.</td></tr>
+<tr><td class="id">T-10</td><td>مسودة (تصحيح)</td><td>الإلغاء</td><td>مقدّم الطلب</td><td>ملغى</td><td>لا تتغير النسخة السابقة.</td></tr>
+<tr><td class="id">T-11</td><td>صُرف من المستودع، أو مقبول</td><td>صرف آخر كمية مفتوحة في المستودع، أو الإفراج عنها، أو تحويلها إلى الشراء</td><td>النظام</td><td>مغلق</td><td>يصل مقدّم الطلب ملخص بالبريد.</td></tr>
+<tr><td class="id">T-12</td><td>أي حالة منتظرة</td><td>إعادة إسناد الخطوة المنتظرة</td><td>المشرف العام</td><td>دون تغيير</td><td>يُبلَّغ الشخص الجديد، ويُسجَّل قيد في التدقيق (<bdi class="rid">PLT-16</bdi>).</td></tr>
+</tbody></table></div>
+<p><b>انتهاء الحجز</b> على مستوى البند (<bdi class="rid">D-95</bdi>): يستمر الحجز أربعة عشر يومًا، ويُذكَّر مقدّم الطلب في اليوم العاشر. وفي اليوم الرابع عشر تصبح الكمية غير المصروفة «لم يُستلم»، فيختار مقدّم الطلب واحدًا من ثلاثة: <b>إعادة الحجز</b> أربعة عشر يومًا أخرى إن كان المخزون ما زال متاحًا، أو <b>إرسالها إلى الشراء</b> فتنضم إلى النسخة التالية مسودة تصحيح تمر بالدورة المعتادة، أو <b>لم تعد مطلوبة</b> فيُفرج عنها. وتبقى الكمية محجوزة حتى يختار.</p>
+<p><b>التزامن</b>: يقرأ كل إجراء الحالة الحالية من جديد داخل عمليته. وإذا قُبل رمز لنسخة لم تعد تنتظر هذا الموقّع، رُفض التوقيع برسالة واضحة (<bdi class="rid">PM-17</bdi>).</p>
+
+<h3 id="pr-reqs-ar">7.4 المتطلبات</h3>
+<div class="scroll"><table>
+<thead><tr><th>الرقم</th><th>الأولوية</th><th>المتطلب</th><th>معيار القبول</th><th>المراجع</th></tr></thead>
+<tbody>
+<tr><td class="id">PR-01</td><td>ضروري</td><td>إنشاء الطلب: الشركة، والإدارة الطالبة (إلزامية)، والمشروع (اختياري، من القائمة)، وتاريخ الحاجة، وموقع التسليم، والملاحظات، والبنود بالصنف والوحدة والكمية والملاحظات، والمرفقات.</td><td>يُنشئ المستخدم المدرَّب طلبًا من خمسة بنود على الجوال في أقل من ثلاث دقائق، وتُفحص الحقول الإلزامية أثناء الكتابة.</td><td class="refs">D-45، <bdi class="rid">D-69</bdi></td></tr>
+<tr><td class="id">PR-02</td><td>ضروري</td><td>إدخال الصنف: بحث فوري في دليل المستودع بالاسم ورقم الصنف والأسماء البديلة، بالعربية والإنجليزية، مع توحيد أشكال الحروف العربية. وإن لم يوجد الصنف أضافه المستخدم (الاسم والوحدة والوصف)، فيدخل الدليل بحالة «غير مخزَّن». والكميات بوحدة الصنف.</td><td>يعود البحث في أقل من نصف ثانية على 20,000 صنف، والبحث عن «اسمنت» يجد «إسمنت»، والصنف الجديد يظهر في البحث فورًا.</td><td class="refs">D-67، <bdi class="rid">A-21</bdi></td></tr>
+<tr><td class="id">PR-03</td><td>ضروري</td><td>المسودات دون اتصال: يحتفظ التطبيق المثبّت على الجوال بالمسودات ونسخة من دليل الأصناف، ويعمل دون تغطية. والأصناف المضافة دون اتصال مؤقتة حتى تُزامَن. أما التوقيع فيحتاج اتصالًا: عند فتح التطبيق متصلًا تُزامَن المسودة ثم يوقّع مقدّم الطلب.</td><td>المسودة المكتوبة في وضع الطيران تبقى بعد إغلاق التطبيق وتُزامَن عند فتحه متصلًا، ومحاولة الإرسال دون اتصال تُظهر «بانتظار الاتصال» ولا تضيع المسودة أبدًا.</td><td class="refs">D-85</td></tr>
+<tr><td class="id">PR-04</td><td>ضروري</td><td>التوقيع والإرسال (<bdi class="rid">T-02</bdi>) عبر خدمة التوقيع (<bdi class="rid">PLT-08</bdi>)، ويُعطى الرقم في تلك اللحظة.</td><td>الأرقام فريدة ومتسلسلة دون فجوات لكل شركة وسنة، ولو أرسل مقدّما طلب في الثانية نفسها.</td><td class="refs">A-09</td></tr>
+<tr><td class="id">PR-05</td><td>ضروري</td><td>التحويل إلى فحص المخزون: تذهب البنود إلى المستودع للمطابقة (<bdi class="rid">INT-02</bdi>)، ويُبلَّغ أمين المستودع من store@.</td><td>يظهر الطلب في «المستودع: ما ينتظر إجرائي» خلال عشر ثوانٍ من التوقيع.</td><td class="refs">D-32، <bdi class="rid">D-33</bdi></td></tr>
+<tr><td class="id">PR-06</td><td>ضروري</td><td>التقسيم بعد توقيع أمين المستودع (<bdi class="rid">T-04</bdi>، <bdi class="rid">T-05</bdi>): تُحجز الكميات المؤكدة، ويذهب الباقي إلى الشراء. ويُبلَّغ مقدّم الطلب بما يستلمه وما سيُشترى.</td><td>إذا طُلبت 10 وتأكدت 3، حُجزت 3 وذهبت 7 إلى الشراء.</td><td class="refs">D-30، <bdi class="rid">D-62</bdi>، <bdi class="rid">A-12</bdi>، <bdi class="rid">A-13</bdi>، <bdi class="rid">D-78</bdi></td></tr>
+<tr><td class="id">PR-07</td><td>ضروري</td><td>لا شيء للشراء: تصبح النسخة «صُرف من المستودع» ولا تصل إلى المشتريات.</td><td>لا يصل المشتريات أي بريد عن طلب متوفر بالكامل.</td><td class="refs">D-30</td></tr>
+<tr><td class="id">PR-08</td><td>م2</td><td>اعتماد المدير العام فوق حد القيمة.</td><td>انتقل إلى المرحلة الثانية.</td><td class="refs">D-96، <bdi class="rid">Q-54</bdi></td></tr>
+<tr><td class="id">PR-09</td><td>م2</td><td>اعتماد المدير العام أو إرجاعه.</td><td>انتقل إلى المرحلة الثانية.</td><td class="refs">D-96، <bdi class="rid">Q-59</bdi></td></tr>
+<tr><td class="id">PR-10</td><td>ضروري</td><td>الإرسال إلى المشتريات (<bdi class="rid">T-04</bdi>): تُنشئ خدمة المستندات ملف بنود الشراء وتختمه (بتوقيعي مقدّم الطلب وأمين المستودع)، ويُرسل من pr@almiras.com إلى مدير مشتريات الشركة أو مديريها مع رابط.</td><td>يتبع الملف <bdi class="rid">DOC-01</bdi>، ويصل البريد ومعه الملف ورابط للقبول أو الإرجاع.</td><td class="refs">D-44، <bdi class="rid">D-51</bdi>، <bdi class="rid">D-66</bdi>، <bdi class="rid">D-100</bdi></td></tr>
+<tr><td class="id">PR-11</td><td>ضروري</td><td>إرجاع المشتريات (<bdi class="rid">T-07</bdi>، <bdi class="rid">T-08</bdi>): النسخة كاملة أو بنود مختارة، مع ذكر السبب.</td><td>إرجاع بندين من خمسة يُبقي ثلاثة لدى المشتريات ويفتح النسخة 02 بالبندين، ويبقى ملف النسخة 01 وتواقيعها صحيحة.</td><td class="refs">D-63، <bdi class="rid">D-94</bdi>، <bdi class="rid">A-29</bdi></td></tr>
+<tr><td class="id">PR-12</td><td>ضروري</td><td>التصحيح وإعادة الإرسال: تُعدَّل مسودة التصحيح وتُوقَّع من جديد، ولا تنتقل إليها التواقيع السابقة، وتبدأ من فحص المخزون الذي لا يفحص إلا ما لم يُحجز أو يُصرف من قبل.</td><td>أرقام النسخ تتزايد، ويُظهر كل ملف نسخته، ولا يُحجز البند المنقول مرتين.</td><td class="refs">D-08، <bdi class="rid">D-94</bdi></td></tr>
+<tr><td class="id">PR-13</td><td>ضروري</td><td>السحب (<bdi class="rid">T-03</bdi>) أو الإلغاء (<bdi class="rid">T-09</bdi>، <bdi class="rid">T-10</bdi>) مع ذكر السبب.</td><td>يبقى الطلب ظاهرًا بحالته الأخيرة، ويعود المخزون المحجوز متاحًا فورًا.</td><td class="refs">D-64</td></tr>
+<tr><td class="id">PR-14</td><td>مهم</td><td>تصدير PDF في أي مرحلة: المسودات والمراحل غير المكتملة تحمل علامة مائية مائلة بالحالة، ولا تُختم.</td><td>يحمل ملف المسودة كلمة «مسودة» على كل صفحة، والملف النهائي بلا علامة مائية ومختوم.</td><td class="refs">D-10</td></tr>
+<tr><td class="id">PR-15</td><td>ضروري</td><td>القوائم: طلباتي، وما ينتظر إجرائي، وكل الطلبات حسب الإدارة والمشروع، والمتأخرة (تجاوزت تاريخ الحاجة)، مع التصفية، والتصدير إلى Excel (مهم).</td><td>يفتح الملف المصدَّر في Excel والنص العربي سليم.</td><td class="refs">D-74</td></tr>
+<tr><td class="id">PR-16</td><td>ضروري</td><td>القبول (<bdi class="rid">T-06</bdi>): نقرة واحدة من شاشة الطلب أو من رابط البريد بعد الدخول.</td><td>بعد القبول تختفي أزرار الإرجاع، ويُبلَّغ مقدّم الطلب.</td><td class="refs">D-98</td></tr>
+<tr><td class="id">PR-17</td><td>ضروري</td><td>الحجوزات التي لم تُستلم: تذكير في اليوم العاشر، وحالة «لم يُستلم» في اليوم الرابع عشر، وخيارات مقدّم الطلب الثلاثة (القسم 7.3).</td><td>عند تقديم الساعة في الاختبار يصل التذكير في اليوم العاشر ويظهر الاختيار في اليوم الرابع عشر، و«إرسالها إلى الشراء» يفتح مسودة تصحيح بتلك الكمية.</td><td class="refs">D-95</td></tr>
 </tbody></table></div>
 
 <h2 id="store-ar">8. متطلبات نظام المستودع</h2>
 <div class="scroll"><table>
-<thead><tr><th>الرقم</th><th>المتطلب</th><th>معيار القبول</th><th>المراجع</th></tr></thead>
+<thead><tr><th>الرقم</th><th>الأولوية</th><th>المتطلب</th><th>معيار القبول</th><th>المراجع</th></tr></thead>
 <tbody>
-<tr><td class="id">ST-01</td><td>دليل الأصناف: معرّف داخلي، ورقم الصنف، والاسم بالعربية والإنجليزية، والوصف، والوحدة، والحالة، والملاحظات، وقيمة الوحدة بالريال، وحالة التخزين (مخزَّن أو غير مخزَّن)، وأسماء بديلة للمطابقة. والدليل منفصل عن الأرصدة.</td><td>يمكن أن يوجد صنف برصيد صفر، وأن يوجد الصنف الواحد في أكثر من موقع.</td><td class="refs">D-36، <bdi class="rid">D-86</bdi>، <bdi class="rid">A-21</bdi></td></tr>
-<tr><td class="id">ST-02</td><td>الوحدات: قائمة يزيدها المستخدمون. وقيم الحالة: جديد، مستعمل، تالف، خردة.</td><td>إضافة وحدة من داخل طلب تجعلها متاحة للجميع.</td><td class="refs">D-67، <bdi class="rid">D-79</bdi></td></tr>
-<tr><td class="id">ST-03</td><td>المواقع: المستودع الرئيسي بمناطقه ورفوفه، ومستودعات المواقع أطراف في الإيصالات فقط خلال المرحلة الأولى.</td><td>يمكن نقل المخزون بين مناطق المستودع الرئيسي.</td><td class="refs">D-54، <bdi class="rid">A-24</bdi>، <bdi class="rid">A-27</bdi></td></tr>
-<tr><td class="id">ST-04</td><td>دفتر المخزون: كل استلام وصرف وتحويل وتسوية ورصيد افتتاحي سطر في الدفتر، وتُحسب الأرصدة منه. ويسجّل كل سطر مالك المخزون (الشركة أو شركة تابعة أخرى).</td><td>يمكن إعادة حساب رصيد أي صنف في أي تاريخ سابق من الدفتر.</td><td class="refs">D-55، <bdi class="rid">A-14</bdi>، <bdi class="rid">D-86</bdi></td></tr>
-<tr><td class="id">ST-05</td><td>الملكية: يُميَّز المخزون المملوك لشركة تابعة أخرى، ويُستبعد من قيمة مخزون الشركة وأرقام نهاية السنة والتقارير، ولا يُعرض عند مطابقة الطلبات، ولا يخرج إلا إلى مالكه أو بموافقته.</td><td>لا تقترح المطابقة أبدًا مخزونًا تملكه شركة تابعة أخرى.</td><td class="refs">D-55، <bdi class="rid">A-25</bdi></td></tr>
-<tr><td class="id">ST-06</td><td>التقييم: قيمة الوحدة بالريال، ويحدّث كل استلام متوسط التكلفة المرجّح للسنة (افتراض عملي يُؤكَّد مع المحاسبة).</td><td>يُحسب متوسط التكلفة بعد استلامين بدقة أربع خانات عشرية.</td><td class="refs">D-75، <bdi class="rid">Q-40</bdi></td></tr>
-<tr><td class="id">ST-07</td><td>الاستيراد من Excel (للمشرف العام): رفع الملف، وربط الأعمدة مع حفظ الربط لإعادة الاستخدام، وفحص الصفوف، ومعاينة. وفي الاستيراد المتكرر تُعرض الفروقات لكل حقل، فيختار المشرف: الإضافة، أو الإبقاء على القديم، أو أخذ الجديد. وتدخل الكميات حركاتٍ افتتاحية، ويُحفظ سجل الاستيراد.</td><td>استيراد الملف نفسه مرتين دون تغيير يُظهر «لا توجد فروقات».</td><td class="refs">D-35، <bdi class="rid">D-76</bdi></td></tr>
-<tr><td class="id">ST-08</td><td>شاشة فحص المخزون: الطلبات المنتظرة، ولكل بند المطابقة المقترحة ودرجة الثقة فيها، والرصيد، والمحجوز، والمتاح. ويبحث أمين المستودع بالاسم أو رقم الصنف ويربط البند، ويؤكد كمية في حدود المتاح، ثم يوقّع (<bdi class="rid">PLT-08</bdi>).</td><td>لا تتجاوز الكمية المؤكدة المتاح، ويمكن تأكيد البنود غير المطابقة بصفر.</td><td class="refs">D-32، <bdi class="rid">D-52</bdi>، <bdi class="rid">D-62</bdi></td></tr>
-<tr><td class="id">ST-09</td><td>الحجز: يبدأ عند توقيع أمين المستودع، ويُفك عند الصرف أو الإلغاء أو الإرجاع، أو بعد مدة يحددها المشرف العام (14 يومًا افتراضيًا، <bdi class="rid">Q-60</bdi>).</td><td>لا يُوعد طلبان بالوحدة نفسها أبدًا.</td><td class="refs">A-13، <bdi class="rid">Q-60</bdi></td></tr>
-<tr><td class="id">ST-10</td><td>إيصال استلام مواد: يُنشأ مستقلًا (توريد من مورد، أو مرتجع من مشروع، أو مواد شركة تابعة)، وفيه: من، وإلى (أطراف عامة)، والتاريخ، والبنود (الصنف والوصف والكمية والوحدة والمنطقة والملاحظات والفحص)، والمالك، والصور والمرفقات.</td><td>ترحيل الإيصال يزيد المخزون للمالك والمنطقة المختارين.</td><td class="refs">D-37، <bdi class="rid">D-38</bdi>، <bdi class="rid">D-47</bdi>، <bdi class="rid">D-55</bdi></td></tr>
-<tr><td class="id">ST-11</td><td>إيصال صرف مواد: يُنشأ من حجز (طلب شراء) أو مستقلًا، وترحيله ينقص المخزون ويفك الحجز.</td><td>صرف أقل من المحجوز يُبقي الباقي محجوزًا حتى فكّه.</td><td class="refs">D-47، <bdi class="rid">D-78</bdi></td></tr>
-<tr><td class="id">ST-12</td><td>التوقيع في الموقع على الإيصالات: يكتب أمين المستودع اسم الطرف الآخر، فيوقّع الطرف الآخر بإصبعه وتُلتقط صورة، ثم يوقّع أمين المستودع بصفته المُعِد (<bdi class="rid">PLT-08</bdi>). وفي الاستلام يكون المُعِد هو المستلم أيضًا.</td><td>لا يُرحَّل إيصال دون اسم الطرف الآخر وتوقيعه وصورته.</td><td class="refs">D-39، <bdi class="rid">D-77</bdi>، <bdi class="rid">A-16</bdi>، <bdi class="rid">Q-55</bdi>، <bdi class="rid">Q-61</bdi></td></tr>
-<tr><td class="id">ST-13</td><td>ترقيم الإيصالات لكل شركة ونوع: <code>LZ-GRN-2026-0001</code> و<code>LZ-MIN-2026-0001</code>، وملف PDF موقّع لكل إيصال.</td><td>أرقام متصلة دون فجوات لكل شركة ونوع وسنة.</td><td class="refs">D-47، <bdi class="rid">A-19</bdi></td></tr>
-<tr><td class="id">ST-14</td><td>المرتجعات والتحويلات: المرتجع من مشروع إيصال استلام من ذلك المشروع، والتحويل إلى مستودع موقع إيصال صرف إلى ذلك المشروع.</td><td>يظهر الاثنان في بطاقة الصنف.</td><td class="refs">D-86</td></tr>
-<tr><td class="id">ST-15</td><td>الجرد والتسويات: كشف جرد حسب المنطقة، والكميات المعدودة، والفروقات، وترحيل التسوية بعد اعتمادها (<bdi class="rid">Q-62</bdi>).</td><td>تُرحَّل الفروقات سطورَ تسوية مع ذكر السبب.</td><td class="refs">D-86، <bdi class="rid">Q-62</bdi></td></tr>
-<tr><td class="id">ST-16</td><td>بطاقة الصنف: كل الحركات، والرصيد والقيمة عبر الزمن، حسب المالك.</td><td>تطابق الدفتر في أي فترة.</td><td class="refs">D-86</td></tr>
-<tr><td class="id">ST-17</td><td>هيكل التقارير: المخزون حسب الصنف والموقع والمالك في تاريخ معين، والحركات حسب الفترة، والتصدير إلى Excel.</td><td>تستبعد التقارير مخزون الملّاك الآخرين من إجماليات الشركة.</td><td class="refs">D-40، <bdi class="rid">D-55</bdi></td></tr>
-<tr><td class="id">ST-18</td><td>العمل منفردًا: يعمل نظام المستودع دون المشتريات (الإيصالات والجرد والتقارير).</td><td>تعمل كل شاشات المستودع لشركة أُوقفت فيها المشتريات.</td><td class="refs">D-80</td></tr>
+<tr><td class="id">ST-01</td><td>ضروري</td><td>دليل الأصناف: المعرّف الداخلي، ورقم الصنف، والاسم بالعربية والإنجليزية، والوصف، والوحدة، وفئة الوحدة، والملاحظات، والحالة (مخزَّن، غير مخزَّن)، والأسماء البديلة، وحقل فارغ لمعرّف Odoo. أما حالة المادة وقيمتها فمكانهما الأرصدة.</td><td>يمكن أن يوجد الصنف ورصيده صفر، وأن يوجد الصنف الواحد في أكثر من موقع وبأكثر من حالة.</td><td class="refs">D-36، <bdi class="rid">D-86</bdi>، <bdi class="rid">A-21</bdi></td></tr>
+<tr><td class="id">ST-02</td><td>ضروري</td><td>الوحدات: قائمة يزيدها المستخدمون، ولكل وحدة فئة (عدد، طول، وزن، حجم، مساحة). وقيم حالة المادة: جديد، مستعمل، تالف، خردة.</td><td>الوحدة المضافة من طلب تصبح متاحة للجميع.</td><td class="refs">D-67، <bdi class="rid">D-79</bdi></td></tr>
+<tr><td class="id">ST-03</td><td>ضروري</td><td>المواقع: المستودع الرئيسي بمناطقه أو رفوفه، وتظهر مستودعات المواقع أطرافًا في الإيصالات فقط في المرحلة الأولى. والأطراف قائمة عامة: مستودع، ومورد، وشركة تابعة، ومشروع، وشخص.</td><td>يمكن نقل المخزون بين مناطق المستودع الرئيسي.</td><td class="refs">D-38، <bdi class="rid">D-54</bdi>، <bdi class="rid">A-24</bdi>، <bdi class="rid">A-27</bdi></td></tr>
+<tr><td class="id">ST-04</td><td>ضروري</td><td>دفتر المخزون: كل رصيد افتتاحي واستلام وصرف وتحويل سطر في الدفتر، وتُحدَّث منه الأرصدة حسب الصنف والموقع والمالك والحالة في العملية نفسها. ويسجّل كل سطر الشركة المشغّلة والشركة المالكة.</td><td>يمكن استخراج رصيد أي صنف في أي تاريخ سابق من الدفتر، ولا يتجاوز المحجوز الرصيد أبدًا (قيد في قاعدة البيانات).</td><td class="refs">D-55، <bdi class="rid">A-14</bdi>، <bdi class="rid">D-86</bdi></td></tr>
+<tr><td class="id">ST-05</td><td>ضروري</td><td>الملكية: لا تعرض المطابقة إلا مخزونًا تملكه الشركة الطالبة بحالة جديد أو مستعمل. ويُميَّز مخزون الشركات التابعة الأخرى، ويُستبعد من قيمة الشركة وتقاريرها، ولا يخرج إلا إلى مالكه.</td><td>لا تقترح المطابقة أبدًا مخزون مالك آخر، ولا مخزونًا تالفًا أو خردة.</td><td class="refs">D-55، <bdi class="rid">A-25</bdi></td></tr>
+<tr><td class="id">ST-06</td><td>ضروري</td><td>التقييم: تكلفة الوحدة بالريال السعودي، بمتوسط متحرك دائم لكل صنف ومالك يُحدَّث مع كل استلام. ويقبل سطر إيصال الاستلام سعر وحدة اختياريًا، وإلا أُخذ المتوسط الحالي.</td><td>المتوسط بعد استلامين (10 بسعر 5.00 و30 بسعر 7.00) هو 6.5000، والصرف لا يغيّر المتوسط.</td><td class="refs">D-75، <bdi class="rid">D-102</bdi>، <bdi class="rid">Q-40</bdi></td></tr>
+<tr><td class="id">ST-07</td><td>ضروري</td><td>الاستيراد من Excel (للمشرف العام، لمرة واحدة): رفع الملف، وربط الأعمدة (ومنها المالك والحالة)، وفحص الصفوف، والمعاينة. وإن تكرر الاستيراد عُرضت الفروقات حقلًا حقلًا، فيختار المشرف الإضافة أو الإبقاء على القديم أو أخذ الجديد. وتدخل الكميات أرصدةً افتتاحية في الدفتر، ويُحفظ سجل الاستيراد.</td><td>استيراد الملف نفسه مرتين يعطي «لا توجد فروقات»، والصف ذو الوحدة الخاطئة يُذكر ويُتجاوز، ولا يُستورد نصفه أبدًا.</td><td class="refs">D-35، <bdi class="rid">D-55</bdi>، <bdi class="rid">D-76</bdi></td></tr>
+<tr><td class="id">ST-08</td><td>ضروري</td><td>شاشة فحص المخزون: الطلبات المنتظرة، ولكل بند المطابقة المقترحة ودرجة الثقة بها، والرصيد، والمحجوز، والمتاح، مع البحث والربط بالاسم أو رقم الصنف، وتأكيد كمية في حدود المتاح بوحدة الصنف، ثم التوقيع (<bdi class="rid">PLT-08</bdi>).</td><td>لا تتجاوز الكمية المؤكدة المتاح لحظة التوقيع، ويمكن تأكيد البند غير المطابق بصفر.</td><td class="refs">D-32، <bdi class="rid">D-52</bdi>، <bdi class="rid">D-62</bdi></td></tr>
+<tr><td class="id">ST-09</td><td>ضروري</td><td>الحجوزات: تُنشأ عند توقيع أمين المستودع، وتستمر أربعة عشر يومًا، مع تذكير في اليوم العاشر، ويُفرج عنها بالصرف أو الإلغاء أو الإرجاع أو السحب أو باختيار مقدّم الطلب (<bdi class="rid">PR-17</bdi>).</td><td>لا تُوعد طلبات مختلفة بالوحدة نفسها أبدًا، ولو وقّع اثنان في اللحظة نفسها.</td><td class="refs">A-13، <bdi class="rid">D-95</bdi></td></tr>
+<tr><td class="id">ST-10</td><td>ضروري</td><td>إيصال استلام مواد: المرسل والمستلم (من قائمة الأطراف)، والتاريخ، والبنود (الصنف، والوصف، والكمية، والوحدة، والمنطقة، والحالة، وسعر الوحدة اختياريًا، والملاحظات والفحص)، والمالك، والصور والمرفقات. ويُعطى الرقم عند الترحيل.</td><td>الترحيل يزيد المخزون للمالك والمنطقة والحالة المختارة.</td><td class="refs">D-37، <bdi class="rid">D-38</bdi>، <bdi class="rid">D-47</bdi>، <bdi class="rid">D-55</bdi>، <bdi class="rid">D-102</bdi></td></tr>
+<tr><td class="id">ST-11</td><td>ضروري</td><td>إيصال صرف مواد: من حجز (طلب شراء) أو مستقلًا، والترحيل ينقص المخزون والحجز.</td><td>إذا صُرف أقل من المحجوز بقي الباقي محجوزًا حتى يُستلم أو يُفرج عنه.</td><td class="refs">D-47، <bdi class="rid">D-78</bdi></td></tr>
+<tr><td class="id">ST-12</td><td>ضروري</td><td>التوقيع في الموقع: يكتب أمين المستودع اسم الطرف الآخر، فيوقّع الطرف الآخر بإصبعه، وتُلتقط صورة واحدة تجمع المواد والشخص، ثم يوقّع أمين المستودع بصفته المُعِد داخل نافذة توقيع (<bdi class="rid">PLT-08a</bdi>). وفي الاستلام يكون المُعِد هو المستلم.</td><td>لا يُرحَّل إيصال دون اسم الطرف الآخر وتوقيعه والصورة.</td><td class="refs">D-39، <bdi class="rid">D-77</bdi>، <bdi class="rid">D-104</bdi>، <bdi class="rid">D-106</bdi>، <bdi class="rid">A-16</bdi></td></tr>
+<tr><td class="id">ST-13</td><td>ضروري</td><td>ترقيم الإيصالات عند الترحيل، لكل شركة ونوع وسنة: <code>LZ-GRN-2026-0001</code> و<code>LZ-MIN-2026-0001</code>، ولكل إيصال ملف مختوم. والإيصال المُرحَّل لا يُعدَّل، ويُصحَّح الخطأ بإيصال معاكس.</td><td>التسلسل دون فجوات لكل شركة ونوع وسنة، والمسودة التي لا تُرحَّل لا تستهلك رقمًا.</td><td class="refs">D-47، <bdi class="rid">A-19</bdi></td></tr>
+<tr><td class="id">ST-14</td><td>مهم</td><td>المرتجعات والتحويلات: المرتجع من مشروع إيصال استلام من ذلك المشروع، والتحويل إلى مستودع موقع إيصال صرف إلى ذلك المشروع.</td><td>يظهر الاثنان في بطاقة الصنف.</td><td class="refs">D-86</td></tr>
+<tr><td class="id">ST-15</td><td>م2</td><td>الجرد والتسويات.</td><td>انتقل إلى المرحلة الثانية.</td><td class="refs">D-107، <bdi class="rid">Q-62</bdi></td></tr>
+<tr><td class="id">ST-16</td><td>مهم</td><td>بطاقة الصنف: كل الحركات والرصيد والقيمة عبر الزمن، حسب المالك والحالة.</td><td>تطابق الدفتر في أي فترة.</td><td class="refs">D-86</td></tr>
+<tr><td class="id">ST-17</td><td>إضافي</td><td>التقارير: المخزون حسب الصنف والموقع والمالك في تاريخ محدد، والحركات حسب الفترة، والتصدير إلى Excel.</td><td>تستبعد إجماليات الشركة مخزون الملّاك الآخرين.</td><td class="refs">D-40، <bdi class="rid">D-55</bdi></td></tr>
+<tr><td class="id">ST-18</td><td>مهم</td><td>العمل المستقل: إذا أُوقفت المشتريات لشركة (<bdi class="rid">PLT-03</bdi>) تبقى كل شاشات المستودع تعمل.</td><td>تعمل شاشات المستودع كلها لشركة أُوقفت مشترياتها.</td><td class="refs">D-80</td></tr>
 </tbody></table></div>
 
-<h2 id="integration-ar">9. التكامل بين النظامين</h2>
-<p>استدعاءات مباشرة للقراءة والأوامر، وسجل أحداث (صندوق صادر) لتغيّر الحالات. وكل أمر يحمل مفتاحًا يمنع تكرار تنفيذه، وتُعاد محاولة الإرسال الفاشل بفواصل متزايدة، ويصدر تنبيه بعد خمس محاولات فاشلة (<bdi class="rid">A-22</bdi>).</p>
+<h2 id="integration-ar">9. التكامل بين الوحدات</h2>
+<p>تتواصل الوحدات عبر واجهات محددة الأنواع داخل الواجهة البرمجية، وتُسجّل كل تغيير في الحالة حدثًا تشغيليًا. ولكل وحدة جدول <code>business_event</code> يقبل الإضافة فقط، وهو السجل الذي نعيد تمريره إلى Odoo لاحقًا (<bdi class="rid">D-26</bdi>)، ومعه صندوق صادر يوصل الأحداث وصندوق وارد يتجاهل المكرر. ويحمل كل حدث معرّف الكيان، ورقم تسلسل خاصًا بذلك الكيان، ورقم إصدار المخطط. ولكل أمر مفتاح يمنع تنفيذه مرتين. وتُعاد محاولة التوصيل الفاشل بفواصل متزايدة، ويُطلق تنبيه بعد خمس محاولات (<bdi class="rid">A-22</bdi>). وتطابق مهمة ليلية الحجوزات بين المشتريات والمستودع.</p>
 <div class="scroll"><table>
 <thead><tr><th>الرقم</th><th>التفاعل</th><th>الاتجاه</th></tr></thead>
 <tbody>
-<tr><td class="id">INT-01</td><td>البحث في الدليل، وإنشاء صنف «غير مخزَّن»، وإنشاء وحدة.</td><td>من المشتريات إلى المستودع</td></tr>
-<tr><td class="id">INT-02</td><td>إرسال البنود لفحص المخزون (الطلب ونسخته وبنوده).</td><td>من المشتريات إلى المستودع</td></tr>
-<tr><td class="id">INT-03</td><td>توقيع فحص المخزون: لكل بند الكمية المؤكدة والصنف المربوط ومعرّف الحجز.</td><td>من المستودع إلى المشتريات (حدث)</td></tr>
-<tr><td class="id">INT-04</td><td>فك الحجوزات (الإلغاء أو الإرجاع أو السحب).</td><td>من المشتريات إلى المستودع</td></tr>
-<tr><td class="id">INT-05</td><td>صرف المواد لبند في طلب.</td><td>من المستودع إلى المشتريات (حدث)</td></tr>
-<tr><td class="id">INT-06</td><td>متوسط سعر الوحدة لبنود الشراء (لتقدير الحد).</td><td>من المشتريات إلى المستودع</td></tr>
+<tr><td class="id">INT-01</td><td>البحث في الدليل، وإنشاء صنف «غير مخزَّن»، وإنشاء وحدة.</td><td>من المشتريات إلى المستودع (استدعاء)</td></tr>
+<tr><td class="id">INT-02</td><td>إرسال البنود للفحص (الطلب، والنسخة، والبنود، والكميات المحجوزة أو المصروفة من قبل).</td><td>من المشتريات إلى المستودع (أمر)</td></tr>
+<tr><td class="id">INT-03</td><td>توقيع الفحص: لكل بند الكمية المؤكدة، والصنف المرتبط، ومعرّف الحجز، ومعرّف دليل التوقيع.</td><td>من المستودع إلى المشتريات (حدث)</td></tr>
+<tr><td class="id">INT-04</td><td>الإفراج عن الحجوزات (الإلغاء، والإرجاع، و«لم تعد مطلوبة»).</td><td>من المشتريات إلى المستودع (أمر)</td></tr>
+<tr><td class="id">INT-05</td><td>صرف مواد لبند في طلب.</td><td>من المستودع إلى المشتريات (حدث)</td></tr>
+<tr><td class="id">INT-06</td><td>متوسط سعر الوحدة لبنود الشراء.</td><td>م2 (انتقل الحد، <bdi class="rid">D-96</bdi>)</td></tr>
+<tr><td class="id">INT-07</td><td>حلول موعد تذكير الحجز (اليوم العاشر) وانتهاؤه (اليوم الرابع عشر).</td><td>من المستودع إلى المشتريات (حدث)</td></tr>
+<tr><td class="id">INT-08</td><td>سحب الفحص، أو حلول نسخة جديدة محله.</td><td>من المشتريات إلى المستودع (أمر)</td></tr>
+<tr><td class="id">INT-09</td><td>دمج صنف أو وحدة (إضافة اسم بديل).</td><td>من المستودع إلى المشتريات (حدث)</td></tr>
+<tr><td class="id">INT-10</td><td>التحقق من رمز التوقيع وتسجيل الدليل، ويعود بمعرّف الدليل.</td><td>من المشتريات أو المستودع إلى المنصة (استدعاء)</td></tr>
 </tbody></table></div>
+<p>معيار القبول: اختبارات عقود تغطي كل تفاعل أعلاه، وإعادة تمرير أي حدث مرتين لا تغيّر شيئًا، والتوصيل الذي توقف في منتصفه ثم استُؤنف يترك الوحدتين متسقتين.</p>
 
 <h2 id="documents-ar">10. المستندات والتنبيهات</h2>
 <div class="scroll"><table>
-<thead><tr><th>الرقم</th><th>المتطلب</th><th>المراجع</th></tr></thead>
+<thead><tr><th>الرقم</th><th>الأولوية</th><th>المتطلب</th><th>المراجع</th></tr></thead>
 <tbody>
-<tr><td class="id">DOC-01</td><td>ملف PDF لطلب الشراء كما في النموذج المعتمد: ترويسة ثنائية اللغة (الاسم الرسمي، والسجل التجاري، والعنوان، والشعار)، وشريط العنوان، وشبكة البيانات (رقم الطلب ونسخته، والتاريخ، وتاريخ الحاجة، والحالة، والإدارة، والمشروع ورقمه، وموقع التسليم)، وجدول الأصناف بأعمدته الستة، وقائمة المرفقات، والملاحظات، وخانتا التوقيع، وتذييل التحقق برمز QR، وأرقام الصفحات. ويمتد إلى صفحات أخرى دون حد، بألوان الشركة وخطها.</td><td class="refs">D-41، <bdi class="rid">D-44</bdi>، <bdi class="rid">D-49</bdi>، <bdi class="rid">D-50</bdi>، <bdi class="rid">D-68</bdi>، <bdi class="rid">D-69</bdi>، <bdi class="rid">D-84</bdi></td></tr>
-<tr><td class="id">DOC-02</td><td>ملفا PDF لإيصال الاستلام وإيصال الصرف من العائلة نفسها (يُصمَّم التخطيط في مرحلة الواجهات): الأطراف، والبنود، والمالك، والمنطقة، وملاحظات الفحص، وقائمة الصور، وثلاث خانات توقيع (أعدّه، فحصه، استلمه).</td><td class="refs">D-37، <bdi class="rid">A-16</bdi></td></tr>
-<tr><td class="id">DOC-03</td><td>يُختم كل ملف نهائي بمفتاح الشركة مع ختم زمني من جهة مستقلة، وتتبع أسماء الملفات معيار التسمية في المراس، مثل <code>Lizam - Purchase Request LZ-PR-2026-0147 - Rev02.pdf</code>.</td><td class="refs">D-51، <bdi class="rid">A-19</bdi></td></tr>
-<tr><td class="id">DOC-04</td><td>أحداث البريد: رمز التوقيع أو الدخول، وطلب ينتظر فحص المخزون، وما يُستلم من المستودع، وطلب بانتظار اعتماد المدير العام، وطلب مُرجَع مع السبب، وطلب أُرسل إلى المشتريات مع الملف، وطلب مسحوب أو ملغى، وتفويض مُنح أو يقترب انتهاؤه أو انتهى، وإيصال موقّع (مع نسخة لمالك المخزون عند الحاجة).</td><td class="refs">D-73، <bdi class="rid">PLT-10</bdi></td></tr>
+<tr><td class="id">DOC-01</td><td>ضروري</td><td>ملف طلب الشراء كما في النموذج المعتمد: ترويسة ثنائية اللغة (الاسم الرسمي، والسجل التجاري، والعنوان، والشعار)، وشريط العنوان، وجدول التفاصيل (رقم الطلب ونسخته، والتاريخ، وتاريخ الحاجة، والحالة «لدى المشتريات»، والإدارة، والمشروع ورقمه، وموقع التسليم)، وجدول الأصناف بأعمدته الستة ويضم بنود الشراء وحدها، و«المتوفر بالمخزن» فيه هو الكمية المؤكدة و«للشراء» هي الكمية ناقصها (<bdi class="rid">D-100</bdi>)، ثم قائمة المرفقات، والملاحظات، وخانتا التوقيع بعنواني «مقدّم الطلب» و«أمين المستودع» مع عبارة «نيابة عن» إذا وقّع مفوَّض، ورمز QR للتحقق. وترقيم صفحات حقيقي: يتكرر رأس الجدول، ولا ينقسم سطر بين صفحتين، وتظهر «صفحة س من ص» في كل صفحة. بألوان الشركة وخطها، ودون هوية المراس على مستندات الشركات التابعة.</td><td class="refs">D-41، <bdi class="rid">D-44</bdi>، <bdi class="rid">D-49</bdi>، <bdi class="rid">D-50</bdi>، <bdi class="rid">D-69</bdi>، <bdi class="rid">D-84</bdi>، <bdi class="rid">D-87</bdi>، <bdi class="rid">D-100</bdi></td></tr>
+<tr><td class="id">DOC-02</td><td>ضروري</td><td>ملفا إيصال الاستلام وإيصال الصرف من العائلة نفسها (يُصمَّم التخطيط في مرحلة الواجهات): الأطراف، والبنود، والمالك، والمنطقة، والحالة، وملاحظات الفحص، والصورة، وثلاث خانات توقيع (أعدّه، فحصه، استلمه).</td><td class="refs">D-37، <bdi class="rid">A-16</bdi>، <bdi class="rid">D-104</bdi></td></tr>
+<tr><td class="id">DOC-03</td><td>ضروري</td><td>يُختم كل ملف نهائي بمفتاح الشركة (PAdES) وختم زمني وفق RFC 3161. ولا يُختم ملف دون ختم زمني أبدًا: تُجرَّب خدمتان للختم الزمني، ثم يدخل الملف قائمة انتظار تعيد المحاولة ويُطلق تنبيه. ولا تظهر حاشية الختم إلا في الملف النهائي المختوم. وتُحفظ بصمة <bdi class="rid">SHA-256</bdi> لكل ملف مختوم. وتتبع أسماء الملفات معيار المراس، مثل <code>Lizam - Purchase Request LZ-PR-2026-0147 - Rev02.pdf</code>.</td><td class="refs">D-51، <bdi class="rid">A-19</bdi></td></tr>
+<tr><td class="id">DOC-04</td><td>ضروري</td><td>أحداث البريد وصناديقها: رمز الدخول أو التوقيع (erp@)، والتفويض عند منحه وقرب انتهائه وانتهائه (erp@)، وإعادة الإسناد (erp@)، والطلب بانتظار فحص المخزون (store@)، وما يستلمه مقدّم الطلب وتذكير الحجز و«لم يُستلم» (store@)، والطلب المرسل إلى المشتريات مع الملف، والمُرجَع مع السبب، والمقبول، والمسحوب أو الملغى (pr@).</td><td class="refs">D-73، <bdi class="rid">D-103</bdi>، <bdi class="rid">PLT-10</bdi></td></tr>
+<tr><td class="id">DOC-05</td><td>ضروري</td><td>المرفقات التي هي صور أو ملفات PDF تُضمَّن داخل ملف الطلب المختوم بعد صفحاته الأساسية، والملفات الأخرى (كمخططات CAD) تُذكر في القائمة بعنوانها وملاحظتها واسم ملفها فقط.</td><td class="refs">D-68، <bdi class="rid">D-99</bdi></td></tr>
 </tbody></table></div>
 
 <h2 id="data-ar">11. ملامح نموذج البيانات ومقابلها في Odoo</h2>
-<p>كل سجل تشغيلي مرتبط بشركة. والنسخ الموقّعة لا تتغير، وكل تعديل ينشئ نسخة جديدة. والكميات والمبالغ أرقام عشرية دقيقة. وتُحفظ الأوقات بالتوقيت العالمي وتُعرض بتوقيت الرياض. ولا يُحذف شيء حذفًا نهائيًا (<bdi class="rid">A-10</bdi>).</p>
+<p>قواعد تسري على كل جدول: مفتاح أساسي من نوع UUID، وحقل <code>odoo_id</code> فارغ في الجداول التي لها مقابل (<bdi class="rid">D-26</bdi>)، والشركة المشغّلة، ومعها الشركة المالكة فيما يخص المخزون، والكميات والمبالغ أرقام عشرية (numeric 18,4، والمبالغ بالريال)، والأوقات تُحفظ بتوقيت UTC وتُعرض بتوقيت الرياض، ولا حذف نهائي (<bdi class="rid">A-10</bdi>)، والنسخ الموقّعة والإيصالات المُرحَّلة لا تتغير، والأرقام تُعطى عند الترحيل.</p>
 <div class="scroll"><table>
-<thead><tr><th>الكيان</th><th>النظام</th><th>المقابل في Odoo (المرحلة الثالثة)</th></tr></thead>
+<thead><tr><th>الكيان</th><th>الوحدة</th><th>ما يقابله في Odoo (المرحلة الثالثة)</th></tr></thead>
 <tbody>
-<tr><td>الشركة وإعداداتها</td><td>المنصة</td><td>res.company</td></tr>
-<tr><td>المستخدم، وإسناد الدور، والتفويض</td><td>المنصة</td><td>res.users، res.groups</td></tr>
+<tr><td>الشركة وإعداداتها (بإصدارات)، وصناديق بريد المنصة</td><td>المنصة</td><td>res.company</td></tr>
+<tr><td>المستخدم، وإسناد الأدوار، والتفويض، وإعادة الإسناد</td><td>المنصة</td><td>res.users، res.groups</td></tr>
 <tr><td>الإدارة، والمشروع</td><td>المنصة</td><td>hr.department، account.analytic.account</td></tr>
-<tr><td>ملف التوقيع، وأدلة التوقيع، وسجل التدقيق</td><td>المنصة</td><td>تبقى في منصتنا، وmail.message للسجل</td></tr>
-<tr><td>طلب الشراء ونسخته وبنوده ومرفقاته واعتماده وإرجاعه</td><td>المشتريات</td><td>purchase.request (وحدة OCA مرجعًا)، ir.attachment</td></tr>
-<tr><td>الصنف، والوحدة</td><td>المستودع</td><td>product.template / product.product، uom.uom</td></tr>
-<tr><td>الموقع، والمنطقة</td><td>المستودع</td><td>stock.location</td></tr>
+<tr><td>صورة التوقيع، ودليل التوقيع، ورمز البريد، وقيد التدقيق</td><td>المنصة</td><td>(تبقى في منصتنا، وmail.message للسجل)</td></tr>
+<tr><td>طلب الشراء، ونسخته، وكميات البند، والمرفق، والإرجاع، والقبول</td><td>المشتريات</td><td>purchase.request (وحدة OCA مرجعًا)، ir.attachment</td></tr>
+<tr><td>الصنف، والاسم البديل، والوحدة، وفئة الوحدة</td><td>المستودع</td><td>product.template / product.product، uom.uom، uom.category</td></tr>
+<tr><td>الموقع، والمنطقة، والطرف</td><td>المستودع</td><td>stock.location، res.partner</td></tr>
 <tr><td>سطر دفتر المخزون</td><td>المستودع</td><td>stock.move / stock.move.line</td></tr>
-<tr><td>الرصيد حسب الصنف والموقع والمالك</td><td>المستودع</td><td>stock.quant (الحقل owner_id يطابق <bdi class="rid">D-55</bdi>)</td></tr>
+<tr><td>الرصيد حسب الصنف والموقع والمالك والحالة</td><td>المستودع</td><td>stock.quant (حقل owner_id يوافق <bdi class="rid">D-55</bdi>)</td></tr>
+<tr><td>متوسط التكلفة المتحرك لكل صنف ومالك</td><td>المستودع</td><td>standard_price للمنتج (AVCO)</td></tr>
 <tr><td>إيصال الاستلام، وإيصال الصرف</td><td>المستودع</td><td>stock.picking (وارد، صادر)</td></tr>
 <tr><td>الحجز</td><td>المستودع</td><td>الحجز على stock.move</td></tr>
-<tr><td>الجرد، والتسوية</td><td>المستودع</td><td>stock.quant في وضع الجرد</td></tr>
+<tr><td>الحدث التشغيلي (لكل وحدة)</td><td>الكل</td><td>(يُعاد تمريره إلى Odoo عند الربط)</td></tr>
 </tbody></table></div>
 
 <h2 id="nfr-ar">12. المتطلبات غير الوظيفية</h2>
 <div class="scroll"><table>
-<thead><tr><th>الرقم</th><th>المتطلب</th></tr></thead>
+<thead><tr><th>الرقم</th><th>المتطلب</th><th>طريقة التحقق</th></tr></thead>
 <tbody>
-<tr><td class="id">NFR-01</td><td><b>الجوال أولًا:</b> كل مهام مقدّم الطلب وأمين المستودع تعمل على جوال بعرض 360 بكسل وبيد واحدة، وأهداف اللمس لا تقل عن 44 بكسل.</td></tr>
-<tr><td class="id">NFR-02</td><td><b>الأداء:</b> تصبح الشاشات قابلة للاستخدام في أقل من ثانيتين على شبكة 4G، والبحث في أقل من نصف ثانية، وملف PDF جاهز خلال عشر ثوانٍ من التوقيع الأخير.</td></tr>
-<tr><td class="id">NFR-03</td><td><b>الحجم:</b> مصمم لثماني شركات و100 مستخدم و500 طلب و2,000 إيصال شهريًا و20,000 صنف، مع هامش يصل إلى عشرة أضعاف (<bdi class="rid">D-85</bdi>).</td></tr>
-<tr><td class="id">NFR-04</td><td><b>الإتاحة:</b> 99.5% شهريًا في ساعات العمل (من الأحد إلى الخميس، من 7:00 إلى 19:00 بتوقيت الرياض)، والصيانة المخططة خارجها.</td></tr>
-<tr><td class="id">NFR-05</td><td><b>النسخ الاحتياطي:</b> نسخة يومية لقواعد البيانات، وحفظ نسخ الملفات في التخزين، واختبار الاستعادة كل ربع سنة، بنقطة استعادة لا تتجاوز 24 ساعة ووقت استعادة لا يتجاوز ثماني ساعات.</td></tr>
-<tr><td class="id">NFR-06</td><td><b>الحفظ:</b> تُحفظ السجلات والمستندات الموقّعة عشر سنوات على الأقل، ولا يُحذف شيء حذفًا نهائيًا.</td></tr>
-<tr><td class="id">NFR-07</td><td><b>إمكانية الوصول:</b> وفق WCAG 2.2 بمستوى AA.</td></tr>
-<tr><td class="id">NFR-08</td><td><b>اللغات:</b> العربية والإنجليزية، مع الاتجاه من اليمين إلى اليسار، ونص عربي مكتوب بالعربية أصلًا.</td></tr>
-<tr><td class="id">NFR-09</td><td><b>قابلية النقل:</b> حاويات وPostgreSQL وتخزين متوافق مع S3، يعمل على Railway الآن وعلى AWS لاحقًا دون تغيير في الشيفرة (<bdi class="rid">D-15</bdi>).</td></tr>
-<tr><td class="id">NFR-10</td><td><b>المراقبة:</b> سجلات منظمة، وتتبع للأخطاء، وفحوص للسلامة، وتنبيهات عند فشل البريد أو التكامل أو الختم.</td></tr>
+<tr><td class="id">NFR-01</td><td><b>الجوال أولًا:</b> كل مهام مقدّم الطلب وأمين المستودع تعمل على جوال بعرض 360 بكسل وبيد واحدة، وأهداف اللمس 44 بكسل على الأقل.</td><td>اختبارات شاملة على عرضي 360 و1280 بكسل.</td></tr>
+<tr><td class="id">NFR-02</td><td><b>الأداء:</b> تصبح الشاشة قابلة للاستخدام في أقل من ثانيتين على شبكة 4G، والبحث في أقل من نصف ثانية، والملف جاهز خلال عشر ثوانٍ من آخر توقيع.</td><td>قياس في بيئة الاختبار ببيانات بحجم <bdi class="rid">NFR-03</bdi>.</td></tr>
+<tr><td class="id">NFR-03</td><td><b>الحجم:</b> ثماني شركات، و100 مستخدم، و500 طلب و2,000 إيصال شهريًا، و20,000 صنف، مع هامش عشرة أضعاف (<bdi class="rid">D-85</bdi>).</td><td>اختبار حمل بعشرة أضعاف الحجم الشهري.</td></tr>
+<tr><td class="id">NFR-04</td><td><b>الإتاحة:</b> 99.5% شهريًا في ساعات العمل (من الأحد إلى الخميس، من 7:00 إلى 19:00 بتوقيت الرياض)، والصيانة خارجها.</td><td>مراقبة نقطة الفحص الصحي.</td></tr>
+<tr><td class="id">NFR-05</td><td><b>النسخ الاحتياطي:</b> نسخة يومية من قواعد البيانات الثلاث إلى تخزين خارج منصة الاستضافة، وحفظ إصدارات في خدمة التخزين مع قفل الملفات المختومة، وفحص اتساق بعد الاستعادة، وتمرين استعادة كل ربع سنة. أقصى فقد للبيانات 24 ساعة، وأقصى مدة استعادة 8 ساعات.</td><td>أول تمرين قبل الإطلاق، ويُوثَّق.</td></tr>
+<tr><td class="id">NFR-06</td><td><b>الحفظ:</b> تُحفظ السجلات والمستندات الموقّعة عشر سنوات على الأقل، ولا يُحذف شيء نهائيًا.</td><td>لا يوجد في الواجهة البرمجية مسار لحذف السجلات التشغيلية.</td></tr>
+<tr><td class="id">NFR-07</td><td><b>إمكانية الوصول:</b> WCAG 2.2 AA.</td><td>فحوص آلية ضمن الاختبارات الشاملة، ومراجعة الواجهات.</td></tr>
+<tr><td class="id">NFR-08</td><td><b>اللغات:</b> العربية والإنجليزية، من اليمين لليسار، والعربية مكتوبة بأسلوب أصيل.</td><td>كل نص موجود في القاموسين، ويفشل البناء إن نقص أحدهما.</td></tr>
+<tr><td class="id">NFR-09</td><td><b>قابلية النقل:</b> حاويات، وPostgreSQL 16، وتخزين متوافق مع S3، ويعمل النظام على Railway الآن وعلى AWS لاحقًا دون تغيير في الشيفرة (<bdi class="rid">D-15</bdi>).</td><td>تعمل البيئة المحلية بـ Docker Compose وMinIO.</td></tr>
+<tr><td class="id">NFR-10</td><td><b>المراقبة:</b> سجلات منظمة بمعرّف لكل طلب، وتتبع للأخطاء، وفحوص صحية، وتنبيهات عند فشل البريد أو توصيل الأحداث أو الختم.</td><td>يُطلق كل تنبيه في اختبار على بيئة الاختبار.</td></tr>
 </tbody></table></div>
 
-<h2 id="security-ar">13. الأمان والخصوصية</h2>
+<h2 id="security-ar">13. الأمن والخصوصية</h2>
 <div class="scroll"><table>
 <thead><tr><th>الرقم</th><th>المتطلب</th></tr></thead>
 <tbody>
-<tr><td class="id">SEC-01</td><td>معيار OWASP ASVS 4 بالمستوى الثاني أساسًا، مع مراجعة أمنية قبل الإطلاق.</td></tr>
-<tr><td class="id">SEC-02</td><td>كل استعلام مقيّد بالشركة والدور، والتحقق من الصلاحية يجري على الخادم لكل طلب وكل ملف.</td></tr>
-<tr><td class="id">SEC-03</td><td>رموز البريد عشوائية، وتُحفظ مشفّرة بدالة تجزئة، وتُستخدم مرة واحدة، ومرتبطة بالمستخدم ونسخة المستند والإجراء، مع حد لعدد المحاولات لكل مستخدم وعنوان IP.</td></tr>
-<tr><td class="id">SEC-04</td><td>صلاحية الإرسال عبر Microsoft Graph محصورة في صناديق بريد الوظائف وحدها (RBAC for Applications).</td></tr>
-<tr><td class="id">SEC-05</td><td>مفاتيح الختم والأسرار في خزنة الأسرار لدى مزود الاستضافة، ولا تظهر في الشيفرة أو السجلات، مع توثيق تدويرها.</td></tr>
-<tr><td class="id">SEC-06</td><td>الملفات في تخزين خاص، وتُقدَّم بروابط موقّعة قصيرة الصلاحية، وتُزال بيانات الموقع الجغرافي من الصور.</td></tr>
-<tr><td class="id">SEC-07</td><td>سجل التدقيق يقبل الإضافة فقط ويكشف العبث بسلسلة بصمات متصلة.</td></tr>
-<tr><td class="id">SEC-08</td><td>البيانات الشخصية (الأسماء، والبريد، والتواقيع، وصور الأشخاص، وعناوين IP) مسجّلة مع غرضها ومدة حفظها، وفق نظام حماية البيانات الشخصية في المملكة.</td></tr>
+<tr><td class="id">SEC-01</td><td>معيار OWASP ASVS 4 بالمستوى الثاني أساسًا، ومراجعة أمنية عند بوابة الخطة وقبل الإطلاق.</td></tr>
+<tr><td class="id">SEC-02</td><td>كل استعلام مقيّد بالشركة والدور في الخادم، ولا يُقدَّم ملف إلا بعد التحقق من الصلاحية.</td></tr>
+<tr><td class="id">SEC-03</td><td>رموز البريد عشوائية، وتُحفظ ببصمتها، ولمرة واحدة، ومرتبطة بالمستخدم ونسخة المستند والإجراء، مع حد لعدد المحاولات لكل مستخدم وعنوان IP.</td></tr>
+<tr><td class="id">SEC-04</td><td>صلاحية الإرسال عبر Microsoft Graph محصورة في صناديق الوظائف الثلاثة (RBAC for Applications في Exchange Online)، وقراءة الدليل في حدود ما يحتاجه البحث عن المستخدمين.</td></tr>
+<tr><td class="id">SEC-05</td><td>مفاتيح الختم والأسرار في خزنة الأسرار لدى مزود الاستضافة، ولا تظهر في الشيفرة ولا المستودع ولا السجلات. وواجهة للتوقيع تسمح لاحقًا باستبدالها بخدمة مفاتيح، والاحتفاظ بالشهادات القديمة للتحقق، وتوثيق طريقة التدوير.</td></tr>
+<tr><td class="id">SEC-06</td><td>الملفات في تخزين خاص، وتُقدَّم بروابط موقّعة قصيرة العمر، وتُزال بيانات الموقع من الصور.</td></tr>
+<tr><td class="id">SEC-07</td><td>سجل التدقيق يقبل الإضافة فقط من مستخدم التطبيق، مع مشغّل يمنع التعديل، وسلسلة بصمات، وختم زمني يومي لرأس السلسلة.</td></tr>
+<tr><td class="id">SEC-08</td><td>البيانات الشخصية (الأسماء، والبريد، والتواقيع، وصور الأشخاص، وعناوين IP) مدرجة مع الغرض ومدة الحفظ، وفق نظام حماية البيانات الشخصية في المملكة.</td></tr>
+<tr><td class="id">SEC-09</td><td>الجلسات تُحفظ في الخادم، بملفات تعريف ارتباط HttpOnly وSecure وSameSite، وتنتهي بعد ثماني ساعات من الخمول، مع حماية من CSRF في كل تغيير، وترويسات أمان وسياسة صارمة لمصادر المحتوى.</td></tr>
+<tr><td class="id">SEC-10</td><td>تتصل كل وحدة بمستخدم قاعدة بيانات خاص بها، لا صلاحية له إلا على قاعدتها.</td></tr>
 </tbody></table></div>
 
-<h2 id="architecture-ar">14. البنية التقنية المقترحة</h2>
-<p>تُعرض على المهندس الأول قبل خطة التنفيذ.</p>
+<h2 id="architecture-ar">14. البنية التقنية والتقنيات</h2>
+<p>قُبلت في مراجعة النسخة 0.1 (<bdi class="rid">ENG-02</bdi>، <bdi class="rid">ENG-05</bdi>، <bdi class="rid">ENG-10</bdi>، <bdi class="rid">ENG-14</bdi>، <bdi class="rid">ENG-17</bdi>، <bdi class="rid">ENG-20</bdi>). والاستضافة على Railway أولًا ثم AWS لاحقًا، دون اشتراط لموقع حفظ البيانات (<bdi class="rid">D-15</bdi>).</p>
 <ul>
-  <li><b>الواجهة:</b> تطبيق ويب واحد (Next.js وReact وTypeScript) بنظام GodUI المبني على shadcn/ui وTailwind، قابل للتثبيت تطبيقًا ويب تقدميًا لحفظ المسودات دون اتصال (IndexedDB)، مع next-intl للعربية والإنجليزية والاتجاه من اليمين إلى اليسار.</li>
-  <li><b>الخلفية:</b> خدمات بلغة TypeScript للمنصة والمشتريات والمستودع (NestJS أو Fastify)، لكل منها قاعدة بيانات PostgreSQL خاصة (خادم Postgres واحد في البداية، بقواعد ومستخدمين منفصلين)، مع Drizzle أو Prisma للوصول إلى البيانات، وpg-boss للمهام وصندوق الأحداث الصادر.</li>
-  <li><b>خدمة المستندات:</b> بلغة Python (التصيير عبر Playwright والختم عبر pyHanko مع ختم زمني RFC 3161)، كما ثبت في النموذج التجريبي.</li>
-  <li><b>الهوية والبريد:</b> Microsoft Entra ID ‏(OpenID Connect) للدخول، وMicrosoft Graph للبحث في الدليل والإرسال من صناديق الوظائف.</li>
-  <li><b>التخزين:</b> تخزين متوافق مع S3 للمرفقات والتواقيع والصور وملفات PDF (حاويات Railway الآن، وAmazon S3 لاحقًا).</li>
-  <li><b>المستودع البرمجي:</b> مستودع واحد يضم كل الأجزاء (pnpm workspaces)، مع حزم مشتركة للأنواع والواجهة، وGitHub Actions للاختبار والبناء، وخدمة على Railway لكل جزء.</li>
-  <li><b>الاختبار:</b> اختبارات وحدات (Vitest)، واختبارات تكامل على Postgres حقيقية، واختبارات عقود بين المشتريات والمستودع، واختبارات شاملة (Playwright) للمسارات الحرجة على مقاسات الجوال وسطح المكتب.</li>
+  <li><b>الشكل العام:</b> نظام واحد بوحدات منفصلة. واجهة برمجية واحدة بلغة TypeScript ‏(Node.js وFastify) تضم وحدات المنصة والمشتريات والمستودع، ولكل وحدة قاعدة PostgreSQL ومستخدم خاص، ولا تتواصل مع غيرها إلا عبر الواجهات والأحداث.</li>
+  <li><b>الخدمات المساندة:</b> خدمة مستندات بلغة Python ‏(Jinja2، والإنشاء عبر Playwright، والختم بمكتبة pyHanko مع ختم زمني وفق RFC 3161، كما جُرّب في النموذج)، وClamAV لفحص البرمجيات الخبيثة، ولا يصل إليهما أحد إلا من الشبكة الداخلية.</li>
+  <li><b>الأحداث:</b> جدول <code>business_event</code> يقبل الإضافة فقط، وصندوقا صادر ووارد في كل وحدة، وأداة pg-boss لتوصيل المهام والمواعيد فقط.</li>
+  <li><b>الواجهة:</b> تطبيق React من صفحة واحدة مبني بأداة Vite، يُثبَّت على الجوال تطبيقًا ويحفظ المسودات دون اتصال (IndexedDB)، بنظام GodUI على shadcn/ui وTailwind، بالعربية والإنجليزية ومن اليمين لليسار. وينتظر المظهر وصول مظهر GodUI من محمد (<bdi class="rid">D-57</bdi>).</li>
+  <li><b>الهوية والبريد:</b> Microsoft Entra ID ‏(OpenID Connect برمز التفويض مع PKCE) للدخول، وMicrosoft Graph للبحث في الدليل والإرسال من صناديق الوظائف.</li>
+  <li><b>البيانات:</b> Drizzle ORM وترحيلات SQL لكل قاعدة، وأرقام عشرية، وتوقيت UTC في الحفظ، وبصمة المحتوى بصيغة JSON الموحدة وفق RFC 8785 تُحسب في وحدة المنصة وحدها.</li>
+  <li><b>التخزين:</b> تخزين متوافق مع S3 للمرفقات والتواقيع والصور والملفات (حاويات Railway الآن، وAmazon S3 لاحقًا).</li>
+  <li><b>المستودع البرمجي:</b> مستودع واحد بأداة pnpm مع أنواع مشتركة، وGitHub Actions للفحص والاختبار والبناء.</li>
+  <li><b>الاختبارات:</b> اختبارات وحدات (Vitest)، واختبارات تكامل على PostgreSQL حقيقية، واختبارات عقود بين الوحدات، واختبارات مرجعية لملفات PDF، واختبارات شاملة (Playwright) على مقاسي الجوال والحاسوب.</li>
 </ul>
 
-<h2 id="open-ar">15. أسئلة مفتوحة مع افتراضات العمل</h2>
-<p>يستمر العمل على هذه الافتراضات حتى يحسمها محمد.</p>
+<h2 id="open-ar">15. أسئلة مفتوحة وافتراضات العمل</h2>
+<p>يستمر العمل على هذه الافتراضات حتى يقرر محمد.</p>
 <div class="scroll"><table>
 <thead><tr><th>الرقم</th><th>السؤال</th><th>افتراض العمل</th></tr></thead>
 <tbody>
-<tr><td class="id">Q-05</td><td>هل يحل القسم أو مركز التكلفة محل المشروع في الطلبات غير المرتبطة بمشروع؟</td><td>الإدارة دائمًا، والمشروع اختياري (<bdi class="rid">D-45</bdi>).</td></tr>
-<tr><td class="id">Q-17</td><td>التذكير والتصعيد.</td><td>لا شيء في المرحلة الأولى.</td></tr>
-<tr><td class="id">Q-28</td><td>من يصوغ سياسة التوقيع الإلكتروني؟</td><td>نكتب المسودة، وتراجعها الإدارة القانونية.</td></tr>
-<tr><td class="id">Q-40</td><td>طريقة التقييم.</td><td>متوسط التكلفة المرجّح للسنة (<bdi class="rid">D-75</bdi>).</td></tr>
-<tr><td class="id">Q-54</td><td>ما الذي يقيسه حد الاعتماد؟</td><td>كمية الشراء مضروبة في متوسط سعر الوحدة حيث يُعرف (<bdi class="rid">PR-08</bdi>).</td></tr>
-<tr><td class="id">Q-55</td><td>ماذا تُظهر صورة التوقيع في الموقع؟</td><td>المواد والطرف الآخر ضمن الصورة.</td></tr>
-<tr><td class="id">Q-56</td><td>رموز المستندات للشركات السبع الأخرى، والاسم المختصر بالإنجليزية للمكتب الهندسي.</td><td>نقترح الرموز ويعتمدها محمد.</td></tr>
-<tr><td class="id">Q-59</td><td>هل يظهر اعتماد المدير العام في ملف PDF؟</td><td>نعم، في سطر «اعتمده» تحت التوقيعين.</td></tr>
-<tr><td class="id">Q-60</td><td>كم يبقى الحجز قبل فكّه؟</td><td>14 يومًا، يضبطها المشرف العام.</td></tr>
-<tr><td class="id">Q-61</td><td>هل يحتاج أمين المستودع رمز البريد لتوقيع إيصالات الاستلام والصرف؟</td><td>نعم، عبر خدمة التوقيع نفسها (<bdi class="rid">D-03</bdi>).</td></tr>
-<tr><td class="id">Q-62</td><td>من يعتمد تسويات الجرد؟</td><td>المشرف العام.</td></tr>
+<tr><td class="id">Q-05</td><td>هل يحل القسم أو مركز التكلفة محل المشروع في الطلبات التي لا تتبع مشروعًا؟</td><td>الإدارة دائمًا، والمشروع اختياري (<bdi class="rid">D-45</bdi>).</td></tr>
+<tr><td class="id">Q-17</td><td>التذكير والتصعيد في الخطوات المنتظرة.</td><td>لا شيء في المرحلة الأولى، سوى تذكير الحجز (<bdi class="rid">D-95</bdi>).</td></tr>
+<tr><td class="id">Q-28</td><td>من يصوغ سياسة التوقيع الإلكتروني (<bdi class="rid">D-02</bdi>)؟</td><td>نكتب المسودة وتراجعها الإدارة القانونية، وتُعتمد السياسة قبل الإطلاق.</td></tr>
+<tr><td class="id">Q-40</td><td>طريقة التقييم، تُؤكَّد مع المحاسبة.</td><td>متوسط متحرك دائم لكل صنف ومالك (<bdi class="rid">ST-06</bdi>).</td></tr>
+<tr><td class="id">Q-54، <bdi class="rid">Q-59</bdi></td><td>حد المدير العام وموضعه في الملف.</td><td>المرحلة الثانية (<bdi class="rid">D-96</bdi>).</td></tr>
+<tr><td class="id">Q-62</td><td>من يعتمد تسويات المخزون.</td><td>المرحلة الثانية (<bdi class="rid">D-107</bdi>).</td></tr>
 </tbody></table></div>
 
 <h2 id="risks-ar">16. المخاطر</h2>
 <div class="scroll"><table>
 <thead><tr><th>الخطر</th><th>المعالجة</th></tr></thead>
 <tbody>
-<tr><td>بيانات المخزون في Excel ناقصة أو غير متسقة.</td><td>فحص الاستيراد والمعاينة (<bdi class="rid">ST-07</bdi>)، وجرد أول قريب من الإطلاق (<bdi class="rid">ST-15</bdi>).</td></tr>
-<tr><td>تمتلئ قائمة الأصناف بالمكرر مع إضافات مقدّمي الطلبات.</td><td>البحث قبل الإضافة، والتنبيه إلى التكرار، وأداة دمج للمشرف العام (<bdi class="rid">PLT-15</bdi>).</td></tr>
-<tr><td>تأخر وصول البريد يعطّل التوقيع.</td><td>إعادة إرسال الرمز بعد 30 ثانية، ومراقبة فشل البريد (<bdi class="rid">NFR-10</bdi>).</td></tr>
-<tr><td>يفقد النظامان التزامن.</td><td>أوامر لا تتكرر آثارها، وصندوق صادر، وإعادة محاولة، ومطابقة ليلية للحجوزات (القسم 9).</td></tr>
+<tr><td>بيانات المخزون في Excel ناقصة أو غير متسقة.</td><td>فحص الصفوف والمعاينة عند الاستيراد (<bdi class="rid">ST-07</bdi>)، ثم الجرد في المرحلة الثانية (<bdi class="rid">D-107</bdi>).</td></tr>
+<tr><td>تمتلئ قائمة الأصناف بالمكرر مع إضافات مقدّمي الطلبات.</td><td>البحث قبل الإضافة، وتنبيه عند التشابه، والدمج بالأسماء البديلة (<bdi class="rid">PLT-15</bdi>).</td></tr>
+<tr><td>تأخر البريد يعطّل التوقيع.</td><td>إعادة إرسال الرمز بعد ثلاثين ثانية، ومراقبة فشل البريد (<bdi class="rid">NFR-10</bdi>).</td></tr>
+<tr><td>تفقد الوحدات اتساقها.</td><td>أوامر لا تتكرر آثارها، وصندوقا صادر ووارد، وإعادة المحاولة، ومطابقة ليلية للحجوزات (القسم 9).</td></tr>
 <tr><td>ضعف التغطية في المواقع.</td><td>المسودات دون اتصال (<bdi class="rid">PR-03</bdi>)، وصفحات خفيفة، وإعادة محاولة الإرسال.</td></tr>
+<tr><td>منتجان في مرحلة واحدة.</td><td>مراحل بناء صغيرة، لكل منها شروط إنجاز خاصة بها (خطة التنفيذ).</td></tr>
+<tr><td>يحذّر Adobe Reader من الختم الصادر ذاتيًا.</td><td>سجل النظام هو النسخة الرسمية (<bdi class="rid">D-51</bdi>)، وتشرح صفحة التحقق ذلك.</td></tr>
+<tr><td>مظهر GodUI لم يصل بعد (<bdi class="rid">D-57</bdi>).</td><td>نبدأ بالنظام الخلفي والأساس، وتبدأ الشاشات حين يصل المظهر وتجتاز بوابة الواجهات.</td></tr>
 </tbody></table></div>
 
 <h2 id="next-ar">17. الخطوات التالية</h2>
 <ol>
-  <li>مراجعة هذه المسودة من وكيل مدير المنتج ووكيل المهندس الأول، ورفع الملاحظات إلى محمد.</li>
-  <li>يعتمد محمد وثيقة المتطلبات (النسخة 1.0).</li>
-  <li>مرحلة الواجهات وتجربة المستخدم: الشاشات والرحلات بنظام GodUI، ويراجعها وكيل الواجهات.</li>
-  <li>خطة التنفيذ على مراحل مع الاعتماديات، يراجعها المهندس الأول ومدقق الأمن السيبراني، وتُضاف إلى هذه الوثيقة.</li>
+  <li>بوابة الخطة: يراجع المهندس الأول ومدقق الأمن السيبراني ومدير المنتج هذه النسخة 0.2 مع خطة التنفيذ.</li>
+  <li>يجيب محمد عن أسئلة البوابة ويعتمد الوثيقة والخطة.</li>
+  <li>تبدأ مرحلة البناء 1A (الأساس)، وتأتي الشاشات بعد مرحلة الواجهات.</li>
 </ol>
 </div>
 <footer><span class="en" lang="en">Project documents are written in HTML, in English and Arabic (D-20, D-27). Almiras design system.</span><span class="ar" lang="ar" dir="rtl">تُكتب وثائق المشروع بصيغة HTML بالعربية والإنجليزية (<bdi class="rid">D-20</bdi>، <bdi class="rid">D-27</bdi>)، وفق نظام التصميم الخاص بالمراس.</span></footer>

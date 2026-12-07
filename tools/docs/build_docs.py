@@ -17,6 +17,7 @@ import concept_content as C
 import process_content as P
 import stakeholders_content as S
 import reviews_content as RV
+import plan_content as PL
 from render_bpmn import render
 from shared import B, L, ROOT, esc, page, rid, table
 
@@ -254,9 +255,9 @@ def build_prd() -> str:
     extra = ("<style>.prd-body h2{margin-top:44px}.prd-body ul,.prd-body ol,.prd-body p{max-width:90ch}"
              ".prd-body ul,.prd-body ol{padding-inline-start:22px}</style>")
     return page("prd.html", ("PRD: phase 1", "وثيقة المتطلبات: المرحلة الأولى"),
-                ("Product requirements for phase 1: the internal purchase request and the store management system. Draft for review by the product manager and the senior full-stack engineer.",
-                 "متطلبات المنتج للمرحلة الأولى: طلب الشراء الداخلي ونظام إدارة المستودع. مسودة للمراجعة من مدير المنتج والمهندس الأول."),
-                [("Status", "الحالة", L("Draft v0.1, reviewed", "مسودة 0.1، رُوجعت")), ("Updated", "آخر تحديث", L("6 Dec 2026", "6 ديسمبر 2026")),
+                ("Product requirements for phase 1: the internal purchase request and the store management system. Version 0.2 folds in every decision up to D-107 and the accepted v0.1 review findings.",
+                 "متطلبات المنتج للمرحلة الأولى: طلب الشراء الداخلي ونظام إدارة المستودع. تضم النسخة 0.2 كل القرارات حتى D-107 وما قُبل من مراجعة النسخة 0.1."),
+                [("Status", "الحالة", L("Draft v0.2", "مسودة 0.2")), ("Updated", "آخر تحديث", L("7 Dec 2026", "7 ديسمبر 2026")),
                  ("Owner", "المالك", L("Mohamed, with the product manager agent", "محمد مع وكيل مدير المنتج"))],
                 f'<div class="en prd-body" lang="en">{en}</div><div class="ar prd-body" lang="ar" dir="rtl">{rid(ar)}</div>', extra_head=extra)
 
@@ -278,13 +279,67 @@ def build_review() -> str:
                 f'<div class="en prd-body" lang="en">{en}</div><div class="ar prd-body" lang="ar" dir="rtl">{rid(ar)}</div>', extra_head=extra)
 
 
+# --- implementation plan ---------------------------------------------------------------
+def build_plan() -> str:
+    b = []
+    b.append(B("p", *PL.INTRO, cls="lead"))
+    b.append(f'<h2 id="principles">{L("How we build", "طريقة البناء")}</h2>')
+    b.append('<div class="panel"><ul>' + "".join(f"<li>{rich(e, a)}</li>" for e, a in PL.PRINCIPLES) + "</ul></div>")
+    b.append(f'<h2 id="overview">{L("Build phases at a glance", "مراحل البناء في لمحة")}</h2>')
+    b.append(table([("Phase", "المرحلة"), ("Name", "الاسم"), ("Goal", "الهدف"), ("Depends on", "تعتمد على")],
+                   [[f"<b>{p['id']}</b>", f"<b>{L(*p['title'])}</b>", L(*p["goal"]), L(*p["depends"])] for p in PL.PHASES],
+                   col_cls=["id", "", "", ""]))
+    for p in PL.PHASES:
+        b.append(f'<h2 id="phase-{p["id"]}">{p["id"]}. {L(*p["title"])}</h2>')
+        b.append(B("p", *p["goal"], cls="lead"))
+        def ul(items):
+            return "<ul>" + "".join(f"<li>{rich(e, a)}</li>" for e, a in items) + "</ul>"
+        rows = [
+            [L("Depends on", "تعتمد على"), L(*p["depends"])],
+            [L("Scope", "النطاق"), ul(p["scope"])],
+            [L("PRD requirements", "متطلبات الوثيقة"), f'<span class="ids">{rid(esc(p["prd"]))}</span>'],
+            [L("Exit criteria", "شروط الإنجاز"), ul(p["exit"])],
+            [L("Tests", "الاختبارات"), ul(p["tests"])],
+            [L("Demo", "العرض"), L(*p["demo"])],
+            [L("Needed from Mohamed", "المطلوب من محمد"), ul(p["needs"]) if p["needs"] else L("Nothing new.", "لا شيء جديد.")],
+        ]
+        b.append(table([("Item", "البند"), ("Detail", "التفاصيل")], rows, cls="phase", col_cls=["k", ""]))
+    b.append(f'<h2 id="gates">{L("Gates and reviews", "البوابات والمراجعات")}</h2>')
+    b.append(table([("Gate", "البوابة"), ("When and who", "متى ومن"), ("Passes when", "تُجتاز حين")],
+                   [[f"<b>{L(*g)}</b>", L(*w), L(*c)] for g, w, c in PL.GATES]))
+    b.append(f'<h2 id="done">{L("Definition of done for every phase", "تعريف الإنجاز لكل مرحلة")}</h2>')
+    b.append('<div class="panel"><ul>' + "".join(f"<li>{L(e, a)}</li>" for e, a in PL.DONE) + "</ul></div>")
+    b.append(f'<h2 id="layout">{L("Repository layout", "هيكل المستودع البرمجي")}</h2>')
+    b.append(f'<pre class="code" dir="ltr">{esc(PL.LAYOUT)}</pre>')
+    b.append(f'<h2 id="env">{L("Environment variables", "متغيرات البيئة")}</h2>')
+    b.append(B("p", "Real values never go into the repository. Secrets are set in Railway's secret store; app/api/.env.example lists every name with a placeholder.",
+               "لا تدخل القيم الفعلية المستودع البرمجي أبدًا. تُضبط الأسرار في خزنة Railway، ويضم الملف app/api/.env.example كل الأسماء بقيم بديلة.", "lead"))
+    b.append(table([("Variable", "المتغير"), ("From", "من المرحلة"), ("Purpose", "الغرض"), ("Secret", "سري")],
+                   [[f"<code>{v}</code>", ph, L(e, a), L("Yes", "نعم") if sec else L("No", "لا")] for v, ph, e, a, sec in PL.ENV],
+                   col_cls=["", "id", "", ""]))
+    extra = """<style>
+table.phase td.k{width:190px;font-weight:600;white-space:nowrap}
+table.phase ul{margin:0;padding-inline-start:20px}
+.ids{font-size:14px;color:var(--ink-muted)}
+pre.code{background:var(--surface-sand);border-radius:14px;padding:16px 20px;overflow-x:auto;font-size:14px;line-height:1.5;text-align:left}
+@media(max-width:600px){table.phase td.k{width:auto;white-space:normal}}
+</style>"""
+    return page("plan-phase1.html", ("Implementation plan: phase 1", "خطة التنفيذ: المرحلة الأولى"),
+                ("Phase 1 split into small build phases, each with scope, PRD requirements, exit criteria, tests and a demo. Backend and foundation first; screens after the GodUI theme and the UI/UX gate.",
+                 "تقسيم المرحلة الأولى إلى مراحل بناء صغيرة، لكل منها نطاقها ومتطلباتها من الوثيقة وشروط إنجازها واختباراتها وعرضها. نبدأ بالنظام الخلفي والأساس، وتأتي الشاشات بعد مظهر GodUI وبوابة الواجهات."),
+                [("Status", "الحالة", L(*PL.STATUS)), ("Updated", "آخر تحديث", L(*PL.UPDATED)),
+                 ("Owner", "المالك", L("Mohamed, with the agent team", "محمد مع فريق الوكلاء"))],
+                "\n".join(b), extra_head=extra)
+
+
 def main() -> None:
     (DOCS / "concept.html").write_text(build_concept())
     (DOCS / "prd.html").write_text(build_prd())
     (DOCS / "review-prd-v0.1.html").write_text(build_review())
+    (DOCS / "plan-phase1.html").write_text(build_plan())
     (DOCS / "stakeholders.html").write_text(build_stakeholders())
     (DOCS / "process-procurement.html").write_text(build_process())
-    print("Built docs/concept.html, docs/prd.html, docs/process-procurement.html, docs/stakeholders.html and docs/bpmn/*.bpmn")
+    print("Built docs/concept.html, docs/prd.html, docs/plan-phase1.html, docs/process-procurement.html, docs/stakeholders.html and docs/bpmn/*.bpmn")
 
 
 if __name__ == "__main__":
