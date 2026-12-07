@@ -55,9 +55,9 @@ def build_concept() -> str:
     road = "".join(f'<li class="{"cur" if cur else ""}"><b>{L(*t)}</b>{L(*d)}</li>' for t, d, cur in C.ROADMAP)
     b.append(f'<ol class="road">{road}</ol>')
     b.append(f'<h3 id="companies">{L("Group companies (D-83)", "شركات المجموعة (D-83)")}</h3>')
-    b.append(table([("#", "#"), ("English name", "الاسم بالإنجليزية"), ("Arabic name", "الاسم بالعربية"), ("Short name", "الاسم المختصر"), ("Role", "الصفة")],
-                   [[str(n), esc(en), f'<span lang="ar" dir="rtl">{esc(ar)}</span>', f'<span lang="ar" dir="rtl">{esc(sh)}</span>', L(*role)] for n, en, ar, sh, role in C.COMPANIES],
-                   col_cls=["id", "", "", "", ""]))
+    b.append(table([("#", "#"), ("English name", "الاسم بالإنجليزية"), ("Arabic name", "الاسم بالعربية"), ("Short name", "الاسم المختصر"), ("English short name", "الاسم المختصر بالإنجليزية"), ("Code", "الرمز"), ("Role", "الصفة")],
+                   [[str(n), esc(en), f'<span lang="ar" dir="rtl">{esc(ar)}</span>', f'<span lang="ar" dir="rtl">{esc(sh)}</span>', esc(sen), f"<b>{esc(code)}</b>", L(*role)] for n, en, ar, sh, role, code, sen in C.COMPANIES],
+                   col_cls=["id", "", "", "", "", "", ""]))
     items = "".join(f"<li>{rich(e, a)}</li>" for e, a in C.ODOO_READY)
     b.append(f'<div class="panel"><b>{L("Design for the Odoo phase (D-26)", "التصميم الجاهز لمرحلة Odoo (D-26)")}</b><ul>{items}</ul></div>')
 

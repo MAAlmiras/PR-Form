@@ -234,8 +234,8 @@ DECIDED = [
      "تستخدم المستندات خط IBM Plex Sans Arabic. وتبدأ كل شركة بألوان المراس، ويستطيع المشرف العام تغيير الألوان والإعدادات لكل شركة. (جواب Q-48 وQ-49.)", "Chat, 6 Dec", "المحادثة، 6 ديسمبر"),
     ("D-85", "Platform facts: an existing, non-standard system will be discussed when integration comes; scale is low to medium (per company about one procurement manager, one store manager and three to four applicants); applicants on site can save drafts offline; the domain is erp.almiras.com. (Answers Q-31 to Q-34.)",
      "حقائق المنصة: يوجد نظام غير شائع نناقش التكامل معه في حينه، والحجم منخفض إلى متوسط (في كل شركة نحو مدير مشتريات وأمين مستودع وثلاثة إلى أربعة مقدّمي طلبات)، ويستطيع مقدّمو الطلبات في المواقع حفظ المسودات دون اتصال، والنطاق هو erp.almiras.com. (جواب Q-31 إلى Q-34.)", "Chat, 6 Dec", "المحادثة، 6 ديسمبر"),
-    ("D-86", "Store features in phase 1: movement ledger, item catalogue separate from stock, reservations, item card, stock count and adjustments, photos and attachments on notes, returns and transfers. Materials sit either in the main store or in a project's temporary site store. Minimum levels, QR labels and unit conversions come later.",
-     "خصائص المستودع في المرحلة الأولى: دفتر الحركات، وفصل دليل الأصناف عن الأرصدة، والحجز، وبطاقة الصنف، والجرد والتسويات، والصور والمرفقات على الإيصالات، والمرتجعات والتحويلات. وتكون المواد إما في المستودع الرئيسي أو في مستودع مؤقت بموقع المشروع. أما الحد الأدنى وملصقات QR وتحويل الوحدات فلاحقًا.", "Chat, 6 Dec", "المحادثة، 6 ديسمبر"),
+    ("D-86", "Store features in phase 1: movement ledger, item catalogue separate from stock, reservations, item card, photos and attachments on notes, returns and transfers. Stock counts and adjustments move to phase 2 (D-107). Materials sit either in the main store or in a project's temporary site store. Minimum levels, QR labels and unit conversions come later.",
+     "خصائص المستودع في المرحلة الأولى: دفتر الحركات، وفصل دليل الأصناف عن الأرصدة، والحجز، وبطاقة الصنف، والصور والمرفقات على الإيصالات، والمرتجعات والتحويلات. أما الجرد والتسويات فينتقلان إلى المرحلة الثانية (D-107). وتكون المواد إما في المستودع الرئيسي أو في مستودع مؤقت بموقع المشروع. والحد الأدنى وملصقات QR وتحويل الوحدات لاحقًا.", "Chat, 6 Dec; revised 7 Dec", "المحادثة، 6 ديسمبر؛ عُدّل في 7 ديسمبر"),
     ("D-87", "The person who raises a request is called the applicant (مقدّم الطلب).",
      "يُسمّى من يرفع الطلب «مقدّم الطلب»، وبالإنجليزية applicant.", "Chat, 6 Dec", "المحادثة، 6 ديسمبر"),
     ("D-88", "Assumptions A-01 to A-29 are confirmed, except A-02, A-03 and A-06, which are revised in D-89 to D-91.",
@@ -270,6 +270,14 @@ DECIDED = [
      "تأخذ المواد المستلمة دون أمر شراء سعر وحدة اختياريًا في سطر إيصال الاستلام، وإلا فمتوسط التكلفة الحالي. والكميات تقبل الكسور العشرية.", "Chat, 7 Dec", "المحادثة، 7 ديسمبر"),
     ("D-103", "Platform emails (sign-in codes, delegation) come from erp@almiras.com; procurement keeps pr@almiras.com and the store keeps store@almiras.com.",
      "تُرسل رسائل المنصة (رموز الدخول والتفويض) من erp@almiras.com، وتبقى pr@almiras.com للمشتريات وstore@almiras.com للمستودع.", "Chat, 7 Dec", "المحادثة، 7 ديسمبر"),
+    ("D-104", "The on-the-spot photo shows the materials and the person collecting or delivering them, together in one shot. It is personal data and follows the same retention rules as other records. (Answers Q-55.)",
+     "تُظهر صورة التوقيع في الموقع المواد والشخص الذي يستلمها أو يسلّمها معًا في لقطة واحدة. وهي بيانات شخصية تخضع لقواعد الحفظ نفسها المطبقة على بقية السجلات. (جواب Q-55.)", "Chat, 7 Dec", "المحادثة، 7 ديسمبر"),
+    ("D-105", "Document codes: AM (Almiras), EL (Elana), ZE (engineering office), LZ (Lizam), LF (Leafan), SJ (Saj), LD (Lidan), SH (Sheen). English short names for file names: Almiras, Elana, MSZ, Lizam, Leafan, Saj, Lidan, Sheen. (Answers Q-56.)",
+     "رموز المستندات: AM للمراس، وEL لإلانة، وZE للمكتب الهندسي، وLZ للزام، وLF لليفان، وSJ لساج، وLD للدان، وSH لشين. والأسماء المختصرة بالإنجليزية لأسماء الملفات: Almiras وElana وMSZ وLizam وLeafan وSaj وLidan وSheen. (جواب Q-56.)", "Chat, 7 Dec", "المحادثة، 7 ديسمبر"),
+    ("D-106", "Store notes: one email code opens a 15-minute signing window, during which the store manager can sign several goods received and material issue notes in a row. (Answers Q-61.)",
+     "إيصالات المستودع: يفتح رمز بريد واحد نافذة توقيع مدتها ربع ساعة، يوقّع خلالها أمين المستودع عدة إيصالات استلام وصرف متتالية. (جواب Q-61.)", "Chat, 7 Dec", "المحادثة، 7 ديسمبر"),
+    ("D-107", "Stock counts and stock adjustments move to phase 2, including who approves adjustments. (Answers Q-62; revises D-86.)",
+     "ينتقل الجرد وتسويات المخزون إلى المرحلة الثانية، ومعهما تحديد من يعتمد التسويات. (جواب Q-62، ويعدّل D-86.)", "Chat, 7 Dec", "المحادثة، 7 ديسمبر"),
 ]
 
 # (id, en, ar, if_wrong_en, if_wrong_ar)
@@ -394,14 +402,14 @@ QUESTIONS = [
         ("Q-52", "Answered by D-82: only the store manager for now.", "أُجيب في D-82: أمين المستودع وحده حاليًا.", "done"),
         ("Q-53", "Answered by D-83: the same company list: the group entity and its subsidiaries.", "أُجيب في D-83: قائمة الشركات نفسها: كيان المجموعة وشركاتها التابعة.", "done"),
         ("Q-54", "Phase 2: what the general manager's approval threshold measures (D-96).", "المرحلة الثانية: ما الذي يقيسه حد اعتماد المدير العام (D-96).", "later"),
-        ("Q-55", "On-the-spot photo (D-77): of the person collecting, of the materials, or both?", "صورة التوقيع في الموقع (D-77): للمستلم أم للمواد أم لهما معًا؟", "prd"),
-        ("Q-56", "Document code per company, used in numbers like LZ-PR-2026-0147: LZ for Lizam. Codes for the other seven companies? And English short names: Almiras, Elana, Leafan, Saj, Lidan, Sheen match the Almiras naming standard; what is the English short name for the engineering office?", "رمز المستندات لكل شركة، المستخدم في أرقام مثل LZ-PR-2026-0147: الرمز LZ للزام. فما رموز الشركات السبع الأخرى؟ والأسماء المختصرة بالإنجليزية: Almiras وElana وLeafan وSaj وLidan وSheen تطابق معيار التسمية في المراس، فما الاسم المختصر بالإنجليزية للمكتب الهندسي؟", "prd"),
+        ("Q-55", "Answered by D-104: materials and person together in one photo.", "أُجيب في D-104: المواد والشخص معًا في صورة واحدة.", "done"),
+        ("Q-56", "Answered by D-105: codes AM, EL, ZE, LZ, LF, SJ, LD, SH; engineering office short name MSZ.", "أُجيب في D-105: الرموز AM وEL وZE وLZ وLF وSJ وLD وSH، والاسم المختصر للمكتب الهندسي MSZ.", "done"),
         ("Q-57", "Answered by D-92: store@almiras.com, and the same pattern for later modules.", "أُجيب في D-92: store@almiras.com، وعلى النمط نفسه للوحدات القادمة.", "done"),
         ("Q-58", "Answered by D-93: any one of the named signers completes the step.", "أُجيب في D-93: يكفي توقيع أحد الموقّعين المحددين لإتمام الخطوة.", "done"),
         ("Q-59", "Phase 2: whether the general manager's approval appears on the request PDF (D-96).", "المرحلة الثانية: هل يظهر اعتماد المدير العام في ملف الطلب (D-96).", "later"),
         ("Q-60", "Answered by D-95: 14 days, reminder on day 10, then the applicant chooses.", "أُجيب في D-95: 14 يومًا مع تذكير في اليوم العاشر، ثم يختار مقدّم الطلب.", "done"),
-        ("Q-61", "Does the store manager sign goods received and material issue notes with an email code too? Default: yes, same as other signatures.", "هل يوقّع أمين المستودع إيصالات الاستلام والصرف برمز البريد أيضًا؟ الافتراض: نعم، كبقية التواقيع.", "prd"),
-        ("Q-62", "Who approves stock count adjustments? Default: the super admin.", "من يعتمد تسويات الجرد؟ الافتراض: المشرف العام.", "prd"),
+        ("Q-61", "Answered by D-106: one code opens a 15-minute signing window for notes.", "أُجيب في D-106: رمز واحد يفتح نافذة توقيع ربع ساعة للإيصالات.", "done"),
+        ("Q-62", "Phase 2: who approves stock count adjustments (D-107).", "المرحلة الثانية: من يعتمد تسويات الجرد (D-107).", "later"),
     ]),
     (("Request document", "مستند الطلب"), [
         ("Q-47", "Answered by D-49: bilingual letterhead, with the address.", "أُجيب في D-49: الترويسة ثنائية اللغة مع العنوان.", "done"),
@@ -445,16 +453,16 @@ SUGGESTIONS = [
 
 GROUP = ("Group entity (holding)", "كيان المجموعة (الشركة القابضة)")
 SUB = ("Subsidiary", "شركة تابعة")
-# (number, English name, Arabic name, short name, role)
+# (number, English name, Arabic name, short name, role, document code, English short name)
 COMPANIES = [
-    (1, "Almiras Holding Company", "شركة المراس القابضة", "المراس", GROUP),
-    (2, "Elana Investment Company", "شركة إلانة للاستثمار", "إلانة", SUB),
-    (3, "Eng. Mohammed Salah Alzamil Consultation Company", "شركة محمد صالح الزامل للاستشارات الهندسية", "المكتب الهندسي", SUB),
-    (4, "Lizam Construction Company", "شركة لزام للمقاولات", "لزام", SUB),
-    (5, "Palm Fiber Industrial Company", "شركة عسبان النخيل", "ليفان", SUB),
-    (6, "Saj Alrakaya Company", "شركة ساج الركايا", "ساج", SUB),
-    (7, "Tadweer Alladain Industrial Company", "شركة تدوير اللدائن", "لدان", SUB),
-    (8, "The Unknown Thing Company", "شركة الشيء المجهول", "شين", SUB),
+    (1, "Almiras Holding Company", "شركة المراس القابضة", "المراس", GROUP, "AM", "Almiras"),
+    (2, "Elana Investment Company", "شركة إلانة للاستثمار", "إلانة", SUB, "EL", "Elana"),
+    (3, "Eng. Mohammed Salah Alzamil Consultation Company", "شركة محمد صالح الزامل للاستشارات الهندسية", "المكتب الهندسي", SUB, "ZE", "MSZ"),
+    (4, "Lizam Construction Company", "شركة لزام للمقاولات", "لزام", SUB, "LZ", "Lizam"),
+    (5, "Palm Fiber Industrial Company", "شركة عسبان النخيل", "ليفان", SUB, "LF", "Leafan"),
+    (6, "Saj Alrakaya Company", "شركة ساج الركايا", "ساج", SUB, "SJ", "Saj"),
+    (7, "Tadweer Alladain Industrial Company", "شركة تدوير اللدائن", "لدان", SUB, "LD", "Lidan"),
+    (8, "The Unknown Thing Company", "شركة الشيء المجهول", "شين", SUB, "SH", "Sheen"),
 ]
 
 # assumption status shown on the board; everything not listed is confirmed by D-88
