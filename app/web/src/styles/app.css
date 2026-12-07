@@ -1,0 +1,226 @@
+/*
+ * Almiras design system as Tailwind CSS v4 theme tokens (D-16, D-57).
+ * Navy carries the brand, sand gives warmth, orange is for emphasis and indicators only (focus rings, badges).
+ * English headlines: Bricolage Grotesque. Arabic headlines and all body text: HT Rakik.
+ * GodUI components read the shadcn/ui variables below, so they take this skin with no changes.
+ */
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@font-face { font-family: "HT Rakik"; font-weight: 400; font-display: swap; src: url("/fonts/HTRakik-Regular.woff2") format("woff2"); }
+@font-face { font-family: "HT Rakik"; font-weight: 600; font-display: swap; src: url("/fonts/HTRakik-SemiBold.woff2") format("woff2"); }
+@font-face { font-family: "Bricolage Grotesque"; font-weight: 400; font-display: swap; src: url("/fonts/BricolageGrotesque-Regular.ttf") format("truetype"); }
+@font-face { font-family: "Bricolage Grotesque"; font-weight: 700; font-display: swap; src: url("/fonts/BricolageGrotesque-Bold.ttf") format("truetype"); }
+
+:root {
+  /* Brand palette */
+  --almiras-navy: #0b2a3c;
+  --almiras-sand: #ffeee8;
+  --almiras-orange: #df5323;
+  --almiras-red-700: #9b3317;
+  --almiras-slate: #5e7580;
+  --almiras-line: #d9dfe2;
+
+  /* shadcn/ui semantic variables (light) */
+  --radius: 0.75rem;
+  --background: #ffffff;
+  --foreground: var(--almiras-navy);
+  --card: #ffffff;
+  --card-foreground: var(--almiras-navy);
+  --popover: #ffffff;
+  --popover-foreground: var(--almiras-navy);
+  --primary: var(--almiras-navy);
+  --primary-foreground: var(--almiras-sand);
+  --secondary: var(--almiras-sand);
+  --secondary-foreground: var(--almiras-navy);
+  --muted: #f4f6f7;
+  --muted-foreground: var(--almiras-slate);
+  --accent: var(--almiras-sand);
+  --accent-foreground: var(--almiras-navy);
+  --destructive: var(--almiras-red-700);
+  --destructive-foreground: #ffffff;
+  --border: var(--almiras-line);
+  --input: var(--almiras-line);
+  --ring: var(--almiras-orange);
+  --emphasis: var(--almiras-orange);
+    --godui-duration-fast: 150ms;
+    --godui-duration-base: 260ms;
+    --godui-duration-slow: 380ms;
+    --godui-enter-scale: 0.96;
+    --godui-enter-distance: 0.5rem;
+    --godui-pop-scale: 0.96;
+    --godui-enter-x: 0px;
+    --godui-enter-y: 0px;
+    --godui-motion: 1;
+}
+
+.dark {
+  --background: var(--almiras-navy);
+  --foreground: var(--almiras-sand);
+  --card: #0e3348;
+  --card-foreground: var(--almiras-sand);
+  --popover: #0e3348;
+  --popover-foreground: var(--almiras-sand);
+  --primary: var(--almiras-sand);
+  --primary-foreground: var(--almiras-navy);
+  --secondary: #081c26;
+  --secondary-foreground: var(--almiras-sand);
+  --muted: #081c26;
+  --muted-foreground: #a7b4b9;
+  --accent: #081c26;
+  --accent-foreground: var(--almiras-sand);
+  --destructive: #efa78b;
+  --destructive-foreground: var(--almiras-navy);
+  --border: #23485c;
+  --input: #23485c;
+  --ring: var(--almiras-orange);
+}
+
+@theme inline {
+  --font-sans: "HT Rakik", system-ui, sans-serif;
+  --font-heading-en: "Bricolage Grotesque", "HT Rakik", system-ui, sans-serif;
+  --font-heading-ar: "HT Rakik", system-ui, sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-emphasis: var(--emphasis);
+  --color-navy: var(--almiras-navy);
+  --color-sand: var(--almiras-sand);
+  --color-orange: var(--almiras-orange);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --ease-spring-snappy: linear( 0, 0.0536, 0.1667, 0.3015, 0.436, 0.5582, 0.663, 0.7491, 0.8194, 0.8719, 0.9113, 0.9403, 0.9612, 0.9758, 0.9857, 0.9923, 0.9967, 0.9992, 1.0006, 1.0013, 1.0016, 1.0016, 1.0014, 1.0012, 1 );
+  --ease-spring-smooth: linear( 0, 0.0575, 0.1789, 0.3182, 0.4518, 0.5693, 0.6676, 0.747, 0.8095, 0.8579, 0.8949, 0.9227, 0.9431, 0.9586, 0.9701, 0.9784, 0.9845, 0.9889, 0.9921, 0.9943, 0.996, 0.9972, 0.998, 0.9986, 1 );
+  --ease-spring-bouncy: linear( 0, 0.1642, 0.4963, 0.8272, 1.0624, 1.1772, 1.1892, 1.1415, 1.0741, 1.0143, 0.9772, 0.963, 0.9656, 0.9772, 0.9902, 1.0003, 1.0058, 1.0073, 1.006, 1.0035, 1.0011, 0.9995, 0.9987, 0.9986, 1 );
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-godui-fade-scale-in: godui-fade-scale-in var(--godui-duration-base) var(--ease-spring-snappy) backwards;
+  --animate-godui-fade-scale-out: godui-fade-scale-out var(--godui-duration-fast) var(--ease-out-expo) both;
+  --animate-godui-slide-in-from-top: godui-slide-in-from-top var(--godui-duration-base) var(--ease-spring-snappy) backwards;
+  --animate-godui-slide-in-from-right: godui-slide-in-from-right var(--godui-duration-slow) var(--ease-spring-smooth) backwards;
+  --animate-godui-slide-in-from-bottom: godui-slide-in-from-bottom var(--godui-duration-base) var(--ease-spring-snappy) backwards;
+  --animate-godui-slide-in-from-left: godui-slide-in-from-left var(--godui-duration-slow) var(--ease-spring-smooth) backwards;
+  --animate-godui-slide-out-to-top: godui-slide-out-to-top var(--godui-duration-fast) var(--ease-out-expo) both;
+  --animate-godui-slide-out-to-right: godui-slide-out-to-right var(--godui-duration-base) var(--ease-out-expo) both;
+  --animate-godui-slide-out-to-bottom: godui-slide-out-to-bottom var(--godui-duration-fast) var(--ease-out-expo) both;
+  --animate-godui-slide-out-to-left: godui-slide-out-to-left var(--godui-duration-base) var(--ease-out-expo) both;
+  --animate-godui-pop: godui-pop var(--godui-duration-base) var(--ease-spring-bouncy);
+  --animate-godui-fade-in: godui-fade-in var(--godui-duration-base) var(--ease-spring-snappy) backwards;
+  --animate-godui-fade-out: godui-fade-out var(--godui-duration-fast) var(--ease-out-expo) both;
+  --animate-godui-popover-in: godui-popover-in var(--godui-duration-base) var(--ease-spring-snappy) backwards;
+  --animate-godui-popover-out: godui-popover-out var(--godui-duration-fast) var(--ease-out-expo) both;
+  --animate-godui-reveal-hold: godui-reveal-hold var(--godui-duration-base) linear;
+  @keyframes godui-fade-scale-in {
+  from {
+    opacity: 0;
+    scale: calc(1 - (1 - var(--godui-enter-scale)) * var(--godui-motion)); } }
+  @keyframes godui-fade-scale-out {
+  to {
+    opacity: 0;
+    scale: calc(1 - (1 - var(--godui-enter-scale)) * var(--godui-motion)); } }
+  @keyframes godui-slide-in-from-top {
+  from {
+    opacity: 0;
+    translate: 0 calc(var(--godui-enter-distance) * -1 * var(--godui-motion)); } }
+  @keyframes godui-slide-in-from-right {
+  from {
+    opacity: 0;
+    translate: calc(var(--godui-enter-distance) * var(--godui-motion)) 0; } }
+  @keyframes godui-slide-in-from-bottom {
+  from {
+    opacity: 0;
+    translate: 0 calc(var(--godui-enter-distance) * var(--godui-motion)); } }
+  @keyframes godui-slide-in-from-left {
+  from {
+    opacity: 0;
+    translate: calc(var(--godui-enter-distance) * -1 * var(--godui-motion)) 0; } }
+  @keyframes godui-slide-out-to-top {
+  to {
+    opacity: 0;
+    translate: 0 calc(var(--godui-enter-distance) * -1 * var(--godui-motion)); } }
+  @keyframes godui-slide-out-to-right {
+  to {
+    opacity: 0;
+    translate: calc(var(--godui-enter-distance) * var(--godui-motion)) 0; } }
+  @keyframes godui-slide-out-to-bottom {
+  to {
+    opacity: 0;
+    translate: 0 calc(var(--godui-enter-distance) * var(--godui-motion)); } }
+  @keyframes godui-slide-out-to-left {
+  to {
+    opacity: 0;
+    translate: calc(var(--godui-enter-distance) * -1 * var(--godui-motion)) 0; } }
+  @keyframes godui-pop {
+  40% {
+    scale: calc(1 - (1 - var(--godui-pop-scale)) * var(--godui-motion)); } }
+  @keyframes godui-fade-in {
+  from {
+    opacity: 0; } }
+  @keyframes godui-fade-out {
+  to {
+    opacity: 0; } }
+  @keyframes godui-popover-in {
+  from {
+    opacity: 0;
+    scale: calc(1 - (1 - var(--godui-enter-scale)) * var(--godui-motion));
+    translate: calc(var(--godui-enter-x) * var(--godui-motion)) calc(var(--godui-enter-y) * var(--godui-motion)); } }
+  @keyframes godui-popover-out {
+  to {
+    opacity: 0;
+    scale: calc(1 - (1 - var(--godui-enter-scale)) * var(--godui-motion));
+    translate: calc(var(--godui-enter-x) * var(--godui-motion)) calc(var(--godui-enter-y) * var(--godui-motion)); } }
+  @keyframes godui-reveal-hold {
+  to {
+    opacity: 0.99; } }
+}
+
+@layer base {
+  * { @apply border-border outline-ring/60; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { @apply bg-background text-foreground font-sans antialiased; font-size: 16px; line-height: 1.6; }
+  /* Arabic body reads larger and looser (Almiras README). */
+  html[lang="ar"] body { font-size: 17px; line-height: 1.9; }
+  h1, h2, h3 { font-family: var(--font-heading-en); font-weight: 700; letter-spacing: -0.02em; }
+  html[lang="ar"] :is(h1, h2, h3) { font-family: var(--font-heading-ar); font-weight: 600; letter-spacing: 0; }
+  /* Codes such as LZ-PR-2026-0001 stay whole and left-to-right inside Arabic text. */
+  .code-id { direction: ltr; unicode-bidi: isolate; white-space: nowrap; }
+}
+
+/* Motion is decoration only: everyone who asks for less motion gets none (D-57). */
+@media (prefers-reduced-motion: reduce) {
+  :root { --godui-motion: 0; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  :root {
+    --godui-enter-scale: 1;
+    --godui-enter-distance: 0px;
+    --godui-pop-scale: 1;
+    --godui-motion: 0;
+    --godui-duration-base: 150ms;
+    --godui-duration-slow: 150ms; }
+}

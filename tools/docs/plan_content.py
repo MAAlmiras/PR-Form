@@ -7,11 +7,11 @@ STATUS = ("Draft v0.2, plan gate findings applied", "مسودة 0.2، طُبّق
 INTRO = (
     "Phase 1 is built in nine small build phases and released to Lizam in two slices: the store first (R1), then purchase requests (R2). "
     "Each build phase ends with something that runs on staging, its own tests and a short demo. "
-    "Work that needs nothing from outside the team starts at once; screens use the GodUI theme (D-57) once it arrives, with a fallback so they are never blocked. "
+    "Work that needs nothing from outside the team starts at once; screens use GodUI components on shadcn/ui with the Almiras design system as Tailwind tokens (D-57). "
     "Requirement IDs refer to PRD v0.2.",
     "تُبنى المرحلة الأولى في تسع مراحل بناء صغيرة، وتُطلق للزام على دفعتين: المستودع أولًا (R1)، ثم طلبات الشراء (R2). "
     "تنتهي كل مرحلة بناء بشيء يعمل على بيئة الاختبار، مع اختباراته وعرض قصير. "
-    "ويبدأ فورًا كل عمل لا يحتاج شيئًا من خارج الفريق، وتستخدم الشاشات مظهر GodUI ‏(D-57) حين يصل، مع بديل يضمن ألا تتوقف. "
+    "ويبدأ فورًا كل عمل لا يحتاج شيئًا من خارج الفريق، وتستخدم الشاشات مكونات GodUI فوق shadcn/ui بنظام تصميم المراس متغيراتٍ في Tailwind ‏(D-57). "
     "وتشير أرقام المتطلبات إلى النسخة 0.2 من وثيقة المتطلبات.",
 )
 
@@ -20,8 +20,8 @@ PRINCIPLES = [
      "<b>المستودع أولًا ثم الطلبات (افتراض عمل PG-1).</b> يعمل نظام المستودع منفردًا (D-80)، فتحصل لزام على مخزون نظيف موثوق في R1 قبل أن تعتمد عليه طلبات الشراء في R2."),
     ("<b>Start what is unblocked.</b> 1A needs nothing from IT; 1B starts once the Microsoft 365 set-up is ready. Ask for outside inputs early, listed under each phase.",
      "<b>نبدأ بما لا ينتظر أحدًا.</b> لا تحتاج 1A شيئًا من تقنية المعلومات، وتبدأ 1B حين يجهز إعداد Microsoft 365. ونطلب ما نحتاجه من الخارج مبكرًا، وهو مذكور تحت كل مرحلة."),
-    ("<b>Screens with the API.</b> Phone screens for each flow are built in the same phase as its API, so the G-5 timings are proven early. If the GodUI theme has not arrived by the end of 1D, screens use shadcn/ui with the Almiras colours and the theme drops in later (working default PG-12).",
-     "<b>الشاشات مع الواجهة البرمجية.</b> تُبنى شاشات الجوال لكل إجراء في مرحلة واجهته البرمجية نفسها، فتُقاس أزمنة G-5 مبكرًا. وإن لم يصل مظهر GodUI بنهاية 1D، بُنيت الشاشات على shadcn/ui بألوان المراس، ثم يُركَّب المظهر لاحقًا (افتراض عمل PG-12)."),
+    ("<b>Screens with the API.</b> Phone screens for each flow are built in the same phase as its API, so the G-5 timings are proven early. GodUI is used where it has a component, plain shadcn/ui otherwise, all skinned with the Almiras tokens set up in 1A (D-57).",
+     "<b>الشاشات مع الواجهة البرمجية.</b> تُبنى شاشات الجوال لكل إجراء في مرحلة واجهته البرمجية نفسها، فتُقاس أزمنة G-5 مبكرًا. ونستخدم GodUI حيث يوجد المكون، وshadcn/ui العادية فيما سواه، وكلها بمتغيرات المراس التي أُعدّت في 1A ‏(D-57)."),
     ("<b>Small and shippable.</b> A phase is merged only when its exit criteria pass on staging and nothing that worked before breaks.",
      "<b>صغيرة وقابلة للتسليم.</b> لا تُدمج مرحلة إلا إذا تحققت شروط إنجازها على بيئة الاختبار، دون أن يتعطل شيء كان يعمل."),
     ("<b>Reviews at the gates.</b> The senior full-stack engineer reviews every phase; the cybersecurity auditor reviews 1A to 1C (sign-in, codes, keys, secrets, files) and each release; the UI/UX reviewer reviews the first screens of each release.",
@@ -56,6 +56,8 @@ PHASES = [
              "جداول <code>business_event</code> والصادر والوارد في كل وحدة، ومُرسِل للصادر يحجز السطور بمهلة، ويشغّل المعالجات خارج العملية مع حد زمني، ويحفظ ترتيب أحداث الكيان الواحد، ويعيد المحاولة بفواصل متزايدة. أما الرموز فتُرسل بالبريد مباشرة دون المرور بالصادر، فلا يُحفظ رمز مكشوف (SEC2-05)."),
             ("Company settings and mailboxes versioned through the API; departments and projects; history tables protected by column-level grants; per-IP rate limits on sign-in and codes; staging guards (APP_ENV).",
              "إعدادات الشركات وصناديق البريد بإصدارات عبر الواجهة البرمجية، والإدارات والمشاريع، وحماية جداول السجل بصلاحيات على مستوى العمود، وحدود لكل عنوان IP على الدخول والرموز، وضوابط بيئة الاختبار (APP_ENV)."),
+            ("Web app scaffold (D-57): Vite, React, Tailwind CSS v4 with the Almiras design system as theme tokens, GodUI button and input, shadcn/ui card and label, Lucide icons, English and Arabic with right-to-left, reduced motion respected; a temporary sign-in and device-check shell to exercise the API. Real screens still pass the UI/UX gate first.",
+             "هيكل تطبيق الواجهة (D-57): Vite وReact وTailwind CSS v4 بنظام تصميم المراس متغيراتٍ للمظهر، وزر وحقل إدخال من GodUI، وبطاقة وعنوان حقل من shadcn/ui، وأيقونات Lucide، بالعربية والإنجليزية ومن اليمين لليسار، مع احترام تقليل الحركة، وواجهة مؤقتة للدخول وتأكيد الجهاز لتجربة الواجهة البرمجية. أما الشاشات الفعلية فتمر أولًا ببوابة الواجهات."),
             ("Security headers and CSP, log redaction of codes, tokens and cookies, <code>/health</code> and <code>/ready</code>.",
              "ترويسات الأمان وسياسة مصادر المحتوى، وحجب الرموز وملفات الجلسة من السجلات، ونقطتا <code>/health</code> و<code>/ready</code>."),
             ("GitHub Actions pinned to commit SHAs: dependency audit, lint, type check, tests against PostgreSQL, the compiled migration job on an empty server, gitleaks and CodeQL.",
@@ -167,7 +169,6 @@ PHASES = [
         "demo": ("Mohamed opens the stock list on his phone after one import, finds \"اسمنت\" by typing \"إسمنت\", and opens its item card.", "يفتح محمد قائمة المخزون على جواله بعد استيراد واحد، ويجد «اسمنت» حين يكتب «إسمنت»، ويفتح بطاقة الصنف."),
         "needs": [
             ("Lizam's current inventory Excel file, and who owns cleaning it.", "ملف Excel الحالي لمخزون لزام، ومن يتولى تنظيفه."),
-            ("The GodUI theme, or the fallback in PG-12.", "مظهر GodUI، أو البديل في PG-12."),
         ],
     },
     {
@@ -349,7 +350,7 @@ LAYOUT = """app/
     test/
   contracts/        shared zod schemas (requests, responses, events)
   infra/            docker-compose.yml, init/roles.sql (databases and roles)
-  web/              (from 1D) Vite + React PWA, GodUI on shadcn/ui
+  web/              Vite + React app, GodUI on shadcn/ui, Almiras tokens (Tailwind v4)
   docs-service/     (from 1C) Python: render, seal, background removal
 .github/workflows/  CI"""
 

@@ -90,7 +90,7 @@ footer{color:var(--ink-muted);font-size:14px;margin-top:48px}
   </div>
   <h1><span class="en" lang="en">Plan gate review</span><span class="ar" lang="ar" dir="rtl">مراجعة بوابة الخطة</span></h1>
   <p class="en" lang="en">Senior full-stack engineer, cybersecurity auditor and product manager reviews of PRD v0.2 and the phase 1 plan, what was applied, and the questions for Mohamed.</p><p class="ar" lang="ar" dir="rtl">مراجعة المهندس الأول ومدقق الأمن السيبراني ومدير المنتج للنسخة 0.2 من وثيقة المتطلبات ولخطة المرحلة الأولى، وما طُبّق منها، والأسئلة الموجهة إلى محمد.</p>
-  <div class="meta"><span><span class="en" lang="en">Status</span><span class="ar" lang="ar" dir="rtl">الحالة</span> <b><span class="en" lang="en">Findings applied, 12 questions open</span><span class="ar" lang="ar" dir="rtl">طُبّقت الملاحظات، و12 سؤالًا مفتوحًا</span></b></span><span><span class="en" lang="en">Date</span><span class="ar" lang="ar" dir="rtl">التاريخ</span> <b><span class="en" lang="en">7 Dec 2026</span><span class="ar" lang="ar" dir="rtl">7 ديسمبر 2026</span></b></span></div>
+  <div class="meta"><span><span class="en" lang="en">Status</span><span class="ar" lang="ar" dir="rtl">الحالة</span> <b><span class="en" lang="en">Findings applied, 11 questions open</span><span class="ar" lang="ar" dir="rtl">طُبّقت الملاحظات، و11 سؤالًا مفتوحًا</span></b></span><span><span class="en" lang="en">Date</span><span class="ar" lang="ar" dir="rtl">التاريخ</span> <b><span class="en" lang="en">7 Dec 2026</span><span class="ar" lang="ar" dir="rtl">7 ديسمبر 2026</span></b></span></div>
   
   <nav class="docnav" aria-label="Project documents"><a href="concept.html"><span class="en" lang="en">Concept board</span><span class="ar" lang="ar" dir="rtl">لوحة المفهوم</span></a><a href="prd.html"><span class="en" lang="en">PRD: phase 1</span><span class="ar" lang="ar" dir="rtl">وثيقة المتطلبات: المرحلة الأولى</span></a><a href="review-prd-v0.1.html"><span class="en" lang="en">PRD review</span><span class="ar" lang="ar" dir="rtl">مراجعة الوثيقة</span></a><a href="plan-phase1.html"><span class="en" lang="en">Implementation plan</span><span class="ar" lang="ar" dir="rtl">خطة التنفيذ</span></a><a href="review-plan-gate.html" aria-current=page><span class="en" lang="en">Plan gate review</span><span class="ar" lang="ar" dir="rtl">مراجعة بوابة الخطة</span></a><a href="review-build-1a.html"><span class="en" lang="en">Build 1A review</span><span class="ar" lang="ar" dir="rtl">مراجعة البناء 1A</span></a><a href="process-procurement.html"><span class="en" lang="en">Process maps</span><span class="ar" lang="ar" dir="rtl">مخططات الإجراءات</span></a><a href="stakeholders.html"><span class="en" lang="en">Stakeholders</span><span class="ar" lang="ar" dir="rtl">أصحاب العلاقة</span></a></nav>
 </div></header>
@@ -99,7 +99,7 @@ footer{color:var(--ink-muted);font-size:14px;margin-top:48px}
 <p>All three reviewers say <strong>ready with changes</strong>: the senior full-stack engineer (approve with changes),
 the cybersecurity auditor (pass with conditions, no critical findings) and the product manager (ready with changes).
 Every change that was clearly right is already in PRD v0.2 and the plan. Items that need a business decision are
-written in as <strong>working defaults</strong> and listed below as PG-1 to PG-12. Build phase 1A has started, since it does not depend on any of them.</p>
+written in as <strong>working defaults</strong> and listed below as PG-1 to PG-12 (PG-12 is now answered by D-57). Build phase 1A has started, since it does not depend on any of them.</p>
 <table>
 <thead>
 <tr>
@@ -117,7 +117,7 @@ written in as <strong>working defaults</strong> and listed below as PG-1 to PG-1
 <tr>
 <td>Plan shape</td>
 <td>ENG2-12 to 16; PM2-01, 15, 16</td>
-<td>Nine build phases and two releases, store first (PG-1): 1A needs nothing from IT, 1B is the Microsoft 365 connection, the request work is split in two, screens are built with each API, delegation backend moved to signing, a go-live readiness checklist and UAT added, a theme fallback (PG-12).</td>
+<td>Nine build phases and two releases, store first (PG-1): 1A needs nothing from IT, 1B is the Microsoft 365 connection, the request work is split in two, screens are built with each API, delegation backend moved to signing, a go-live readiness checklist and UAT added, a theme fallback (PG-12, since answered by D-57).</td>
 </tr>
 <tr>
 <td>Sign-in and sessions</td>
@@ -234,7 +234,7 @@ written in as <strong>working defaults</strong> and listed below as PG-1 to PG-1
 <tr>
 <td>PG-12</td>
 <td>GodUI theme timing (D-57).</td>
-<td>If it has not arrived by the end of build phase 1D, screens use shadcn/ui with the Almiras colours and the theme drops in later.</td>
+<td>Answered by D-57 on 7 Dec: GodUI components on shadcn/ui, skinned with the Almiras design system as Tailwind tokens. No answer needed.</td>
 </tr>
 </tbody>
 </table>
@@ -717,7 +717,7 @@ written in as <strong>working defaults</strong> and listed below as PG-1 to PG-1
 <td>Plan, D-57</td>
 <td>Theme open-ended.</td>
 <td>Date and fallback.</td>
-<td>Default, PG-12</td>
+<td>Closed by D-57</td>
 </tr>
 <tr>
 <td>PM2-17</td>
@@ -750,7 +750,7 @@ written in as <strong>working defaults</strong> and listed below as PG-1 to PG-1
 <tr>
 <td>شكل الخطة</td>
 <td>من ENG2-12 إلى 16، وPM2-01، و15، و16</td>
-<td>تسع مراحل بناء وإطلاقان، المستودع أولًا (<bdi class="rid">PG-1</bdi>): لا تحتاج 1A شيئًا من تقنية المعلومات، و1B للربط مع Microsoft 365، وقُسم عمل الطلبات إلى مرحلتين، وتُبنى الشاشات مع كل واجهة برمجية، وانتقل الجزء الخلفي للتفويض إلى مرحلة التوقيع، وأُضيفت قائمة جاهزية واختبار قبول، وبديل للمظهر (<bdi class="rid">PG-12</bdi>).</td>
+<td>تسع مراحل بناء وإطلاقان، المستودع أولًا (<bdi class="rid">PG-1</bdi>): لا تحتاج 1A شيئًا من تقنية المعلومات، و1B للربط مع Microsoft 365، وقُسم عمل الطلبات إلى مرحلتين، وتُبنى الشاشات مع كل واجهة برمجية، وانتقل الجزء الخلفي للتفويض إلى مرحلة التوقيع، وأُضيفت قائمة جاهزية واختبار قبول، وبديل للمظهر (<bdi class="rid">PG-12</bdi>، وأجاب عنه <bdi class="rid">D-57</bdi> لاحقًا).</td>
 </tr>
 <tr>
 <td>الدخول والجلسات</td>
@@ -867,7 +867,7 @@ written in as <strong>working defaults</strong> and listed below as PG-1 to PG-1
 <tr>
 <td>PG-12</td>
 <td>موعد مظهر GodUI ‏(<bdi class="rid">D-57</bdi>).</td>
-<td>إن لم يصل بنهاية مرحلة البناء 1D، تُبنى الشاشات على shadcn/ui بألوان المراس، ثم يُركَّب المظهر لاحقًا.</td>
+<td>أجاب عنه <bdi class="rid">D-57</bdi> في 7 ديسمبر: مكونات GodUI فوق shadcn/ui بنظام تصميم المراس متغيراتٍ في Tailwind. لا حاجة إلى جواب.</td>
 </tr>
 </tbody>
 </table>
@@ -1350,7 +1350,7 @@ written in as <strong>working defaults</strong> and listed below as PG-1 to PG-1
 <td>الخطة، <bdi class="rid">D-57</bdi></td>
 <td>المظهر بلا موعد.</td>
 <td>موعد وبديل.</td>
-<td>افتراض، <bdi class="rid">PG-12</bdi></td>
+<td>أُغلق بالقرار <bdi class="rid">D-57</bdi></td>
 </tr>
 <tr>
 <td>PM2-17</td>

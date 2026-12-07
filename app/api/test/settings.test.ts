@@ -155,7 +155,7 @@ describe("audit and outbox details (B1A-ENG-04, B1A-ENG-01)", () => {
         order.push("second");
       },
     };
-    let now = new Date("2026-12-07T08:00:00Z");
+    let now = new Date(Date.now() + 1000); // outbox rows are stamped with the real clock
     await dispatchOutbox(t.dbs.store, h, { now });
     expect(order).toEqual([]);
     fail = false;
@@ -167,7 +167,7 @@ describe("audit and outbox details (B1A-ENG-04, B1A-ENG-01)", () => {
 
   it("a slow handler times out and is retried later", async () => {
     await t.dbs.store.transaction().execute((trx) => recordEvent(trx, { aggregateType: "x", aggregateId: "slow", type: "store.test.slow", payload: {} }));
-    const r = await dispatchOutbox(t.dbs.store, { "store.test.slow": () => new Promise((res) => setTimeout(res, 200)) }, { timeoutMs: 20 });
+    const r = await dispatchOutbox(t.dbs.store, { "store.test.slow": () => new Promise((res) => setTimeout(res, 200)) }, { timeoutMs: 20, now: new Date(Date.now() + 1000) });
     expect(r.failed).toBe(1);
   });
 });

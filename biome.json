@@ -1,14 +1,33 @@
 {
   "$schema": "https://biomejs.dev/schemas/2.3.8/schema.json",
-  "files": { "includes": ["app/**", "!**/node_modules", "!**/dist", "!**/.dev-mail"] },
-  "formatter": { "enabled": false },
+  "files": {
+    "includes": [
+      "app/**",
+      "!**/node_modules",
+      "!**/dist",
+      "!**/.dev-mail",
+      "!app/web/src/components/ui",
+      "!app/web/src/hooks",
+      "!**/*.css",
+      "!**/dist"
+    ]
+  },
+  "formatter": {
+    "enabled": false
+  },
   "linter": {
     "enabled": true,
     "rules": {
       "recommended": true,
-      "style": { "noNonNullAssertion": "off" },
-      "suspicious": { "noExplicitAny": "error" }
+      "style": {
+        "noNonNullAssertion": "off"
+      },
+      "suspicious": {
+        "noExplicitAny": "error"
+      }
     }
   },
-  "assist": { "enabled": false }
+  "assist": {
+    "enabled": false
+  }
 }

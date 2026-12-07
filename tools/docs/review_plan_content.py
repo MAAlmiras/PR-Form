@@ -9,12 +9,12 @@ TRIAGE = r"""
 All three reviewers say **ready with changes**: the senior full-stack engineer (approve with changes),
 the cybersecurity auditor (pass with conditions, no critical findings) and the product manager (ready with changes).
 Every change that was clearly right is already in PRD v0.2 and the plan. Items that need a business decision are
-written in as **working defaults** and listed below as PG-1 to PG-12. Build phase 1A has started, since it does not depend on any of them.
+written in as **working defaults** and listed below as PG-1 to PG-12 (PG-12 is now answered by D-57). Build phase 1A has started, since it does not depend on any of them.
 
 | Group | Findings | What changed |
 |---|---|---|
 | Request model | ENG2-01 to 07, 09, 10; PM2-04 to 08, 10, 11 | Quantity buckets with database checks; request status derived from revisions; at most one open correction draft; whole returns keep reservations (PG-2); cancelling a correction releases what it owns; withdraw is a locked call to the store; reservations sit on balance rows; Riyadh calendar for numbers and days; "Stop request" as one action; Arabic label for "Fulfilled from store" fixed. |
-| Plan shape | ENG2-12 to 16; PM2-01, 15, 16 | Nine build phases and two releases, store first (PG-1): 1A needs nothing from IT, 1B is the Microsoft 365 connection, the request work is split in two, screens are built with each API, delegation backend moved to signing, a go-live readiness checklist and UAT added, a theme fallback (PG-12). |
+| Plan shape | ENG2-12 to 16; PM2-01, 15, 16 | Nine build phases and two releases, store first (PG-1): 1A needs nothing from IT, 1B is the Microsoft 365 connection, the request work is split in two, screens are built with each API, delegation backend moved to signing, a go-live readiness checklist and UAT added, a theme fallback (PG-12, since answered by D-57). |
 | Sign-in and sessions | SEC2-06, 07, 08, 09 | Tenant-specific sign-in with full token checks, users matched on tenant and object ID, absolute session limit, device tokens with their own secret, full code limits, MFA through Conditional Access (PG-8). |
 | Mail | SEC2-03, 05; ENG2-17 | Separate certificate-based app registration for mail; Mail.Send only through Exchange RBAC for the three mailboxes; no copy in Sent Items; no delegates on function mailboxes. |
 | Signing window | SEC2-01 | Same user, session and device; one company; at most 10 notes; handover screen with no navigation; confirmation per note (PG-6). |
@@ -44,7 +44,7 @@ Reply with the number and yes, or a change. Work continues on the defaults until
 | PG-9 | Real Lizam data on staging before go-live hardening? | No. Made-up data until staging has production-level access limits and backups. |
 | PG-10 | Valuation method (Q-40). | Perpetual moving average per item and owner, replacing the year's average in D-75; confirm with accounting later. |
 | PG-11 | Cutover from paper. | Paper documents in progress finish on paper; system numbering starts at 0001 at go-live. |
-| PG-12 | GodUI theme timing (D-57). | If it has not arrived by the end of build phase 1D, screens use shadcn/ui with the Almiras colours and the theme drops in later. |
+| PG-12 | GodUI theme timing (D-57). | Answered by D-57 on 7 Dec: GodUI components on shadcn/ui, skinned with the Almiras design system as Tailwind tokens. No answer needed. |
 
 **Also needed, not decisions:** the Lizam inventory Excel file; access to a Railway project; DNS for erp.almiras.com later; an S3 bucket outside Railway with object lock; legal review of the e-signature policy draft (Q-28).
 """
@@ -122,7 +122,7 @@ PRODUCT = r"""
 | PM2-13 | Minor | Board, maps | Stale text. | Fix. | Applied |
 | PM2-14 | Minor | Priorities | INT, NFR, SEC untagged. | State all Must. | Applied |
 | PM2-15 | Major | Plan 1G | No readiness or UAT. | Readiness checklist and UAT. | Applied |
-| PM2-16 | Minor | Plan, D-57 | Theme open-ended. | Date and fallback. | Default, PG-12 |
+| PM2-16 | Minor | Plan, D-57 | Theme open-ended. | Date and fallback. | Closed by D-57 |
 | PM2-17 | Minor | DOC-01, PLT-05 | D-46 separator; landing screens. | Add both. | Applied |
 """
 
@@ -137,7 +137,7 @@ TRIAGE_AR = r"""
 | المجموعة | الملاحظات | ما تغيّر |
 |---|---|---|
 | نموذج الطلب | من ENG2-01 إلى 07، و09، و10، ومن PM2-04 إلى 08، و10، و11 | كميات موزعة بقيود في قاعدة البيانات، وحالة للطلب مستمدة من نسخه، ومسودة تصحيح مفتوحة واحدة على الأكثر، والإرجاع الكامل يُبقي الحجوزات (PG-2)، وإلغاء التصحيح يفرج عما يملكه، والسحب طلب مباشر يقفل الفحص في المستودع، والحجز على سطور الأرصدة، وتقويم الرياض للأرقام والأيام، وإجراء واحد اسمه «إيقاف الطلب»، وتصحيح التسمية العربية لحالة «متوفر في المستودع». |
-| شكل الخطة | من ENG2-12 إلى 16، وPM2-01، و15، و16 | تسع مراحل بناء وإطلاقان، المستودع أولًا (PG-1): لا تحتاج 1A شيئًا من تقنية المعلومات، و1B للربط مع Microsoft 365، وقُسم عمل الطلبات إلى مرحلتين، وتُبنى الشاشات مع كل واجهة برمجية، وانتقل الجزء الخلفي للتفويض إلى مرحلة التوقيع، وأُضيفت قائمة جاهزية واختبار قبول، وبديل للمظهر (PG-12). |
+| شكل الخطة | من ENG2-12 إلى 16، وPM2-01، و15، و16 | تسع مراحل بناء وإطلاقان، المستودع أولًا (PG-1): لا تحتاج 1A شيئًا من تقنية المعلومات، و1B للربط مع Microsoft 365، وقُسم عمل الطلبات إلى مرحلتين، وتُبنى الشاشات مع كل واجهة برمجية، وانتقل الجزء الخلفي للتفويض إلى مرحلة التوقيع، وأُضيفت قائمة جاهزية واختبار قبول، وبديل للمظهر (PG-12، وأجاب عنه D-57 لاحقًا). |
 | الدخول والجلسات | SEC2-06، و07، و08، و09 | الدخول بعنوان المستأجر مع فحص كامل للرمز، والتعرف على المستخدم بمعرّف المستأجر والحساب، وحد مطلق للجلسة، ورموز أجهزة بسر مستقل، وحدود كاملة للرموز، والتحقق متعدد العوامل عبر الوصول المشروط (PG-8). |
 | البريد | SEC2-03، و05، وENG2-17 | تطبيق مسجّل مستقل للبريد بشهادة، وصلاحية Mail.Send عبر RBAC في Exchange للصناديق الثلاثة وحدها، ولا نسخة في «العناصر المرسلة»، ولا مفوَّضين على صناديق الوظائف. |
 | نافذة التوقيع | SEC2-01 | المستخدم والجلسة والجهاز أنفسهم، وشركة واحدة، وعشرة إيصالات على الأكثر، وشاشة تسليم دون تنقل، وتأكيد لكل إيصال (PG-6). |
@@ -167,7 +167,7 @@ DECISIONS_AR = r"""
 | PG-9 | بيانات لزام الحقيقية على بيئة الاختبار قبل تحصينها؟ | لا. بيانات مصطنعة حتى تحصل بيئة الاختبار على قيود الوصول والنسخ الاحتياطي نفسها التي في الإنتاج. |
 | PG-10 | طريقة التقييم (Q-40). | متوسط متحرك دائم لكل صنف ومالك، بدل متوسط السنة في D-75، ويُؤكَّد مع المحاسبة لاحقًا. |
 | PG-11 | الانتقال من الورق. | ما بدأ على الورق ينتهي على الورق، ويبدأ ترقيم النظام من 0001 عند الإطلاق. |
-| PG-12 | موعد مظهر GodUI ‏(D-57). | إن لم يصل بنهاية مرحلة البناء 1D، تُبنى الشاشات على shadcn/ui بألوان المراس، ثم يُركَّب المظهر لاحقًا. |
+| PG-12 | موعد مظهر GodUI ‏(D-57). | أجاب عنه D-57 في 7 ديسمبر: مكونات GodUI فوق shadcn/ui بنظام تصميم المراس متغيراتٍ في Tailwind. لا حاجة إلى جواب. |
 
 **ونحتاج أيضًا، دون قرار:** ملف Excel لمخزون لزام، وصلاحية على مشروع في Railway، وسجلات DNS لعنوان erp.almiras.com لاحقًا، وحاوية S3 خارج Railway مقفلة ضد التعديل، ومراجعة الإدارة القانونية لمسودة سياسة التوقيع الإلكتروني (Q-28).
 """
@@ -245,6 +245,6 @@ PRODUCT_AR = r"""
 | PM2-13 | صغيرة | اللوحة والمخططات | نصوص قديمة. | تصحيحها. | طُبّقت |
 | PM2-14 | صغيرة | الأولويات | INT وNFR وSEC بلا تصنيف. | كلها ضرورية. | طُبّقت |
 | PM2-15 | كبيرة | الخطة 1G | لا جاهزية ولا اختبار قبول. | قائمة جاهزية واختبار قبول. | طُبّقت |
-| PM2-16 | صغيرة | الخطة، D-57 | المظهر بلا موعد. | موعد وبديل. | افتراض، PG-12 |
+| PM2-16 | صغيرة | الخطة، D-57 | المظهر بلا موعد. | موعد وبديل. | أُغلق بالقرار D-57 |
 | PM2-17 | صغيرة | DOC-01، PLT-05 | الفاصل D-46 والشاشات الأولى. | إضافتهما. | طُبّقت |
 """

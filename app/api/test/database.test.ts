@@ -123,7 +123,7 @@ describe("business events, outbox and inbox (section 9)", () => {
   it("delivers, retries with back-off and alerts after 5 failures", async () => {
     await t.dbs.procurement.transaction().execute((trx) => recordEvent(trx, { aggregateType: "request", aggregateId: "r1", type: "procurement.test.fail", payload: {} }));
     const alerts: number[] = [];
-    let now = new Date("2026-12-07T08:00:00Z");
+    let now = new Date(Date.now() + 1000); // outbox rows are stamped with the real clock
     for (let i = 0; i < 5; i++) {
       await dispatchOutbox(t.dbs.procurement, { "procurement.test.fail": async () => { throw new Error("down"); } }, { now, onAlert: (_t, a) => alerts.push(a) });
       now = new Date(now.getTime() + 2 * 3600_000);

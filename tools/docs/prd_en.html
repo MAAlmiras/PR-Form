@@ -273,7 +273,7 @@
   <li><b>Shape:</b> a modular monolith. One TypeScript API (Node.js, Fastify) holds the platform, procurement and store modules. Each module has its own PostgreSQL database and database user, and talks to the others only through their interfaces and events.</li>
   <li><b>Satellites:</b> a Python document service (Jinja2, Playwright rendering, pyHanko sealing with RFC 3161 timestamps, as proven in the sample) and ClamAV for malware scanning, both reachable only on the private network.</li>
   <li><b>Events:</b> append-only <code>business_event</code> table, outbox and inbox in each module; the outbox is polled with SKIP LOCKED and woken by NOTIFY; pg-boss only for timers, retries and scheduled jobs.</li>
-  <li><b>Front end:</b> one React single-page app built with Vite, installable as a progressive web app for offline drafts (IndexedDB); GodUI on shadcn/ui and Tailwind; English and Arabic with right-to-left. The theme waits for the GodUI theme from Mohamed (D-57).</li>
+  <li><b>Front end:</b> one React single-page app built with Vite, installable as a progressive web app for offline drafts (IndexedDB); GodUI components (open-source, MIT-licensed animated drop-ins for shadcn/ui, installed with the shadcn CLI) and plain shadcn/ui where GodUI has no component yet; Tailwind CSS v4 with the Almiras design system as theme tokens; Lucide icons; motion respects reduced-motion settings; English and Arabic with right-to-left (D-57).</li>
   <li><b>Identity and mail:</b> Microsoft Entra ID (OpenID Connect, authorization code with PKCE, openid-client) for sign-in; a second, certificate-based app registration for Microsoft Graph mail from the function mailboxes; directory search through Graph.</li>
   <li><b>Data:</b> node-postgres with Kysely for typed queries; plain SQL migrations, forward-only, one set per database, run under an advisory lock by the migration job; numeric values read as strings into a decimal type; UTC storage; the content fingerprint uses RFC 8785 canonical JSON and is computed only in the platform module. Request and response shapes are shared zod contracts.</li>
   <li><b>Storage:</b> S3-compatible object storage for attachments, signatures, photos and PDFs (Railway buckets now, Amazon S3 later).</li>
@@ -292,7 +292,7 @@
 <tr><td class="id">Q-40</td><td>Valuation method, to confirm with accounting.</td><td>Perpetual moving average per item and owner (ST-06), replacing the year's average in D-75 (PG-10).</td></tr>
 <tr><td class="id">Q-54, Q-59</td><td>General manager threshold and its place on the PDF.</td><td>Phase 2 (D-96).</td></tr>
 <tr><td class="id">Q-62</td><td>Who approves stock adjustments.</td><td>Phase 2 (D-107).</td></tr>
-<tr><td class="id">PG-1 to PG-12</td><td>Plan gate questions (release slices, reservations, stock corrections, deputy signer, signing window, verification page, counterpart photos, Microsoft 365 set-up, keys, staging data, valuation, cutover).</td><td>The working defaults in <code>docs/review-plan-gate.html</code>, already written into this PRD.</td></tr>
+<tr><td class="id">PG-1 to PG-11</td><td>Plan gate questions (release slices, reservations, stock corrections, deputy signer, signing window, verification page, counterpart photos, Microsoft 365 set-up, keys, staging data, valuation, cutover). PG-12 (theme timing) is answered by D-57.</td><td>The working defaults in <code>docs/review-plan-gate.html</code>, already written into this PRD.</td></tr>
 </tbody></table></div>
 
 <h2 id="risks">16. Risks</h2>
@@ -306,12 +306,12 @@
 <tr><td>Weak signal on site.</td><td>Offline drafts (PR-03); light pages; sending retries.</td></tr>
 <tr><td>Two products in one phase.</td><td>Small build phases with their own exit criteria (implementation plan).</td></tr>
 <tr><td>Adobe Reader warns about the self-issued seal.</td><td>The system record is the official copy (D-51); the verification page explains it.</td></tr>
-<tr><td>The GodUI theme is not yet available (D-57).</td><td>Backend and foundation first; screens start once the theme arrives and the UI/UX gate passes.</td></tr>
+<tr><td>GodUI is still a work in progress, and some components have no GodUI version yet (D-57).</td><td>Plain shadcn/ui for those, with the same Almiras tokens; every component checked in Arabic right-to-left at the UI/UX gate.</td></tr>
 </tbody></table></div>
 
 <h2 id="next">17. Next steps</h2>
 <ol>
   <li>Plan gate held on 7 Dec 2026; findings applied to this PRD and the plan (<code>docs/review-plan-gate.html</code>).</li>
-  <li>Mohamed answers PG-1 to PG-12 and approves the PRD and the plan.</li>
+  <li>Mohamed answers PG-1 to PG-11 and approves the PRD and the plan.</li>
   <li>Build phase 1A (foundation, no outside dependencies) has started; 1B starts once the Microsoft 365 set-up is ready.</li>
 </ol>
