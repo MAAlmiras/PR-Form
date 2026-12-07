@@ -2,14 +2,20 @@
  * Email codes (PLT-08, SEC-03, SEC2-09): 6 digits from a CSPRNG, valid 10 minutes, single use, bound to
  * user + purpose + binding (for signing: document revision and action). Stored only as an HMAC with a secret
  * pepper and compared in constant time. 5 wrong tries lock that purpose for 15 minutes. A new code cancels the
- * previous one; resend after 30 seconds; at most 5 codes an hour.
+ * previous one of the same purpose; resend after 30 seconds and at most 5 codes an hour per purpose, and at most
+ * 15 codes an hour per user across purposes (SEC2-09, B1A-SEC-09).
  */
 import { type Kysely, sql } from "kysely";
 import { canonicalJson } from "../../shared/canonical.js";
 import { hmac, hmacMatchesAny, randomDigits, sha256Hex } from "../../shared/crypto.js";
 import type { PlatformDb } from "../../shared/db.js";
 
-export const CODE_RULES = { ttlMinutes: 10, maxFailures: 5, lockMinutes: 15, resendSeconds: 30, perHour: 5 } as const;
+export const CODE_RULES = { ttlMinutes: 10, maxFailures: 5, lockMinutes: 15, resendSeconds: 30, perHour: 5, perHourAllPurposes: 15 } as const;
+
+/** Run inside the caller's transaction when there is one, otherwise in a new one. */
+function inTrx<T>(db: Kysely<PlatformDb>, fn: (trx: Kysely<PlatformDb>) => Promise<T>): Promise<T> {
+  return db.isTransaction ? fn(db) : db.transaction().execute(fn);
+}
 
 export type CodePurpose = "device" | "sign" | "sign_window" | "delegation";
 
@@ -32,17 +38,21 @@ export async function issueCode(
   db: Kysely<PlatformDb>,
   p: { userId: string; purpose: CodePurpose; binding: string; peppers: string[]; now: Date },
 ): Promise<IssueResult> {
-  return db.transaction().execute(async (trx) => {
+  return inTrx(db, async (trx) => {
     const lock = await lockRow(trx, p.userId, p.purpose);
     if (lock.locked_until && lock.locked_until > p.now) return { ok: false, reason: "locked", retryAt: lock.locked_until };
 
-    const recent = await trx
+    const lastHour = await trx
       .selectFrom("email_code")
-      .select(["created_at"])
+      .select(["created_at", "purpose"])
       .where("user_id", "=", p.userId)
       .where("created_at", ">", addMs(p.now, -3600_000))
       .orderBy("created_at", "desc")
       .execute();
+    if (lastHour.length >= CODE_RULES.perHourAllPurposes) {
+      return { ok: false, reason: "hourly_limit", retryAt: addMs(lastHour[lastHour.length - 1]!.created_at, 3600_000) };
+    }
+    const recent = lastHour.filter((r) => r.purpose === p.purpose);
     const newest = recent[0];
     if (newest && newest.created_at > addMs(p.now, -CODE_RULES.resendSeconds * 1000)) {
       return { ok: false, reason: "too_soon", retryAt: addMs(newest.created_at, CODE_RULES.resendSeconds * 1000) };
@@ -84,15 +94,17 @@ export async function verifyCode(
   db: Kysely<PlatformDb>,
   p: { userId: string; purpose: CodePurpose; binding: string; code: string; peppers: string[]; now: Date },
 ): Promise<VerifyResult> {
-  return db.transaction().execute(async (trx) => {
+  return inTrx(db, async (trx) => {
     const lock = await lockRow(trx, p.userId, p.purpose);
     if (lock.locked_until && lock.locked_until > p.now) return { ok: false, reason: "locked", retryAt: lock.locked_until };
 
+    // The open code for exactly this binding (document revision and action, or browser session).
     const open = await trx
       .selectFrom("email_code")
       .selectAll()
       .where("user_id", "=", p.userId)
       .where("purpose", "=", p.purpose)
+      .where("binding_hash", "=", p.binding)
       .where("consumed_at", "is", null)
       .where("cancelled_at", "is", null)
       .orderBy("created_at", "desc")
@@ -102,7 +114,7 @@ export async function verifyCode(
     if (!open) return { ok: false, reason: "none" };
     if (open.expires_at <= p.now) return { ok: false, reason: "expired" };
 
-    const good = /^\d{6}$/.test(p.code) && open.binding_hash === p.binding && hmacMatchesAny(p.peppers, macInput(p.binding, p.code), open.code_mac);
+    const good = /^\d{6}$/.test(p.code) && hmacMatchesAny(p.peppers, macInput(p.binding, p.code), open.code_mac);
     if (good) {
       await trx.updateTable("email_code").set({ consumed_at: p.now }).where("id", "=", open.id).execute();
       await trx.updateTable("code_lock").set({ failures: 0, locked_until: null }).where("user_id", "=", p.userId).where("purpose", "=", p.purpose).execute();

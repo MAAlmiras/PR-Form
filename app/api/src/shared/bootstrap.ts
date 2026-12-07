@@ -7,12 +7,26 @@
  *   <db>_app    used by the API: SELECT, INSERT, UPDATE only (no DELETE anywhere)
  *   CONNECT revoked from PUBLIC, so one module's roles cannot open another database.
  */
+import { createHash, createHmac, pbkdf2Sync, randomBytes } from "node:crypto";
 import pg from "pg";
 import { MODULES, type ModuleName } from "./db.js";
 
 export interface RolePasswords {
   owner: string;
   app: string;
+}
+
+/**
+ * SCRAM-SHA-256 verifier computed here, so the clear password never reaches the server or its logs
+ * (B1A-SEC-10). Same format PostgreSQL stores in pg_authid.
+ */
+export function scramVerifier(password: string, iterations = 4096): string {
+  const salt = randomBytes(16);
+  const salted = pbkdf2Sync(password.normalize("NFKC"), salt, iterations, 32, "sha256");
+  const clientKey = createHmac("sha256", salted).update("Client Key").digest();
+  const storedKey = createHash("sha256").update(clientKey).digest();
+  const serverKey = createHmac("sha256", salted).update("Server Key").digest();
+  return `SCRAM-SHA-256$${iterations}:${salt.toString("base64")}$${storedKey.toString("base64")}:${serverKey.toString("base64")}`;
 }
 
 const ident = (s: string) => {
@@ -30,9 +44,12 @@ export async function bootstrapDatabases(adminUrl: string, prefix: string, passw
       const app = `${db}_app`;
       for (const [role, pw] of [[owner, passwords[m].owner], [app, passwords[m].app]] as const) {
         const exists = await admin.query("SELECT 1 FROM pg_roles WHERE rolname = $1", [role]);
-        const lit = admin.escapeLiteral(pw);
+        const lit = admin.escapeLiteral(scramVerifier(pw));
         await admin.query(exists.rowCount ? `ALTER ROLE ${ident(role)} LOGIN PASSWORD ${lit}` : `CREATE ROLE ${ident(role)} LOGIN PASSWORD ${lit}`);
       }
+      // On managed servers (RDS) the admin is not a superuser and needs membership to act for the owner.
+      const su = await admin.query("SELECT rolsuper FROM pg_roles WHERE rolname = current_user");
+      if (!su.rows[0]?.rolsuper) await admin.query(`GRANT ${ident(owner)} TO current_user WITH SET TRUE`);
       const dbExists = await admin.query("SELECT 1 FROM pg_database WHERE datname = $1", [db]);
       if (!dbExists.rowCount) await admin.query(`CREATE DATABASE ${ident(db)} OWNER ${ident(owner)}`);
       await admin.query(`REVOKE CONNECT, TEMPORARY ON DATABASE ${ident(db)} FROM PUBLIC`);

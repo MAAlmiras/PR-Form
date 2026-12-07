@@ -1,12 +1,14 @@
 /** Builds the Fastify app: one API holding the platform, procurement and store modules (PRD section 14). */
 import cookie from "@fastify/cookie";
 import helmet from "@fastify/helmet";
+import rateLimit from "@fastify/rate-limit";
 import Fastify, { type FastifyError, type FastifyInstance } from "fastify";
 import { sql } from "kysely";
 import type { Config } from "./config.js";
 import type { Databases } from "./shared/db.js";
 import type { MailTransport } from "./shared/mail.js";
 import { registerAdminRoutes } from "./modules/platform/admin.js";
+import { registerSettingsRoutes } from "./modules/platform/settings.js";
 import { type PlatformDeps, registerAuthHooks, registerAuthRoutes } from "./modules/platform/auth.js";
 
 export interface AppDeps {
@@ -29,7 +31,7 @@ export async function buildApp(d: AppDeps): Promise<FastifyInstance> {
       d.config.LOG_LEVEL === "silent"
         ? false
         : { level: d.config.LOG_LEVEL, serializers, redact: { paths: ["req.headers.cookie", "req.headers.authorization", 'req.headers["x-csrf-token"]', 'res.headers["set-cookie"]'], remove: true } },
-    trustProxy: d.config.TRUST_PROXY,
+    trustProxy: (_address: string, hop: number) => hop < d.config.TRUST_PROXY_HOPS,
     bodyLimit: 1_048_576,
     genReqId: () => crypto.randomUUID(),
   });
@@ -53,6 +55,8 @@ export async function buildApp(d: AppDeps): Promise<FastifyInstance> {
     strictTransportSecurity: { maxAge: 31_536_000, includeSubDomains: true },
   });
   await app.register(cookie);
+  // Per-IP limits on sign-in and code routes (SEC-03, B1A-SEC-01); routes opt in through config.rateLimit.
+  await app.register(rateLimit, { global: false });
 
   const deps: PlatformDeps = { config: d.config, dbs: d.dbs, mail: d.mail, now: d.now ?? (() => new Date()) };
 
@@ -69,6 +73,7 @@ export async function buildApp(d: AppDeps): Promise<FastifyInstance> {
   registerAuthHooks(app, deps);
   registerAuthRoutes(app, deps);
   registerAdminRoutes(app, deps);
+  registerSettingsRoutes(app, deps);
 
   app.setErrorHandler((err: FastifyError, req, reply) => {
     req.log.error({ err: { message: err.message, code: err.code } }, "request failed");

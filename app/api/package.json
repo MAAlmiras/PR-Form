@@ -12,12 +12,16 @@
     "bootstrap-db": "tsx src/cli/bootstrap-db.ts",
     "create-user": "tsx src/cli/create-user.ts",
     "audit-verify": "tsx src/cli/audit-verify.ts",
-    "test": "vitest run"
+    "test": "vitest run",
+    "migrate:dist": "node dist/src/cli/migrate.js",
+    "bootstrap-db:dist": "node dist/src/cli/bootstrap-db.js",
+    "create-user:dist": "node dist/src/cli/create-user.js"
   },
   "dependencies": {
     "@almiras/contracts": "workspace:*",
     "@fastify/cookie": "11.1.5",
     "@fastify/helmet": "13.2.1",
+    "@fastify/rate-limit": "11.2.2",
     "canonicalize": "2.1.0",
     "decimal.js": "10.6.0",
     "fastify": "5.12.8",

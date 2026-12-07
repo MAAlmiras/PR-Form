@@ -64,7 +64,8 @@ export async function audit(trx: Transaction<PlatformDb>, e: AuditEntry, now = n
     entity_type: e.entityType,
     entity_id: e.entityId ?? null,
     company_id: e.companyId ?? null,
-    details: e.details ?? {},
+    // Hash exactly what jsonb will store and give back (dates become strings, undefined disappears).
+    details: JSON.parse(JSON.stringify(e.details ?? {})),
     ip: e.ip ?? null,
     user_agent: e.userAgent ?? null,
   };

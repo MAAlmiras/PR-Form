@@ -19,9 +19,15 @@ function assertNoNumbers(v: unknown, path: string): void {
   } else if (v && typeof v === "object") for (const [k, x] of Object.entries(v)) assertNoNumbers(x, `${path}.${k}`);
 }
 
+function isPlain(v: object): boolean {
+  const proto = Object.getPrototypeOf(v);
+  return proto === Object.prototype || proto === null;
+}
+
 function nfc(v: unknown): unknown {
   if (typeof v === "string") return v.normalize("NFC");
   if (Array.isArray(v)) return v.map(nfc);
+  if (v && typeof v === "object" && !isPlain(v)) throw new Error("canonical JSON takes plain objects only; convert dates and buffers to strings first");
   if (v && typeof v === "object") return Object.fromEntries(Object.entries(v).map(([k, x]) => [k.normalize("NFC"), nfc(x)]));
   return v;
 }

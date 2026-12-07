@@ -72,6 +72,7 @@ describe("configuration", () => {
     DATABASE_URL_PLATFORM: "x", DATABASE_URL_PROCUREMENT: "x", DATABASE_URL_STORE: "x",
     SESSION_SECRETS: "a".repeat(32), DEVICE_SECRETS: "b".repeat(32), CODE_PEPPERS: "c".repeat(32),
     ENTRA_TENANT_ID: "t", ENTRA_CLIENT_ID: "c", ENTRA_CLIENT_SECRET: "s", ENTRA_REDIRECT_URI: "https://erp.almiras.com/auth/callback",
+    ALLOWED_EMAIL_DOMAINS: "almiras.com",
   };
   it("rejects short secrets", () => {
     expect(() => loadConfig({ ...base, SESSION_SECRETS: "short" })).toThrow(/SESSION_SECRETS/);
@@ -80,5 +81,21 @@ describe("configuration", () => {
     expect(() => loadConfig({ ...base, NODE_ENV: "production", MAIL_TRANSPORT: "graph", OIDC_ISSUER_OVERRIDE: "http://localhost:1" })).toThrow();
     expect(() => loadConfig({ ...base, NODE_ENV: "production", MAIL_TRANSPORT: "dev-file" })).toThrow();
     expect(loadConfig({ ...base, NODE_ENV: "production", MAIL_TRANSPORT: "graph" }).ENTRA_REQUIRE_MFA).toBe(true);
+  });
+});
+
+describe("staging guards (B1A-SEC-06)", () => {
+  const base = {
+    APP_BASE_URL: "https://staging.erp.almiras.com",
+    DATABASE_URL_PLATFORM: "x", DATABASE_URL_PROCUREMENT: "x", DATABASE_URL_STORE: "x",
+    SESSION_SECRETS: "a".repeat(32), DEVICE_SECRETS: "b".repeat(32), CODE_PEPPERS: "c".repeat(32),
+    ENTRA_TENANT_ID: "t", ENTRA_CLIENT_ID: "c", ENTRA_CLIENT_SECRET: "s", ENTRA_REDIRECT_URI: "https://staging.erp.almiras.com/auth/callback",
+    ALLOWED_EMAIL_DOMAINS: "almiras.com", APP_ENV: "staging", MAIL_TRANSPORT: "graph",
+  };
+  it("staging refuses a mock provider, file mail and MFA switched off", () => {
+    expect(() => loadConfig({ ...base, OIDC_ISSUER_OVERRIDE: "http://localhost:1" })).toThrow();
+    expect(() => loadConfig({ ...base, MAIL_TRANSPORT: "dev-file" })).toThrow();
+    expect(() => loadConfig({ ...base, ENTRA_REQUIRE_MFA: "false" })).toThrow();
+    expect(loadConfig(base).APP_ENV).toBe("staging");
   });
 });

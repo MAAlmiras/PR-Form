@@ -13,7 +13,7 @@ beforeAll(async () => {
   const lz = await t.dbs.platform.selectFrom("company").select("id").where("code", "=", "LZ").executeTakeFirstOrThrow();
   userId = await registerUser(t.dbs.platform, TENANT,
     { entraObjectId: "22222222-2222-4222-8222-222222222222", email: "applicant@example.test", displayName: "Applicant", jobTitle: null, locale: "ar", roles: ["applicant"], companyIds: [lz.id] },
-    { userId: null });
+    { userId: null }, ["example.test"]);
 });
 afterAll(async () => {
   await t?.close();
@@ -27,7 +27,7 @@ describe("email codes (PLT-08, SEC-03)", () => {
     const issued = await issueCode(t.dbs.platform, { userId, purpose: "sign", binding: bind("sign"), peppers, now: c.now() });
     if (!issued.ok) throw new Error("not issued");
     expect(issued.code).toMatch(/^\d{6}$/);
-    expect(await verifyCode(t.dbs.platform, { userId, purpose: "sign", binding: bind("approve"), code: issued.code, peppers, now: c.now() })).toEqual({ ok: false, reason: "invalid" });
+    expect(await verifyCode(t.dbs.platform, { userId, purpose: "sign", binding: bind("approve"), code: issued.code, peppers, now: c.now() })).toEqual({ ok: false, reason: "none" });
     expect(await verifyCode(t.dbs.platform, { userId, purpose: "sign", binding: bind("sign"), code: issued.code, peppers, now: c.now() })).toEqual({ ok: true });
     expect((await verifyCode(t.dbs.platform, { userId, purpose: "sign", binding: bind("sign"), code: issued.code, peppers, now: c.now() })).ok).toBe(false);
   });

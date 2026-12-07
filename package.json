@@ -2,7 +2,9 @@
   "name": "almiras-erp",
   "private": true,
   "packageManager": "pnpm@10.28.0",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22.18"
+  },
   "scripts": {
     "typecheck": "pnpm -r typecheck",
     "lint": "biome check app",

@@ -21,7 +21,7 @@ const c = clock();
 let adminId: string;
 let storeId: string;
 let lzId: string;
-const identity = { tid: TENANT, oid: ADMIN_OID, amr: ["pwd", "mfa"] as string[] };
+const identity = { tid: TENANT, oid: ADMIN_OID, amr: ["pwd", "mfa"] as string[], email: "admin@example.test", forgeNonce: false };
 
 beforeAll(async () => {
   t = await createTestDb();
@@ -29,13 +29,14 @@ beforeAll(async () => {
   await oauth.issuer.keys.generate("RS256");
   await oauth.start(0, "localhost");
   oauth.service.on("beforeTokenSigning", (token) => {
-    Object.assign(token.payload, { tid: identity.tid, oid: identity.oid, amr: identity.amr });
+    Object.assign(token.payload, { tid: identity.tid, oid: identity.oid, amr: identity.amr, preferred_username: identity.email });
+    if (identity.forgeNonce && token.payload.nonce) token.payload.nonce = "forged";
   });
   const config = testConfig(t, { OIDC_ISSUER_OVERRIDE: oauth.issuer.url! });
   app = await buildApp({ config, dbs: t.dbs, mail, now: c.now });
   lzId = (await t.dbs.platform.selectFrom("company").select("id").where("code", "=", "LZ").executeTakeFirstOrThrow()).id;
-  adminId = await registerUser(t.dbs.platform, TENANT, { entraObjectId: ADMIN_OID, email: "admin@example.test", displayName: "Admin", jobTitle: null, locale: "en", roles: ["super_admin"], companyIds: [lzId] }, { userId: null });
-  storeId = await registerUser(t.dbs.platform, TENANT, { entraObjectId: STORE_OID, email: "store@example.test", displayName: "Store", jobTitle: "Store manager", locale: "ar", roles: ["store_manager"], companyIds: [lzId] }, { userId: null });
+  adminId = await registerUser(t.dbs.platform, TENANT, { entraObjectId: ADMIN_OID, email: "admin@example.test", displayName: "Admin", jobTitle: null, locale: "en", roles: ["super_admin"], companyIds: [lzId] }, { userId: null }, ["example.test"]);
+  storeId = await registerUser(t.dbs.platform, TENANT, { entraObjectId: STORE_OID, email: "store@example.test", displayName: "Store", jobTitle: "Store manager", locale: "ar", roles: ["store_manager"], companyIds: [lzId] }, { userId: null }, ["example.test"]);
 });
 afterAll(async () => {
   await app?.close();
@@ -58,7 +59,7 @@ const cookieHeader = (jar: Jar) => Object.entries(jar).map(([k, v]) => `${k}=${v
 
 /** Runs the browser part of the sign-in flow; returns the callback response. */
 async function signIn(jar: Jar, who: Partial<typeof identity> = {}) {
-  Object.assign(identity, { tid: TENANT, oid: ADMIN_OID, amr: ["pwd", "mfa"] }, who);
+  Object.assign(identity, { tid: TENANT, oid: ADMIN_OID, amr: ["pwd", "mfa"], email: "admin@example.test", forgeNonce: false }, who);
   const login = await app.inject({ method: "GET", url: "/auth/login", headers: { cookie: cookieHeader(jar) } });
   expect(login.statusCode).toBe(302);
   absorb(jar, login.headers["set-cookie"]);
@@ -88,7 +89,7 @@ describe("sign-in (PLT-01, PLT-02)", () => {
   it("a new device gets a pending session and an email code from erp@", async () => {
     const cb = await signIn(adminJar);
     expect(cb.statusCode).toBe(302);
-    expect(cb.headers.location).toBe(`${APP_URL}/device-check`);
+    expect(cb.headers.location).toBe(`${APP_URL}/device-check?status=sent`);
     expect(Object.keys(adminJar)).toContain("__Host-almiras-sid");
     const m = mail.last("admin@example.test");
     expect(m?.from).toBe("erp@almiras.com");
@@ -135,7 +136,7 @@ describe("sign-in (PLT-01, PLT-02)", () => {
   it("after 30 days the browser asks again", async () => {
     c.advance(31 * 24 * 3600_000);
     const cb = await signIn(adminJar);
-    expect(cb.headers.location).toBe(`${APP_URL}/device-check`);
+    expect(cb.headers.location).toBe(`${APP_URL}/device-check?status=sent`);
   });
 
   it("refuses an unregistered user, another tenant and a sign-in without MFA", async () => {
@@ -145,6 +146,53 @@ describe("sign-in (PLT-01, PLT-02)", () => {
     const denied = await t.dbs.platform.selectFrom("audit_log").select("details").where("action", "=", "auth.denied").execute();
     const reasons = denied.map((d) => (d.details as { reason: string }).reason);
     expect(reasons).toEqual(expect.arrayContaining(["user_not_registered", "wrong_tenant", "mfa_required"]));
+  });
+
+  it("refuses a token with the wrong nonce, and an account whose email no longer matches", async () => {
+    c.advance(60_000);
+    expect((await signIn({}, { forgeNonce: true })).statusCode).toBe(403);
+    expect((await signIn({}, { email: "someone@outside.test" })).statusCode).toBe(403);
+    const reasons = (await t.dbs.platform.selectFrom("audit_log").select("details").where("action", "=", "auth.denied").execute()).map((d) => (d.details as { reason: string }).reason);
+    expect(reasons).toEqual(expect.arrayContaining(["token_rejected", "email_mismatch"]));
+  });
+
+  it("a callback without the state cookie is refused and never reaches the audit chain", async () => {
+    const before = await t.dbs.platform.selectFrom("audit_log").select((eb) => eb.fn.countAll().as("n")).executeTakeFirstOrThrow();
+    const r = await app.inject({ method: "GET", url: "/auth/callback?code=x&state=y" });
+    expect(r.statusCode).toBe(403);
+    const after = await t.dbs.platform.selectFrom("audit_log").select((eb) => eb.fn.countAll().as("n")).executeTakeFirstOrThrow();
+    expect(after.n).toBe(before.n);
+  });
+
+  it("signing in again during the device check ends the first session; the new code works", async () => {
+    c.advance(120_000);
+    const jar: Jar = {};
+    await signIn(jar);
+    const first = jar["__Host-almiras-sid"];
+    const second = await signIn(jar); // within 30 seconds: no new code yet
+    expect(second.headers.location).toBe(`${APP_URL}/device-check?status=too_soon`);
+    const firstStill = await app.inject({ method: "GET", url: "/auth/session", headers: { cookie: `__Host-almiras-sid=${first}` } });
+    expect(firstStill.json().state).toBe("signed_out");
+    c.advance(31_000);
+    const send = await post(jar, "/auth/device-code/send", {}, await csrfOf(jar));
+    expect(send.statusCode).toBe(200);
+    const code = mail.last("admin@example.test")!.text.match(/\d{6}/)![0];
+    const ok = await post(jar, "/auth/device-code/verify", { code }, await csrfOf(jar));
+    expect(ok.statusCode).toBe(200);
+  });
+
+  it("a session waiting for the device code ends after 15 minutes", async () => {
+    c.advance(120_000);
+    const jar: Jar = {};
+    await signIn(jar, { oid: STORE_OID, email: "store@example.test" });
+    c.advance(16 * 60_000);
+    const s = await app.inject({ method: "GET", url: "/auth/session", headers: { cookie: cookieHeader(jar) } });
+    expect(s.json().state).toBe("signed_out");
+  });
+
+  it("a malformed Referer is refused as a bad origin, not an error", async () => {
+    const r = await app.inject({ method: "POST", url: "/auth/logout", headers: { referer: "::not a url::" } });
+    expect(r.statusCode).toBe(403);
   });
 
   it("refuses a callback with a forged state", async () => {
@@ -196,7 +244,7 @@ describe("administration (PLT-04)", () => {
 
   it("a non-admin cannot use administration", async () => {
     const jar: Jar = {};
-    await signIn(jar, { oid: STORE_OID });
+    await signIn(jar, { oid: STORE_OID, email: "store@example.test" });
     const code = mail.last("store@example.test")!.text.match(/\d{6}/)![0];
     const r = await post(jar, "/auth/device-code/verify", { code }, await csrfOf(jar));
     absorb(jar, r.headers["set-cookie"]);
@@ -209,6 +257,16 @@ describe("administration (PLT-04)", () => {
     expect((await post(adminJar, `/api/platform/users/${storeId}/deactivate`, {}, csrf)).statusCode).toBe(200);
     const me = await app.inject({ method: "GET", url: "/api/me", headers: { cookie: cookieHeader(jar) } });
     expect(me.statusCode).toBe(401);
+  });
+
+  it("an invalid id is a 400, never a database error", async () => {
+    expect((await post(adminJar, "/api/platform/users/not-a-uuid/deactivate", {}, csrf)).statusCode).toBe(400);
+  });
+
+  it("refuses to register an email outside the group's domains", async () => {
+    const r = await post(adminJar, "/api/platform/users", { entraObjectId: "dddddddd-dddd-4ddd-8ddd-dddddddddddd", email: "x@gmail.com", displayName: "X", roles: ["viewer"], companyIds: [lzId] }, csrf);
+    expect(r.statusCode).toBe(400);
+    expect(r.json().error).toBe("email_domain");
   });
 
   it("the audit chain is intact after all of this", async () => {
@@ -227,5 +285,16 @@ describe("hardening", () => {
   });
   it("is ready when the three databases answer", async () => {
     expect((await app.inject({ method: "GET", url: "/ready" })).json()).toEqual({ status: "ready" });
+  });
+});
+
+describe("rate limits (SEC-03)", () => {
+  it("limits sign-in attempts per IP", async () => {
+    let limited = false;
+    for (let i = 0; i < 40 && !limited; i++) {
+      const r = await app.inject({ method: "GET", url: "/auth/login" });
+      limited = r.statusCode === 429;
+    }
+    expect(limited).toBe(true);
   });
 });

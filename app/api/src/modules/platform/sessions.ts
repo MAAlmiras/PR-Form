@@ -7,7 +7,7 @@ import type { Kysely } from "kysely";
 import { hmac, randomToken, sha256 } from "../../shared/crypto.js";
 import type { PlatformDb } from "../../shared/db.js";
 
-export const SESSION_RULES = { idleHours: 8, absoluteHours: 12, deviceDays: 30, touchSeconds: 60 } as const;
+export const SESSION_RULES = { idleHours: 8, absoluteHours: 12, pendingMinutes: 15, deviceDays: 30, touchSeconds: 60 } as const;
 export const SESSION_COOKIE = "__Host-almiras-sid";
 export const DEVICE_COOKIE = "__Host-almiras-dev";
 export const OIDC_COOKIE = "__Host-almiras-oidc";
@@ -34,7 +34,8 @@ export async function createSession(
       state: p.state,
       created_at: p.now,
       last_seen_at: p.now,
-      absolute_expires_at: new Date(p.now.getTime() + SESSION_RULES.absoluteHours * H),
+      // A session waiting for the device code lives 15 minutes only (B1A-SEC-08).
+      absolute_expires_at: new Date(p.now.getTime() + (p.state === "active" ? SESSION_RULES.absoluteHours * H : SESSION_RULES.pendingMinutes * 60_000)),
       revoked_at: null,
       ip: p.ip,
       user_agent: p.userAgent?.slice(0, 300) ?? null,

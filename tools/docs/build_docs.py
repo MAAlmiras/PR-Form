@@ -19,6 +19,7 @@ import stakeholders_content as S
 import reviews_content as RV
 import plan_content as PL
 import review_plan_content as RP
+import review_build_1a_content as RB1A
 from render_bpmn import render
 from shared import B, L, ROOT, esc, page, rid, table
 
@@ -357,12 +358,26 @@ def build_plan_review() -> str:
                 f'<div class="en prd-body" lang="en">{en}</div><div class="ar prd-body" lang="ar" dir="rtl">{rid(ar)}</div>', extra_head=extra)
 
 
+def build_review_1a() -> str:
+    import markdown
+    md = lambda s: markdown.markdown(s, extensions=["tables"])
+    en = md(RB1A.OUTCOME) + "<h2>Senior full-stack engineer</h2>" + md(RB1A.ENGINEER) + "<h2>Cybersecurity auditor</h2>" + md(RB1A.SECURITY)
+    ar = md(RB1A.OUTCOME_AR) + "<h2>المهندس الأول</h2>" + md(RB1A.ENGINEER_AR) + "<h2>مدقق الأمن السيبراني</h2>" + md(RB1A.SECURITY_AR)
+    extra = "<style>.prd-body table{display:block;overflow-x:auto}.prd-body h2{margin-top:44px}</style>"
+    return page("review-build-1a.html", RB1A.TITLE,
+                ("Phase review of build phase 1A (foundation) by the senior full-stack engineer and the cybersecurity auditor, and what was done about each finding.",
+                 "مراجعة مرحلة البناء 1A (الأساس) من المهندس الأول ومدقق الأمن السيبراني، وما عُمل في كل ملاحظة."),
+                [("Status", "الحالة", L("Passed, findings applied", "اجتازت، وطُبّقت الملاحظات")), ("Date", "التاريخ", L(*RB1A.DATE))],
+                f'<div class="en prd-body" lang="en">{en}</div><div class="ar prd-body" lang="ar" dir="rtl">{rid(ar)}</div>', extra_head=extra)
+
+
 def main() -> None:
     (DOCS / "concept.html").write_text(build_concept())
     (DOCS / "prd.html").write_text(build_prd())
     (DOCS / "review-prd-v0.1.html").write_text(build_review())
     (DOCS / "plan-phase1.html").write_text(build_plan())
     (DOCS / "review-plan-gate.html").write_text(build_plan_review())
+    (DOCS / "review-build-1a.html").write_text(build_review_1a())
     (DOCS / "stakeholders.html").write_text(build_stakeholders())
     (DOCS / "process-procurement.html").write_text(build_process())
     print("Built docs/concept.html, docs/prd.html, docs/plan-phase1.html, docs/process-procurement.html, docs/stakeholders.html and docs/bpmn/*.bpmn")

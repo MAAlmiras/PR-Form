@@ -28,7 +28,7 @@ export interface UserContext {
 export async function findUserByEntra(db: Kysely<PlatformDb>, tenantId: string, objectId: string) {
   return db
     .selectFrom("app_user")
-    .select(["id", "active"])
+    .select(["id", "active", "email"])
     .where("entra_tenant_id", "=", tenantId)
     .where("entra_object_id", "=", objectId)
     .executeTakeFirst();
@@ -63,7 +63,15 @@ interface Actor {
   userAgent?: string | null;
 }
 
-export async function registerUser(db: Kysely<PlatformDb>, tenantId: string, body: RegisterUserBody, actor: Actor): Promise<string> {
+export async function registerUser(
+  db: Kysely<PlatformDb>,
+  tenantId: string,
+  body: RegisterUserBody,
+  actor: Actor,
+  allowedDomains: string[],
+): Promise<string> {
+  const domain = body.email.toLowerCase().split("@")[1] ?? "";
+  if (!allowedDomains.includes(domain)) throw new DomainError("email_domain", "The email must be in one of the group's domains.");
   return db.transaction().execute(async (trx) => {
     const exists = await trx
       .selectFrom("app_user")

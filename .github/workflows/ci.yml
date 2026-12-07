@@ -1,4 +1,5 @@
 name: CI
+# Actions are pinned to commit SHAs (B1A-SEC-11); the tag is in the comment.
 on:
   push:
     branches: ["**"]
@@ -19,26 +20,58 @@ jobs:
     env:
       TEST_ADMIN_DATABASE_URL: postgres://postgres:ci-only-password@localhost:5432/postgres
     steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda # v4.1.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - run: pnpm audit --prod --audit-level high
       - run: pnpm lint
       - run: pnpm typecheck
       - run: pnpm test
-      - run: pnpm audit --prod --audit-level high
       - run: pnpm --filter @almiras/api build
+      - name: Compiled migration job runs on an empty server
+        working-directory: app/api
+        env:
+          ADMIN_DATABASE_URL: postgres://postgres:ci-only-password@localhost:5432/postgres
+          DB_PREFIX: ci_
+          PLATFORM_OWNER_PASSWORD: ci-owner-platform-pw
+          PLATFORM_APP_PASSWORD: ci-app-platform-pw-x
+          PROCUREMENT_OWNER_PASSWORD: ci-owner-procurement-pw
+          PROCUREMENT_APP_PASSWORD: ci-app-procurement-pw
+          STORE_OWNER_PASSWORD: ci-owner-store-pw-xx
+          STORE_APP_PASSWORD: ci-app-store-pw-xxxx
+          MIGRATION_DATABASE_URL_PLATFORM: postgres://ci_platform_owner:ci-owner-platform-pw@localhost:5432/ci_platform
+          MIGRATION_DATABASE_URL_PROCUREMENT: postgres://ci_procurement_owner:ci-owner-procurement-pw@localhost:5432/ci_procurement
+          MIGRATION_DATABASE_URL_STORE: postgres://ci_store_owner:ci-owner-store-pw-xx@localhost:5432/ci_store
+        run: |
+          pnpm bootstrap-db:dist
+          pnpm migrate:dist
+          pnpm migrate:dist
+
   secrets:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           fetch-depth: 0
-      - uses: gitleaks/gitleaks-action@v2
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: gitleaks (CLI, no licence needed)
+        run: |
+          curl -sSfL -o gitleaks.tgz https://github.com/gitleaks/gitleaks/releases/download/v8.28.0/gitleaks_8.28.0_linux_x64.tar.gz
+          tar -xzf gitleaks.tgz gitleaks
+          ./gitleaks git --redact --exit-code 1 .
+
+  codeql:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: github/codeql-action/init@51f77329afa6477de8c49fc9c7046c15b9a4e79d # v3.29.5
+        with:
+          languages: javascript-typescript
+          queries: security-extended
+      - uses: github/codeql-action/analyze@51f77329afa6477de8c49fc9c7046c15b9a4e79d # v3.29.5

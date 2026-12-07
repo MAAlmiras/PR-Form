@@ -13,9 +13,12 @@ const bool = z.enum(["true", "false"]).transform((v) => v === "true");
 
 const Schema = z.object({
   NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
+  /** Where this runs. Staging and production get the same guards (SEC-12, B1A-SEC-06). */
+  APP_ENV: z.enum(["local", "test", "staging", "production"]).default("local"),
   APP_BASE_URL: z.url(),
   PORT: z.coerce.number().int().default(3000),
-  TRUST_PROXY: bool.default(false),
+  /** Number of proxy hops to trust for the client IP (Railway: 1). Never "trust everything" (B1A-SEC-05). */
+  TRUST_PROXY_HOPS: z.coerce.number().int().min(0).max(3).default(0),
   LOG_LEVEL: z.enum(["fatal", "error", "warn", "info", "debug", "trace", "silent"]).default("info"),
 
   DATABASE_URL_PLATFORM: z.string().min(1),
@@ -35,6 +38,11 @@ const Schema = z.object({
   OIDC_ISSUER_OVERRIDE: z.url().optional(),
 
   MAIL_TRANSPORT: z.enum(["memory", "dev-file", "graph"]).default("dev-file"),
+  /** Users may only be registered with an email in these domains (B1A-SEC-04), e.g. "almiras.com". */
+  ALLOWED_EMAIL_DOMAINS: z
+    .string()
+    .transform((s) => s.split(",").map((x) => x.trim().toLowerCase()).filter(Boolean))
+    .refine((l) => l.length > 0, "at least one domain"),
 });
 
 export type Config = z.infer<typeof Schema>;
@@ -46,10 +54,12 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
     throw new Error(`Invalid configuration: ${names}`);
   }
   const c = parsed.data;
-  if (c.NODE_ENV === "production") {
-    if (c.OIDC_ISSUER_OVERRIDE) throw new Error("OIDC_ISSUER_OVERRIDE is not allowed in production");
-    if (c.MAIL_TRANSPORT !== "graph") throw new Error("MAIL_TRANSPORT must be graph in production");
-    if (!c.APP_BASE_URL.startsWith("https://")) throw new Error("APP_BASE_URL must be https in production");
+  const deployed = c.NODE_ENV === "production" || c.APP_ENV === "staging" || c.APP_ENV === "production";
+  if (deployed) {
+    if (c.OIDC_ISSUER_OVERRIDE) throw new Error("OIDC_ISSUER_OVERRIDE is not allowed on staging or production");
+    if (c.MAIL_TRANSPORT !== "graph") throw new Error("MAIL_TRANSPORT must be graph on staging and production");
+    if (!c.ENTRA_REQUIRE_MFA) throw new Error("ENTRA_REQUIRE_MFA must be true on staging and production");
+    if (!c.APP_BASE_URL.startsWith("https://")) throw new Error("APP_BASE_URL must be https on staging and production");
   }
   return c;
 }

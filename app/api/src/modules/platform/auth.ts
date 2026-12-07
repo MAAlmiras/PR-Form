@@ -46,6 +46,18 @@ declare module "fastify" {
 }
 
 const cookieBase = { path: "/", httpOnly: true, secure: true, sameSite: "lax" as const };
+/** Per-IP limits (B1A-SEC-01). */
+const AUTH_LIMIT = { rateLimit: { max: 30, timeWindow: "1 minute" } };
+const CODE_LIMIT = { rateLimit: { max: 10, timeWindow: "1 minute" } };
+
+function originOf(value: string | undefined): string | undefined {
+  if (!value) return undefined;
+  try {
+    return new URL(value).origin;
+  } catch {
+    return "invalid";
+  }
+}
 
 export async function mailboxes(dbs: Databases): Promise<{ erp: string; pr: string; store: string }> {
   const row = await dbs.platform.selectFrom("platform_setting").select("value").where("key", "=", "mailboxes").orderBy("version", "desc").limit(1).executeTakeFirstOrThrow();
@@ -68,7 +80,7 @@ export function registerAuthHooks(app: FastifyInstance, deps: PlatformDeps): voi
     req.user = s?.state === "active" ? await loadUser(deps.dbs.platform, s.userId) : null;
 
     if (["GET", "HEAD", "OPTIONS"].includes(req.method)) return;
-    const reqOrigin = req.headers.origin ?? (req.headers.referer ? new URL(req.headers.referer).origin : undefined);
+    const reqOrigin = req.headers.origin ?? originOf(req.headers.referer);
     if (reqOrigin !== origin) return reply.code(403).send({ error: "bad_origin", message: "Request origin not allowed." });
     if (s) {
       const sent = req.headers["x-csrf-token"];
@@ -103,17 +115,22 @@ export function registerAuthRoutes(app: FastifyInstance, deps: PlatformDeps): vo
     return oidcConfig;
   };
 
-  const sendDeviceCode = async (userId: string, idHash: Buffer) => {
+  const sendDeviceCode = async (userId: string, idHash: Buffer, log: FastifyRequest["log"]) => {
     const now = deps.now();
     const res = await issueCode(dbs.platform, { userId, purpose: "device", binding: bindingHash(userId, "device", { session: idHash.toString("hex") }), peppers: config.CODE_PEPPERS, now });
     if (!res.ok) return res;
-    const user = await dbs.platform.selectFrom("app_user").select("email").where("id", "=", userId).executeTakeFirstOrThrow();
-    const { erp } = await mailboxes(dbs);
-    await deps.mail.send({ from: erp, to: user.email, ...codeEmail("device", res.code, CODE_RULES.ttlMinutes), sensitive: true });
+    try {
+      const user = await dbs.platform.selectFrom("app_user").select("email").where("id", "=", userId).executeTakeFirstOrThrow();
+      const { erp } = await mailboxes(dbs);
+      await deps.mail.send({ from: erp, to: user.email, ...codeEmail("device", res.code, CODE_RULES.ttlMinutes), sensitive: true });
+    } catch (e) {
+      log.error({ err: (e as Error).message }, "device code email failed");
+      return { ok: false as const, reason: "mail_failed" as const, retryAt: now };
+    }
     return { ok: true as const, expiresAt: res.expiresAt };
   };
 
-  app.get("/auth/login", async (_req, reply) => {
+  app.get("/auth/login", { config: AUTH_LIMIT }, async (_req, reply) => {
     const c = await getOidc();
     const verifier = oidc.randomPKCECodeVerifier();
     const state = oidc.randomState();
@@ -132,15 +149,22 @@ export function registerAuthRoutes(app: FastifyInstance, deps: PlatformDeps): vo
     return reply.redirect(url.href);
   });
 
-  app.get("/auth/callback", async (req, reply) => {
+  app.get("/auth/callback", { config: AUTH_LIMIT }, async (req, reply) => {
     const pending = unsignValue<{ verifier: string; state: string; nonce: string }>(config.SESSION_SECRETS, req.cookies[OIDC_COOKIE], deps.now().getTime());
-    reply.clearCookie(OIDC_COOKIE, { path: "/" });
+    reply.clearCookie(OIDC_COOKIE, cookieBase);
     const { ip, userAgent } = clientInfo(req);
+    // Any session this browser already had ends here; a new one starts below (B1A-SEC-08).
+    if (req.session) await revokeSession(dbs.platform, req.session.idHash, deps.now());
+    reply.clearCookie(SESSION_COOKIE, cookieBase);
     const deny = async (reason: string, details: Record<string, unknown> = {}) => {
       await auditNow(dbs.platform, { action: "auth.denied", entityType: "session", details: { reason, ...details }, ip, userAgent });
       return reply.code(403).send({ error: "no_access", message: "No access. Contact your administrator." });
     };
-    if (!pending) return deny("missing_state");
+    if (!pending) {
+      // Not written to the audit chain: anyone can call this URL, and the chain must not be floodable.
+      req.log.warn({ reason: "missing_state" }, "auth.denied");
+      return reply.code(403).send({ error: "no_access", message: "No access. Contact your administrator." });
+    }
 
     let claims: oidc.IDToken | undefined;
     try {
@@ -167,16 +191,20 @@ export function registerAuthRoutes(app: FastifyInstance, deps: PlatformDeps): vo
 
     const user = await findUserByEntra(dbs.platform, tid, oid);
     if (!user?.active) return deny(user ? "user_inactive" : "user_not_registered", { oid });
+    // The account must still be the one the admin registered: codes go to the stored email (B1A-SEC-04).
+    const claimed = String(claims.email ?? claims.preferred_username ?? "").toLowerCase();
+    if (!claimed || claimed !== user.email.toLowerCase()) return deny("email_mismatch", { oid });
 
     const now = deps.now();
     const trusted = await isTrustedDevice(dbs.platform, { userId: user.id, token: req.cookies[DEVICE_COOKIE], secrets: config.DEVICE_SECRETS, now });
     const token = await createSession(dbs.platform, { userId: user.id, state: trusted ? "active" : "pending_device", amr, ip, userAgent, now });
-    reply.setCookie(SESSION_COOKIE, token, { ...cookieBase, maxAge: SESSION_RULES.absoluteHours * 3600 });
+    reply.setCookie(SESSION_COOKIE, token, { ...cookieBase, maxAge: trusted ? SESSION_RULES.absoluteHours * 3600 : SESSION_RULES.pendingMinutes * 60 });
     await auditNow(dbs.platform, { action: trusted ? "auth.signin" : "auth.signin.device_check", entityType: "user", entityId: user.id, actorUserId: user.id, ip, userAgent });
     if (!trusted) {
       const s = await getSession(dbs.platform, token, now);
-      if (s) await sendDeviceCode(user.id, s.idHash);
-      return reply.redirect(`${config.APP_BASE_URL}/device-check`);
+      const sent = s ? await sendDeviceCode(user.id, s.idHash, req.log) : null;
+      const status = sent?.ok ? "sent" : (sent?.reason ?? "failed");
+      return reply.redirect(`${config.APP_BASE_URL}/device-check?status=${status}`);
     }
     return reply.redirect(`${config.APP_BASE_URL}/`);
   });
@@ -187,38 +215,45 @@ export function registerAuthRoutes(app: FastifyInstance, deps: PlatformDeps): vo
     return { state: req.session.state, csrfToken: csrfToken(config.SESSION_SECRETS[0]!, req.session.idHash) };
   });
 
-  app.post("/auth/device-code/send", async (req, reply) => {
+  app.post("/auth/device-code/send", { config: CODE_LIMIT }, async (req, reply) => {
     const s = req.session;
     if (!s || s.state !== "pending_device") return reply.code(409).send({ error: "no_pending_session", message: "Nothing to confirm." });
-    const res = await sendDeviceCode(s.userId, s.idHash);
+    const res = await sendDeviceCode(s.userId, s.idHash, req.log);
+    if (!res.ok && res.reason === "mail_failed") return reply.code(503).send({ error: "mail_failed", message: "The code could not be sent. Try again shortly." });
     if (!res.ok) return reply.code(429).send({ error: res.reason, message: "Please wait before asking for another code.", retryAt: res.retryAt.toISOString() });
     return { sent: true, expiresAt: res.expiresAt.toISOString() };
   });
 
-  app.post("/auth/device-code/verify", async (req, reply) => {
+  app.post("/auth/device-code/verify", { config: CODE_LIMIT }, async (req, reply) => {
     const s = req.session;
     if (!s || s.state !== "pending_device") return reply.code(409).send({ error: "no_pending_session", message: "Nothing to confirm." });
     const body = DeviceCodeBody.safeParse(req.body);
     if (!body.success) return reply.code(400).send({ error: "bad_code", message: "Enter the 6-digit code." });
     const now = deps.now();
     const { ip, userAgent } = clientInfo(req);
-    const res = await verifyCode(dbs.platform, {
-      userId: s.userId,
-      purpose: "device",
-      binding: bindingHash(s.userId, "device", { session: s.idHash.toString("hex") }),
-      code: body.data.code,
-      peppers: config.CODE_PEPPERS,
-      now,
+    const outcome = await dbs.platform.transaction().execute(async (trx) => {
+      const res = await verifyCode(trx, {
+        userId: s.userId,
+        purpose: "device",
+        binding: bindingHash(s.userId, "device", { session: s.idHash.toString("hex") }),
+        code: body.data.code,
+        peppers: config.CODE_PEPPERS,
+        now,
+      });
+      if (!res.ok) return { res } as const;
+      // Rotate: the pending session ends and a new active one starts (SEC2-06), all or nothing.
+      await revokeSession(trx, s.idHash, now);
+      const token = await createSession(trx, { userId: s.userId, state: "active", amr: s.amr, ip, userAgent, now });
+      const device = await trustDevice(trx, { userId: s.userId, secrets: config.DEVICE_SECRETS, userAgent, now });
+      return { res, token, device } as const;
     });
+    const res = outcome.res;
     if (!res.ok) {
       await auditNow(dbs.platform, { action: "auth.device_code.failed", entityType: "user", entityId: s.userId, actorUserId: s.userId, details: { reason: res.reason }, ip, userAgent });
       const status = res.reason === "locked" ? 423 : 400;
       return reply.code(status).send({ error: res.reason, message: "The code is not valid.", ...(res.retryAt ? { retryAt: res.retryAt.toISOString() } : {}) });
     }
-    // Rotate: the pending session ends and a new active one starts (SEC2-06).
-    await revokeSession(dbs.platform, s.idHash, now);
-    const token = await createSession(dbs.platform, { userId: s.userId, state: "active", amr: s.amr, ip, userAgent, now });
-    const device = await trustDevice(dbs.platform, { userId: s.userId, secrets: config.DEVICE_SECRETS, userAgent, now });
+    const { token, device } = outcome as { token: string; device: string };
     reply.setCookie(SESSION_COOKIE, token, { ...cookieBase, maxAge: SESSION_RULES.absoluteHours * 3600 });
     reply.setCookie(DEVICE_COOKIE, device, { ...cookieBase, maxAge: SESSION_RULES.deviceDays * 86400 });
     await auditNow(dbs.platform, { action: "auth.device_trusted", entityType: "user", entityId: s.userId, actorUserId: s.userId, ip, userAgent });
@@ -231,7 +266,7 @@ export function registerAuthRoutes(app: FastifyInstance, deps: PlatformDeps): vo
       const { ip, userAgent } = clientInfo(req);
       await auditNow(dbs.platform, { action: "auth.signout", entityType: "user", entityId: req.session.userId, actorUserId: req.session.userId, ip, userAgent });
     }
-    reply.clearCookie(SESSION_COOKIE, { path: "/" });
+    reply.clearCookie(SESSION_COOKIE, cookieBase);
     return { state: "signed_out" };
   });
 

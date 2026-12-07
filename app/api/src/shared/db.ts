@@ -31,6 +31,8 @@ export interface OutboxTable {
   attempts: Generated<number>;
   last_error: string | null;
   delivered_at: Date | null;
+  locked_until: Date | null;
+  aggregate_key: string | null;
 }
 export interface InboxTable {
   consumer: string;

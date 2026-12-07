@@ -60,6 +60,8 @@ export function testConfig(t: TestDb, extra: Record<string, string> = {}): Confi
     ENTRA_CLIENT_SECRET: "test-secret",
     ENTRA_REDIRECT_URI: `${APP_URL}/auth/callback`,
     MAIL_TRANSPORT: "memory",
+    APP_ENV: "test",
+    ALLOWED_EMAIL_DOMAINS: "example.test",
     ...extra,
   });
 }

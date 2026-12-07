@@ -61,3 +61,36 @@ export const BusinessEventEnvelope = z.object({
   payload: z.record(z.string(), z.unknown()),
 });
 export type BusinessEventEnvelope = z.infer<typeof BusinessEventEnvelope>;
+
+const Colour = z.string().regex(/^#[0-9a-f]{6}$/);
+
+/** Change to a company's settings: a new version with the given fields changed (PLT-03). */
+export const CompanySettingsChange = z
+  .object({
+    legalNameEn: z.string().min(1).max(300),
+    legalNameAr: z.string().min(1).max(300),
+    crNumber: z.string().regex(/^\d{10}$/).nullable(),
+    addressEn: z.string().max(500).nullable(),
+    addressAr: z.string().max(500).nullable(),
+    colorPrimary: Colour,
+    colorAccent: Colour,
+    colorTint: Colour,
+    colorTextAccent: Colour,
+    documentFont: z.string().min(1).max(100),
+    procurementEnabled: z.boolean(),
+  })
+  .partial()
+  .refine((o) => Object.keys(o).length > 0, "nothing to change");
+export type CompanySettingsChange = z.infer<typeof CompanySettingsChange>;
+
+/** Function mailboxes (D-103). */
+export const Mailboxes = z.object({ erp: z.email(), pr: z.email(), store: z.email() });
+export type Mailboxes = z.infer<typeof Mailboxes>;
+
+export const NewDepartment = z.object({ companyId: z.uuid(), nameEn: z.string().min(1).max(200), nameAr: z.string().min(1).max(200) });
+export const NewProject = z.object({
+  companyId: z.uuid(),
+  number: z.string().min(1).max(50),
+  nameEn: z.string().min(1).max(200),
+  nameAr: z.string().min(1).max(200),
+});

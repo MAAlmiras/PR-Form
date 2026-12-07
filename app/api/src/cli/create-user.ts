@@ -18,6 +18,7 @@ const id = await registerUser(
   config.ENTRA_TENANT_ID,
   { entraObjectId: oid, email, displayName: name, jobTitle: null, locale: "ar", roles: ["super_admin"], companyIds },
   { userId: null, ip: null, userAgent: "cli" },
+  config.ALLOWED_EMAIL_DOMAINS,
 );
 console.log(`super admin registered: ${id}`);
 await closeDatabases(dbs);

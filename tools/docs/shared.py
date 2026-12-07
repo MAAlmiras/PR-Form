@@ -130,6 +130,7 @@ DOCS = [
     ("review-prd-v0.1.html", "PRD review", "مراجعة الوثيقة"),
     ("plan-phase1.html", "Implementation plan", "خطة التنفيذ"),
     ("review-plan-gate.html", "Plan gate review", "مراجعة بوابة الخطة"),
+    ("review-build-1a.html", "Build 1A review", "مراجعة البناء 1A"),
     ("process-procurement.html", "Process maps", "مخططات الإجراءات"),
     ("stakeholders.html", "Stakeholders", "أصحاب العلاقة"),
 ]

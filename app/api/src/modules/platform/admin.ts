@@ -1,5 +1,6 @@
 /** Administration routes for the super admin (PLT-03, PLT-04, PLT-12), and company lists scoped by user (SEC-02). */
 import { RegisterUserBody, SetRolesBody } from "@almiras/contracts";
+import { z } from "zod";
 import type { FastifyInstance, FastifyReply, FastifyRequest } from "fastify";
 import { verifyAuditChain } from "../../shared/audit.js";
 import { type PlatformDeps, requireUser } from "./auth.js";
@@ -7,6 +8,18 @@ import { DomainError, deactivateUser, registerUser, setRoles } from "./users.js"
 
 function actor(req: FastifyRequest) {
   return { userId: req.user!.id, ip: req.ip ?? null, userAgent: req.headers["user-agent"]?.slice(0, 300) ?? null };
+}
+
+const IdParam = z.object({ id: z.uuid() });
+
+/** Validates :id before any query, so a bad id is a 400 and never a database error. */
+export function idOf(req: FastifyRequest, reply: FastifyReply): string | null {
+  const p = IdParam.safeParse(req.params);
+  if (!p.success) {
+    reply.code(400).send({ error: "invalid_id", message: "Invalid id." });
+    return null;
+  }
+  return p.data.id;
 }
 
 export function handleDomainError(e: unknown, reply: FastifyReply) {
@@ -45,7 +58,7 @@ export function registerAdminRoutes(app: FastifyInstance, deps: PlatformDeps): v
     const body = RegisterUserBody.safeParse(req.body);
     if (!body.success) return reply.code(400).send({ error: "invalid", message: body.error.issues.map((i) => i.message).join("; ") });
     try {
-      const id = await registerUser(db, deps.config.ENTRA_TENANT_ID, body.data, actor(req));
+      const id = await registerUser(db, deps.config.ENTRA_TENANT_ID, body.data, actor(req), deps.config.ALLOWED_EMAIL_DOMAINS);
       return reply.code(201).send({ id });
     } catch (e) {
       return handleDomainError(e, reply);
@@ -53,10 +66,12 @@ export function registerAdminRoutes(app: FastifyInstance, deps: PlatformDeps): v
   });
 
   app.put<{ Params: { id: string } }>("/api/platform/users/:id/roles", { preHandler: requireUser("super_admin") }, async (req, reply) => {
+    const id = idOf(req, reply);
+    if (!id) return reply;
     const body = SetRolesBody.safeParse(req.body);
     if (!body.success) return reply.code(400).send({ error: "invalid", message: "Give at least one valid role." });
     try {
-      await setRoles(db, req.params.id, body.data.roles, actor(req), deps.now());
+      await setRoles(db, id, body.data.roles, actor(req), deps.now());
       return { ok: true };
     } catch (e) {
       return handleDomainError(e, reply);
@@ -64,8 +79,10 @@ export function registerAdminRoutes(app: FastifyInstance, deps: PlatformDeps): v
   });
 
   app.post<{ Params: { id: string } }>("/api/platform/users/:id/deactivate", { preHandler: requireUser("super_admin") }, async (req, reply) => {
+    const id = idOf(req, reply);
+    if (!id) return reply;
     try {
-      await deactivateUser(db, req.params.id, actor(req), deps.now());
+      await deactivateUser(db, id, actor(req), deps.now());
       return { ok: true };
     } catch (e) {
       return handleDomainError(e, reply);
