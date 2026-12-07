@@ -11,7 +11,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useLang } from "@/i18n/lang";
 import type { MessageKey } from "@/i18n/messages";
-import { getJson, postJson, sessionState } from "@/lib/api";
+import { getJson, postJson, type SessionInfo, sessionInfo } from "@/lib/api";
 
 type State = "loading" | "signed_out" | "pending_device" | "active";
 
@@ -33,6 +33,79 @@ function Shell({ children }: { children: ReactNode }) {
       </header>
       <main className="mx-auto max-w-md px-4 py-10">{children}</main>
     </div>
+  );
+}
+
+/** Stand-in sign-in until Microsoft 365 is connected (D-108). The API refuses it in production. */
+function DevSignIn() {
+  const { t } = useLang();
+  const [email, setEmail] = useState("");
+  const [passphrase, setPassphrase] = useState("");
+  const [error, setError] = useState(false);
+  const submit = async (e: FormEvent) => {
+    e.preventDefault();
+    const r = await postJson<{ location?: string }>("/auth/dev/sign-in", { email, passphrase });
+    if (r.status === 200 && r.body.location) location.assign(r.body.location);
+    else setError(true);
+  };
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle className="text-2xl">{t("signInTitle")}</CardTitle>
+        <CardDescription className="rounded-md bg-secondary p-3 text-secondary-foreground">{t("devBanner")}</CardDescription>
+      </CardHeader>
+      <CardContent>
+        <form onSubmit={submit} className="grid gap-4">
+          <div className="grid gap-2">
+            <Label htmlFor="email">{t("devEmail")}</Label>
+            <Input id="email" type="email" dir="ltr" autoComplete="username" className="min-h-11" value={email} onChange={(e) => setEmail(e.target.value)} required />
+          </div>
+          <div className="grid gap-2">
+            <Label htmlFor="pass">{t("devPassphrase")}</Label>
+            <Input id="pass" type="password" dir="ltr" autoComplete="current-password" className="min-h-11" value={passphrase} onChange={(e) => setPassphrase(e.target.value)} required />
+          </div>
+          {error && <output className="block text-sm text-destructive">{t("errorGeneric")}</output>}
+          <Button type="submit" className={tap}>
+            <LogIn aria-hidden="true" className="rtl:-scale-x-100" />
+            {t("devSignIn")}
+          </Button>
+        </form>
+      </CardContent>
+    </Card>
+  );
+}
+
+/** The signed-in user's own messages while mail stays in the in-app outbox (D-108). */
+function TestMailbox() {
+  const { t } = useLang();
+  const [mail, setMail] = useState<{ id: string; subject: string; body: string; created_at: string }[] | null>(null);
+  useEffect(() => {
+    const load = () => getJson<typeof mail>("/api/dev/mailbox").then(setMail, () => setMail([]));
+    load();
+    const id = setInterval(load, 5000);
+    return () => clearInterval(id);
+  }, []);
+  return (
+    <Card className="mt-6">
+      <CardHeader>
+        <CardTitle className="text-lg">{t("mailboxTitle")}</CardTitle>
+        <CardDescription>{t("mailboxLead")}</CardDescription>
+      </CardHeader>
+      <CardContent>
+        {!mail?.length ? (
+          <p className="text-sm text-muted-foreground">{t("mailboxEmpty")}</p>
+        ) : (
+          <ul className="grid gap-3">
+            {mail.map((m) => (
+              <li key={m.id} className="rounded-md border p-3 text-sm">
+                <p className="font-semibold">{m.subject}</p>
+                <pre className="mt-1 whitespace-pre-wrap font-sans">{m.body}</pre>
+              </li>
+            ))}
+          </ul>
+        )}
+      </CardContent>
+    </Card>
   );
 }
 
@@ -175,17 +248,25 @@ function Home({ onSignOut }: { onSignOut: () => void }) {
 
 export function App() {
   const [state, setState] = useState<State>("loading");
+  const [info, setInfo] = useState<SessionInfo | null>(null);
   const refresh = useCallback(() => {
-    sessionState().then(setState, () => setState("signed_out"));
+    sessionInfo().then(
+      (i) => {
+        setInfo(i);
+        setState(i.state);
+      },
+      () => setState("signed_out"),
+    );
   }, []);
   useEffect(() => refresh(), [refresh]);
   const { t } = useLang();
   return (
     <Shell>
       {state === "loading" && <p>{t("loading")}</p>}
-      {state === "signed_out" && <SignIn />}
+      {state === "signed_out" && (info?.provider === "dev" ? <DevSignIn /> : <SignIn />)}
       {state === "pending_device" && <DeviceCheck onDone={refresh} />}
       {state === "active" && <Home onSignOut={refresh} />}
+      {info?.mailOutbox && (state === "pending_device" || state === "active") && <TestMailbox />}
     </Shell>
   );
 }

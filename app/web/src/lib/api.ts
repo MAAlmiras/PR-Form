@@ -4,11 +4,23 @@
  */
 let csrf: string | null = null;
 
-export async function sessionState(): Promise<"signed_out" | "pending_device" | "active"> {
+export interface SessionInfo {
+  state: "signed_out" | "pending_device" | "active";
+  /** Which sign-in adapter runs: Microsoft 365, or the stand-in until it is connected (D-108). */
+  provider: "entra" | "dev";
+  /** Mail is kept in the in-app outbox (staging stand-in) and read in the test mailbox. */
+  mailOutbox: boolean;
+}
+
+export async function sessionInfo(): Promise<SessionInfo> {
   const r = await fetch("/auth/session", { credentials: "same-origin" });
-  const body = (await r.json()) as { state: "signed_out" | "pending_device" | "active"; csrfToken?: string };
+  const body = (await r.json()) as SessionInfo & { csrfToken?: string };
   csrf = body.csrfToken ?? null;
-  return body.state;
+  return { state: body.state, provider: body.provider, mailOutbox: body.mailOutbox };
+}
+
+export async function sessionState(): Promise<SessionInfo["state"]> {
+  return (await sessionInfo()).state;
 }
 
 export async function getJson<T>(path: string): Promise<T> {

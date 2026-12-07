@@ -1,5 +1,6 @@
 /** Administration routes for the super admin (PLT-03, PLT-04, PLT-12), and company lists scoped by user (SEC-02). */
 import { RegisterUserBody, SetRolesBody } from "@almiras/contracts";
+import { sql } from "kysely";
 import { z } from "zod";
 import type { FastifyInstance, FastifyReply, FastifyRequest } from "fastify";
 import { verifyAuditChain } from "../../shared/audit.js";
@@ -58,7 +59,7 @@ export function registerAdminRoutes(app: FastifyInstance, deps: PlatformDeps): v
     const body = RegisterUserBody.safeParse(req.body);
     if (!body.success) return reply.code(400).send({ error: "invalid", message: body.error.issues.map((i) => i.message).join("; ") });
     try {
-      const id = await registerUser(db, deps.config.ENTRA_TENANT_ID, body.data, actor(req), deps.config.ALLOWED_EMAIL_DOMAINS);
+      const id = await registerUser(db, deps.config.ENTRA_TENANT_ID ?? null, body.data, actor(req), deps.config.ALLOWED_EMAIL_DOMAINS);
       return reply.code(201).send({ id });
     } catch (e) {
       return handleDomainError(e, reply);
@@ -88,6 +89,24 @@ export function registerAdminRoutes(app: FastifyInstance, deps: PlatformDeps): v
       return handleDomainError(e, reply);
     }
   });
+
+  /**
+   * Test mailbox (D-108): while mail is kept in the in-app outbox, each user reads their own messages here,
+   * including the device code before the session is active. Not registered with Microsoft Graph.
+   */
+  if (deps.config.MAIL_TRANSPORT === "outbox") {
+    app.get("/api/dev/mailbox", async (req, reply) => {
+      if (!req.session) return reply.code(401).send({ error: "unauthenticated", message: "Sign in first." });
+      const me = await db.selectFrom("app_user").select("email").where("id", "=", req.session.userId).executeTakeFirstOrThrow();
+      return db
+        .selectFrom("mail_message")
+        .select(["id", "from_email", "subject", "body", "created_at"])
+        .where(sql<string>`lower(to_email)`, "=", me.email.toLowerCase())
+        .orderBy("created_at", "desc")
+        .limit(20)
+        .execute();
+    });
+  }
 
   app.get("/api/platform/audit/verify", { preHandler: requireUser("super_admin") }, async () => verifyAuditChain(db));
 }

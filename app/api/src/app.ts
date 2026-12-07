@@ -2,6 +2,7 @@
 import cookie from "@fastify/cookie";
 import helmet from "@fastify/helmet";
 import rateLimit from "@fastify/rate-limit";
+import fastifyStatic from "@fastify/static";
 import Fastify, { type FastifyError, type FastifyInstance } from "fastify";
 import { sql } from "kysely";
 import type { Config } from "./config.js";
@@ -74,6 +75,19 @@ export async function buildApp(d: AppDeps): Promise<FastifyInstance> {
   registerAuthRoutes(app, deps);
   registerAdminRoutes(app, deps);
   registerSettingsRoutes(app, deps);
+
+  // The web app is served from the same origin as the API, so __Host- cookies and CSRF checks work unchanged.
+  if (d.config.WEB_DIST_DIR) {
+    await app.register(fastifyStatic, { root: d.config.WEB_DIST_DIR, wildcard: false, index: ["index.html"], maxAge: "1h" });
+    app.setNotFoundHandler((req, reply) => {
+      const path = req.url.split("?")[0] ?? "";
+      if (req.method !== "GET" || path.startsWith("/api/") || path.startsWith("/auth/")) {
+        return reply.code(404).send({ error: "not_found", message: "Not found." });
+      }
+      // Client-side routes (for example /device-check) all load the app shell.
+      return reply.header("cache-control", "no-cache").sendFile("index.html");
+    });
+  }
 
   app.setErrorHandler((err: FastifyError, req, reply) => {
     req.log.error({ err: { message: err.message, code: err.code } }, "request failed");

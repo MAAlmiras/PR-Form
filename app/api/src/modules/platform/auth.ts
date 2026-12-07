@@ -7,12 +7,12 @@
  * pending session and an email code; the verified code replaces it with a new active session (session ID
  * rotation) and trusts the device for 30 days.
  */
-import { DeviceCodeBody, type Role } from "@almiras/contracts";
+import { DevSignInBody, DeviceCodeBody, type Role } from "@almiras/contracts";
 import type { FastifyInstance, FastifyReply, FastifyRequest } from "fastify";
 import * as oidc from "openid-client";
 import { type Config, oidcIssuer } from "../../config.js";
 import { auditNow } from "../../shared/audit.js";
-import { hmacMatchesAny, signValue, unsignValue } from "../../shared/crypto.js";
+import { hmacMatchesAny, safeEqual, sha256, signValue, unsignValue } from "../../shared/crypto.js";
 import type { Databases } from "../../shared/db.js";
 import { codeEmail, type MailTransport } from "../../shared/mail.js";
 import { bindingHash, CODE_RULES, issueCode, verifyCode } from "./codes.js";
@@ -104,7 +104,7 @@ export function registerAuthRoutes(app: FastifyInstance, deps: PlatformDeps): vo
   let oidcConfig: Promise<oidc.Configuration> | null = null;
   const getOidc = () => {
     oidcConfig ??= oidc
-      .discovery(new URL(oidcIssuer(config)), config.ENTRA_CLIENT_ID, config.ENTRA_CLIENT_SECRET, undefined, {
+      .discovery(new URL(oidcIssuer(config)), config.ENTRA_CLIENT_ID!, config.ENTRA_CLIENT_SECRET!, undefined, {
         timeout: 10,
         ...(config.OIDC_ISSUER_OVERRIDE?.startsWith("http://") ? { execute: [oidc.allowInsecureRequests] } : {}),
       })
@@ -130,13 +130,50 @@ export function registerAuthRoutes(app: FastifyInstance, deps: PlatformDeps): vo
     return { ok: true as const, expiresAt: res.expiresAt };
   };
 
+  /**
+   * After any sign-in adapter has identified an active, registered user: start a session, trusted or
+   * waiting for the device code. Both adapters share this, so the session and role model is the same.
+   */
+  const beginSession = async (req: FastifyRequest, reply: FastifyReply, userId: string, amr: string[], how: string): Promise<string> => {
+    const now = deps.now();
+    const { ip, userAgent } = clientInfo(req);
+    const trusted = await isTrustedDevice(dbs.platform, { userId, token: req.cookies[DEVICE_COOKIE], secrets: config.DEVICE_SECRETS, now });
+    const token = await createSession(dbs.platform, { userId, state: trusted ? "active" : "pending_device", amr, ip, userAgent, now });
+    reply.setCookie(SESSION_COOKIE, token, { ...cookieBase, maxAge: trusted ? SESSION_RULES.absoluteHours * 3600 : SESSION_RULES.pendingMinutes * 60 });
+    await auditNow(dbs.platform, { action: trusted ? "auth.signin" : "auth.signin.device_check", entityType: "user", entityId: userId, actorUserId: userId, details: { via: how }, ip, userAgent });
+    if (trusted) return `${config.APP_BASE_URL}/`;
+    const s = await getSession(dbs.platform, token, now);
+    const sent = s ? await sendDeviceCode(userId, s.idHash, req.log) : null;
+    return `${config.APP_BASE_URL}/device-check?status=${sent?.ok ? "sent" : (sent?.reason ?? "failed")}`;
+  };
+
+  /** Ends whatever session this browser had before a new sign-in (B1A-SEC-08). */
+  const endPreviousSession = async (req: FastifyRequest, reply: FastifyReply) => {
+    if (req.session) await revokeSession(dbs.platform, req.session.idHash, deps.now());
+    reply.clearCookie(SESSION_COOKIE, cookieBase);
+  };
+
+  /** State of the current session, the CSRF token, and which adapters are active (for the web app). */
+  app.get("/auth/session", async (req) => {
+    const adapters = { provider: config.AUTH_PROVIDER, mailOutbox: config.MAIL_TRANSPORT === "outbox" };
+    if (!req.session) return { state: "signed_out" as const, ...adapters };
+    return { state: req.session.state, csrfToken: csrfToken(config.SESSION_SECRETS[0]!, req.session.idHash), ...adapters };
+  });
+
+  if (config.AUTH_PROVIDER === "dev") {
+    registerDevSignIn(app, deps, { beginSession, endPreviousSession });
+  } else {
+    registerEntraRoutes();
+  }
+
+  function registerEntraRoutes() {
   app.get("/auth/login", { config: AUTH_LIMIT }, async (_req, reply) => {
     const c = await getOidc();
     const verifier = oidc.randomPKCECodeVerifier();
     const state = oidc.randomState();
     const nonce = oidc.randomNonce();
     const url = oidc.buildAuthorizationUrl(c, {
-      redirect_uri: config.ENTRA_REDIRECT_URI,
+      redirect_uri: config.ENTRA_REDIRECT_URI!,
       scope: "openid profile email",
       response_type: "code",
       code_challenge: await oidc.calculatePKCECodeChallenge(verifier),
@@ -154,8 +191,7 @@ export function registerAuthRoutes(app: FastifyInstance, deps: PlatformDeps): vo
     reply.clearCookie(OIDC_COOKIE, cookieBase);
     const { ip, userAgent } = clientInfo(req);
     // Any session this browser already had ends here; a new one starts below (B1A-SEC-08).
-    if (req.session) await revokeSession(dbs.platform, req.session.idHash, deps.now());
-    reply.clearCookie(SESSION_COOKIE, cookieBase);
+    await endPreviousSession(req, reply);
     const deny = async (reason: string, details: Record<string, unknown> = {}) => {
       await auditNow(dbs.platform, { action: "auth.denied", entityType: "session", details: { reason, ...details }, ip, userAgent });
       return reply.code(403).send({ error: "no_access", message: "No access. Contact your administrator." });
@@ -169,7 +205,7 @@ export function registerAuthRoutes(app: FastifyInstance, deps: PlatformDeps): vo
     let claims: oidc.IDToken | undefined;
     try {
       const c = await getOidc();
-      const current = new URL(config.ENTRA_REDIRECT_URI);
+      const current = new URL(config.ENTRA_REDIRECT_URI!);
       current.search = new URL(req.url, "http://x").search;
       const tokens = await oidc.authorizationCodeGrant(c, current, {
         pkceCodeVerifier: pending.verifier,
@@ -189,31 +225,15 @@ export function registerAuthRoutes(app: FastifyInstance, deps: PlatformDeps): vo
     const amr = Array.isArray(claims.amr) ? (claims.amr as string[]) : [];
     if (config.ENTRA_REQUIRE_MFA && !amr.includes("mfa")) return deny("mfa_required");
 
-    const user = await findUserByEntra(dbs.platform, tid, oid);
+    const user = await findUserByEntra(dbs.platform, tid as string, oid);
     if (!user?.active) return deny(user ? "user_inactive" : "user_not_registered", { oid });
     // The account must still be the one the admin registered: codes go to the stored email (B1A-SEC-04).
     const claimed = String(claims.email ?? claims.preferred_username ?? "").toLowerCase();
     if (!claimed || claimed !== user.email.toLowerCase()) return deny("email_mismatch", { oid });
 
-    const now = deps.now();
-    const trusted = await isTrustedDevice(dbs.platform, { userId: user.id, token: req.cookies[DEVICE_COOKIE], secrets: config.DEVICE_SECRETS, now });
-    const token = await createSession(dbs.platform, { userId: user.id, state: trusted ? "active" : "pending_device", amr, ip, userAgent, now });
-    reply.setCookie(SESSION_COOKIE, token, { ...cookieBase, maxAge: trusted ? SESSION_RULES.absoluteHours * 3600 : SESSION_RULES.pendingMinutes * 60 });
-    await auditNow(dbs.platform, { action: trusted ? "auth.signin" : "auth.signin.device_check", entityType: "user", entityId: user.id, actorUserId: user.id, ip, userAgent });
-    if (!trusted) {
-      const s = await getSession(dbs.platform, token, now);
-      const sent = s ? await sendDeviceCode(user.id, s.idHash, req.log) : null;
-      const status = sent?.ok ? "sent" : (sent?.reason ?? "failed");
-      return reply.redirect(`${config.APP_BASE_URL}/device-check?status=${status}`);
-    }
-    return reply.redirect(`${config.APP_BASE_URL}/`);
+    return reply.redirect(await beginSession(req, reply, user.id, amr, "entra"));
   });
-
-  /** State of the current session, and the CSRF token the web app must send back. */
-  app.get("/auth/session", async (req) => {
-    if (!req.session) return { state: "signed_out" as const };
-    return { state: req.session.state, csrfToken: csrfToken(config.SESSION_SECRETS[0]!, req.session.idHash) };
-  });
+  }
 
   app.post("/auth/device-code/send", { config: CODE_LIMIT }, async (req, reply) => {
     const s = req.session;
@@ -282,5 +302,39 @@ export function registerAuthRoutes(app: FastifyInstance, deps: PlatformDeps): vo
       landing: landingFor(u.roles),
       csrfToken: csrfToken(config.SESSION_SECRETS[0]!, req.session!.idHash),
     };
+  });
+}
+
+/**
+ * Stand-in sign-in until Microsoft 365 is connected (D-108). Never registered when AUTH_PROVIDER=entra,
+ * and configuration refuses AUTH_PROVIDER=dev in production. It needs the shared DEV_SIGNIN_SECRET and the
+ * email of a registered, active user in the group's domains; the new-device email code still applies, so
+ * the rest of the sign-in path is the one Microsoft 365 will use.
+ */
+function registerDevSignIn(
+  app: FastifyInstance,
+  deps: PlatformDeps,
+  h: {
+    beginSession: (req: FastifyRequest, reply: FastifyReply, userId: string, amr: string[], how: string) => Promise<string>;
+    endPreviousSession: (req: FastifyRequest, reply: FastifyReply) => Promise<void>;
+  },
+): void {
+  const { config, dbs } = deps;
+  const secretHash = sha256(config.DEV_SIGNIN_SECRET!);
+  app.post("/auth/dev/sign-in", { config: CODE_LIMIT }, async (req, reply) => {
+    const { ip, userAgent } = clientInfo(req);
+    const body = DevSignInBody.safeParse(req.body);
+    const deny = async (reason: string) => {
+      await auditNow(dbs.platform, { action: "auth.dev_signin.denied", entityType: "session", details: { reason }, ip, userAgent });
+      return reply.code(403).send({ error: "no_access", message: "No access. Contact your administrator." });
+    };
+    if (!body.success) return reply.code(400).send({ error: "invalid", message: "Email and passphrase are needed." });
+    if (!safeEqual(sha256(body.data.passphrase), secretHash)) return deny("bad_passphrase");
+    const email = body.data.email.toLowerCase();
+    if (!config.ALLOWED_EMAIL_DOMAINS.includes(email.split("@")[1] ?? "")) return deny("email_domain");
+    const user = await dbs.platform.selectFrom("app_user").select(["id", "active"]).where("email", "=", email).executeTakeFirst();
+    if (!user?.active) return deny(user ? "user_inactive" : "user_not_registered");
+    await h.endPreviousSession(req, reply);
+    return { location: await h.beginSession(req, reply, user.id, ["dev"], "dev") };
   });
 }

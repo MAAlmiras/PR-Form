@@ -78,9 +78,9 @@ describe("configuration", () => {
     expect(() => loadConfig({ ...base, SESSION_SECRETS: "short" })).toThrow(/SESSION_SECRETS/);
   });
   it("forbids a mock OpenID provider and non-Graph mail in production", () => {
-    expect(() => loadConfig({ ...base, NODE_ENV: "production", MAIL_TRANSPORT: "graph", OIDC_ISSUER_OVERRIDE: "http://localhost:1" })).toThrow();
-    expect(() => loadConfig({ ...base, NODE_ENV: "production", MAIL_TRANSPORT: "dev-file" })).toThrow();
-    expect(loadConfig({ ...base, NODE_ENV: "production", MAIL_TRANSPORT: "graph" }).ENTRA_REQUIRE_MFA).toBe(true);
+    expect(() => loadConfig({ ...base, NODE_ENV: "production", APP_ENV: "production", MAIL_TRANSPORT: "graph", GRAPH_TENANT_ID: "t", GRAPH_CLIENT_ID: "c", GRAPH_CLIENT_CERT_PEM: "x", GRAPH_CLIENT_KEY_PEM: "x", OIDC_ISSUER_OVERRIDE: "http://localhost:1" })).toThrow();
+    expect(() => loadConfig({ ...base, NODE_ENV: "production", APP_ENV: "production", MAIL_TRANSPORT: "dev-file" })).toThrow();
+    expect(loadConfig({ ...base, NODE_ENV: "production", APP_ENV: "production", MAIL_TRANSPORT: "graph", GRAPH_TENANT_ID: "t", GRAPH_CLIENT_ID: "c", GRAPH_CLIENT_CERT_PEM: "x", GRAPH_CLIENT_KEY_PEM: "x" }).ENTRA_REQUIRE_MFA).toBe(true);
   });
 });
 
@@ -91,6 +91,7 @@ describe("staging guards (B1A-SEC-06)", () => {
     SESSION_SECRETS: "a".repeat(32), DEVICE_SECRETS: "b".repeat(32), CODE_PEPPERS: "c".repeat(32),
     ENTRA_TENANT_ID: "t", ENTRA_CLIENT_ID: "c", ENTRA_CLIENT_SECRET: "s", ENTRA_REDIRECT_URI: "https://staging.erp.almiras.com/auth/callback",
     ALLOWED_EMAIL_DOMAINS: "almiras.com", APP_ENV: "staging", MAIL_TRANSPORT: "graph",
+    GRAPH_TENANT_ID: "t", GRAPH_CLIENT_ID: "c", GRAPH_CLIENT_CERT_PEM: "x", GRAPH_CLIENT_KEY_PEM: "x",
   };
   it("staging refuses a mock provider, file mail and MFA switched off", () => {
     expect(() => loadConfig({ ...base, OIDC_ISSUER_OVERRIDE: "http://localhost:1" })).toThrow();

@@ -3,7 +3,7 @@
  * A role applies in every company the user is assigned to. A super admin cannot change their own roles.
  */
 import type { Landing, RegisterUserBody, Role } from "@almiras/contracts";
-import type { Kysely } from "kysely";
+import { type Kysely, sql } from "kysely";
 import { audit } from "../../shared/audit.js";
 import type { PlatformDb } from "../../shared/db.js";
 import { recordEvent } from "../../shared/events.js";
@@ -65,28 +65,33 @@ interface Actor {
 
 export async function registerUser(
   db: Kysely<PlatformDb>,
-  tenantId: string,
+  tenantId: string | null,
   body: RegisterUserBody,
   actor: Actor,
   allowedDomains: string[],
 ): Promise<string> {
   const domain = body.email.toLowerCase().split("@")[1] ?? "";
   if (!allowedDomains.includes(domain)) throw new DomainError("email_domain", "The email must be in one of the group's domains.");
+  if (body.entraObjectId && !tenantId) throw new DomainError("no_tenant", "Microsoft 365 is not connected yet; register the user by email only.");
   return db.transaction().execute(async (trx) => {
-    const exists = await trx
-      .selectFrom("app_user")
-      .select("id")
-      .where("entra_tenant_id", "=", tenantId)
-      .where("entra_object_id", "=", body.entraObjectId)
-      .executeTakeFirst();
-    if (exists) throw new DomainError("user_exists", "This Microsoft 365 account is already registered.", 409);
+    const byEmail = await trx.selectFrom("app_user").select("id").where(sql<string>`lower(email)`, "=", body.email.toLowerCase()).executeTakeFirst();
+    if (byEmail) throw new DomainError("user_exists", "A user with this email is already registered.", 409);
+    if (body.entraObjectId) {
+      const exists = await trx
+        .selectFrom("app_user")
+        .select("id")
+        .where("entra_tenant_id", "=", tenantId)
+        .where("entra_object_id", "=", body.entraObjectId)
+        .executeTakeFirst();
+      if (exists) throw new DomainError("user_exists", "This Microsoft 365 account is already registered.", 409);
+    }
     const companies = await trx.selectFrom("company").select("id").where("id", "in", body.companyIds).execute();
     if (companies.length !== new Set(body.companyIds).size) throw new DomainError("unknown_company", "One of the companies does not exist.");
 
     const { id } = await trx
       .insertInto("app_user")
       .values({
-        entra_tenant_id: tenantId,
+        entra_tenant_id: body.entraObjectId ? tenantId : null,
         entra_object_id: body.entraObjectId,
         email: body.email.toLowerCase(),
         display_name: body.displayName,

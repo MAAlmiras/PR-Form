@@ -1,6 +1,6 @@
 /**
- * Email transports. Graph (staging and production) arrives in build phase 1B; until then mail is kept in
- * memory (tests) or written to app/api/.dev-mail/ (local development, git-ignored).
+ * Email transports (D-108): memory (tests), dev-file (local, app/api/.dev-mail/, git-ignored), outbox
+ * (staging stand-in, readable in the app) and Microsoft Graph (graph-mail.ts, production).
  * Codes are sent directly, never through the outbox, so no code is ever stored in plain text (SEC2-05).
  */
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -39,12 +39,6 @@ export class DevFileTransport implements MailTransport {
   }
 }
 
-export class GraphTransportNotReady implements MailTransport {
-  async send(): Promise<void> {
-    throw new Error("Graph mail is configured in build phase 1B");
-  }
-}
-
 /** Bilingual email for a one-time code. Arabic first, then English. */
 export function codeEmail(purpose: "device" | "sign", code: string, minutes: number): { subject: string; text: string } {
   const what = purpose === "device"
@@ -60,4 +54,18 @@ export function codeEmail(purpose: "device" | "sign", code: string, minutes: num
       `Valid for ${minutes} minutes, once. If you did not ask for it, ignore this email and tell your administrator.`,
     ].join("\n"),
   };
+}
+
+/**
+ * Stand-in for Microsoft Graph on staging (D-108): messages are stored in the platform database and each
+ * user reads their own in the app. Production refuses this transport, because codes are stored in clear.
+ */
+export class OutboxTransport implements MailTransport {
+  constructor(private readonly db: import("kysely").Kysely<import("./db.js").PlatformDb>) {}
+  async send(msg: MailMessage): Promise<void> {
+    await this.db
+      .insertInto("mail_message")
+      .values({ from_email: msg.from, to_email: msg.to.toLowerCase(), subject: msg.subject, body: msg.text, sensitive: !!msg.sensitive })
+      .execute();
+  }
 }

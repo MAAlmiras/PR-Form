@@ -45,8 +45,9 @@ Reply with the number and yes, or a change. Work continues on the defaults until
 | PG-10 | Valuation method (Q-40). | Perpetual moving average per item and owner, replacing the year's average in D-75; confirm with accounting later. |
 | PG-11 | Cutover from paper. | Paper documents in progress finish on paper; system numbering starts at 0001 at go-live. |
 | PG-12 | GodUI theme timing (D-57). | Answered by D-57 on 7 Dec: GodUI components on shadcn/ui, skinned with the Almiras design system as Tailwind tokens. No answer needed. |
+| PG-13 | Microsoft 365 is connected last (D-108), but the store goes live first (PG-1). Does the store go-live wait until everything is built, or do we connect Microsoft 365 just before the store go-live? | Connect Microsoft 365 just before the store go-live (R1), once the store part is built and running on staging; requests follow on the same connection. |
 
-**Also needed, not decisions:** the Lizam inventory Excel file; access to a Railway project; DNS for erp.almiras.com later; an S3 bucket outside Railway with object lock; legal review of the e-signature policy draft (Q-28).
+**Also needed, not decisions:** the Lizam inventory Excel file; the go-ahead to create the Railway project described in the plan; DNS for erp.almiras.com later; an S3 bucket outside Railway with object lock; legal review of the e-signature policy draft (Q-28).
 """
 
 ENGINEER = r"""
@@ -168,8 +169,9 @@ DECISIONS_AR = r"""
 | PG-10 | طريقة التقييم (Q-40). | متوسط متحرك دائم لكل صنف ومالك، بدل متوسط السنة في D-75، ويُؤكَّد مع المحاسبة لاحقًا. |
 | PG-11 | الانتقال من الورق. | ما بدأ على الورق ينتهي على الورق، ويبدأ ترقيم النظام من 0001 عند الإطلاق. |
 | PG-12 | موعد مظهر GodUI ‏(D-57). | أجاب عنه D-57 في 7 ديسمبر: مكونات GodUI فوق shadcn/ui بنظام تصميم المراس متغيراتٍ في Tailwind. لا حاجة إلى جواب. |
+| PG-13 | يأتي الربط مع Microsoft 365 أخيرًا (D-108)، أما إطلاق المستودع فأولًا (PG-1). هل ينتظر إطلاق المستودع اكتمال النظام كله، أم نربط Microsoft 365 قبيل إطلاق المستودع؟ | نربط Microsoft 365 قبيل إطلاق المستودع (R1)، بعد أن يكتمل جزء المستودع ويعمل على بيئة الاختبار، ثم تلحق الطلبات على الربط نفسه. |
 
-**ونحتاج أيضًا، دون قرار:** ملف Excel لمخزون لزام، وصلاحية على مشروع في Railway، وسجلات DNS لعنوان erp.almiras.com لاحقًا، وحاوية S3 خارج Railway مقفلة ضد التعديل، ومراجعة الإدارة القانونية لمسودة سياسة التوقيع الإلكتروني (Q-28).
+**ونحتاج أيضًا، دون قرار:** ملف Excel لمخزون لزام، والموافقة على إنشاء مشروع Railway الموصوف في الخطة، وسجلات DNS لعنوان erp.almiras.com لاحقًا، وحاوية S3 خارج Railway مقفلة ضد التعديل، ومراجعة الإدارة القانونية لمسودة سياسة التوقيع الإلكتروني (Q-28).
 """
 
 ENGINEER_AR = r"""

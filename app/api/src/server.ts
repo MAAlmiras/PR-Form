@@ -4,12 +4,11 @@ import { loadConfig } from "./config.js";
 import { closeDatabases, type EventTables, openDatabases } from "./shared/db.js";
 import type { Kysely } from "kysely";
 import { dispatchOutbox } from "./shared/events.js";
-import { DevFileTransport, GraphTransportNotReady, type MailTransport, MemoryTransport } from "./shared/mail.js";
+import { mailTransportFor } from "./shared/mail-factory.js";
 
 const config = loadConfig();
 const dbs = openDatabases({ platform: config.DATABASE_URL_PLATFORM, procurement: config.DATABASE_URL_PROCUREMENT, store: config.DATABASE_URL_STORE });
-const mail: MailTransport =
-  config.MAIL_TRANSPORT === "graph" ? new GraphTransportNotReady() : config.MAIL_TRANSPORT === "memory" ? new MemoryTransport() : new DevFileTransport(join(process.cwd(), ".dev-mail"));
+const mail = mailTransportFor(config, dbs, join(process.cwd(), ".dev-mail"));
 
 const app = await buildApp({ config, dbs, mail });
 

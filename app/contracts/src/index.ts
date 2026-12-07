@@ -33,7 +33,8 @@ export const MeResponse = z.object({
 export type MeResponse = z.infer<typeof MeResponse>;
 
 export const RegisterUserBody = z.object({
-  entraObjectId: z.uuid(),
+  /** Linked when Microsoft 365 is connected (D-108); optional until then. */
+  entraObjectId: z.uuid().nullable().default(null),
   email: z.email(),
   displayName: z.string().min(1).max(200),
   jobTitle: z.string().max(200).nullable().default(null),
@@ -94,3 +95,6 @@ export const NewProject = z.object({
   nameEn: z.string().min(1).max(200),
   nameAr: z.string().min(1).max(200),
 });
+
+/** Stand-in sign-in until Microsoft 365 is connected (D-108). */
+export const DevSignInBody = z.object({ email: z.email(), passphrase: z.string().min(1).max(200) });

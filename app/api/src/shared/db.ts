@@ -83,8 +83,8 @@ export interface PlatformDb extends EventTables {
   project: { id: Generated<string>; company_id: string; number: string; name_en: string; name_ar: string; active: Generated<boolean>; odoo_id: number | null; created_at: Generated<Date> };
   app_user: {
     id: Generated<string>;
-    entra_tenant_id: string;
-    entra_object_id: string;
+    entra_tenant_id: string | null;
+    entra_object_id: string | null;
     email: string;
     display_name: string;
     job_title: string | null;
@@ -122,6 +122,7 @@ export interface PlatformDb extends EventTables {
     consumed_at: Date | null;
     cancelled_at: Date | null;
   };
+  mail_message: { id: Generated<string>; from_email: string; to_email: string; subject: string; body: string; sensitive: boolean; created_at: Generated<Date> };
   code_lock: { user_id: string; purpose: string; failures: number; locked_until: Date | null };
   audit_log: {
     id: Generated<string>;

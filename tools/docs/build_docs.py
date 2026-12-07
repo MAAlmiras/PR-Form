@@ -321,6 +321,11 @@ def build_plan() -> str:
     b.append(f'<h2 id="env">{L("Environment variables", "متغيرات البيئة")}</h2>')
     b.append(B("p", "Real values never go into the repository. Secrets are set in Railway's secret store; app/api/.env.example lists every name with a placeholder.",
                "لا تدخل القيم الفعلية المستودع البرمجي أبدًا. تُضبط الأسرار في خزنة Railway، ويضم الملف app/api/.env.example كل الأسماء بقيم بديلة.", "lead"))
+    b.append(f'<h2 id="railway">{L("Railway set-up for staging", "إعداد Railway لبيئة الاختبار")}</h2>')
+    b.append(B("p", "Prepared, not created: nothing is created or changed on Railway until Mohamed gives the go-ahead (D-108).",
+               "مُعدّ وغير مُنشأ: لا يُنشأ شيء ولا يُغيَّر على Railway حتى يوافق محمد (D-108).", "lead"))
+    b.append('<div class="panel"><ol>' + "".join(f"<li>{rich(e, a)}</li>" for e, a in PL.RAILWAY) + "</ol></div>")
+    b.append(f'<h3>{L("All environment variables", "كل متغيرات البيئة")}</h3>')
     b.append(table([("Variable", "المتغير"), ("From", "من المرحلة"), ("Purpose", "الغرض"), ("Secret", "سري")],
                    [[f"<code>{v}</code>", ph, L(e, a), L("Yes", "نعم") if sec else L("No", "لا")] for v, ph, e, a, sec in PL.ENV],
                    col_cls=["", "id", "", ""]))
@@ -332,8 +337,8 @@ pre.code{background:var(--surface-sand);border-radius:14px;padding:16px 20px;ove
 @media(max-width:600px){table.phase td.k{width:auto;white-space:normal}}
 </style>"""
     return page("plan-phase1.html", ("Implementation plan: phase 1", "خطة التنفيذ: المرحلة الأولى"),
-                ("Phase 1 split into nine small build phases and two releases (store first, then requests), each phase with scope, PRD requirements, exit criteria, tests and a demo.",
-                 "تقسيم المرحلة الأولى إلى تسع مراحل بناء صغيرة وإطلاقين (المستودع أولًا ثم الطلبات)، ولكل مرحلة نطاقها ومتطلباتها من الوثيقة وشروط إنجازها واختباراتها وعرضها."),
+                ("Phase 1 split into small build phases and two releases (store first, then requests), with Microsoft 365 connected last (D-108). Each phase has scope, PRD requirements, exit criteria, tests and a demo.",
+                 "تقسيم المرحلة الأولى إلى مراحل بناء صغيرة وإطلاقين (المستودع أولًا ثم الطلبات)، مع الربط بـ Microsoft 365 في النهاية (D-108). ولكل مرحلة نطاقها ومتطلباتها من الوثيقة وشروط إنجازها واختباراتها وعرضها."),
                 [("Status", "الحالة", L(*PL.STATUS)), ("Updated", "آخر تحديث", L(*PL.UPDATED)),
                  ("Owner", "المالك", L("Mohamed, with the agent team", "محمد مع فريق الوكلاء"))],
                 "\n".join(b), extra_head=extra)
@@ -354,7 +359,7 @@ def build_plan_review() -> str:
     return page("review-plan-gate.html", RP.TITLE,
                 ("Senior full-stack engineer, cybersecurity auditor and product manager reviews of PRD v0.2 and the phase 1 plan, what was applied, and the questions for Mohamed.",
                  "مراجعة المهندس الأول ومدقق الأمن السيبراني ومدير المنتج للنسخة 0.2 من وثيقة المتطلبات ولخطة المرحلة الأولى، وما طُبّق منها، والأسئلة الموجهة إلى محمد."),
-                [("Status", "الحالة", L("Findings applied, 11 questions open", "طُبّقت الملاحظات، و11 سؤالًا مفتوحًا")), ("Date", "التاريخ", L(*RP.DATE))],
+                [("Status", "الحالة", L("Findings applied, 12 questions open", "طُبّقت الملاحظات، و12 سؤالًا مفتوحًا")), ("Date", "التاريخ", L(*RP.DATE))],
                 f'<div class="en prd-body" lang="en">{en}</div><div class="ar prd-body" lang="ar" dir="rtl">{rid(ar)}</div>', extra_head=extra)
 
 

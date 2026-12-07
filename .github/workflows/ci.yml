@@ -51,6 +51,13 @@ jobs:
           pnpm migrate:dist
           pnpm migrate:dist
 
+  image:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Build the deployable image (the same one Railway and later AWS run)
+        run: docker build -t almiras-erp:ci .
+
   secrets:
     runs-on: ubuntu-24.04
     steps:
